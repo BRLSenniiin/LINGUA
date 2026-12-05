@@ -36,6 +36,8 @@ const ARQUIVOS_DO_SITE = [
   'js/story-builder-motor.js',
   'dados/living-worlds-dados.js',
   'js/living-worlds.js',
+  'dados/icones.js',
+  'js/icones.js',
   'js/init.js'
 ]
 ARQUIVOS_DO_SITE.forEach(f => document.write('<script src="' + f + '"><\/script>'))

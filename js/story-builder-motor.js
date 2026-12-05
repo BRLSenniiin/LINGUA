@@ -300,7 +300,7 @@
       }
 
       function sbEnText(t) {
-        return '<div style="font-family:\'Playfair Display\',serif;font-style:italic;font-weight:700;font-size:17px;line-height:1.75;color:var(--ink);white-space:pre-line;border-left:3px solid var(--border);padding-left:16px">' + t + '</div>';
+        return '<div style="font-family:\'Libre Caslon Text\',\'Playfair Display\',serif;font-style:italic;font-weight:700;font-size:17px;line-height:1.75;color:var(--ink);white-space:pre-line;border-left:3px solid var(--border);padding-left:16px">' + t + '</div>';
       }
 
       function sbPtText(t) {
@@ -362,7 +362,7 @@
             '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:6px">' +
             c.genre +
             '</div>' +
-            '<div style="font-family:\'Playfair Display\',serif;font-weight:900;font-size:24px;color:#fff;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,0.5)">' +
+            '<div style="font-family:\'Libre Caslon Text\',\'Playfair Display\',serif;font-weight:900;font-size:24px;color:#fff;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,0.5)">' +
             c.title +
             '</div>' +
             '</div>' +
@@ -1131,7 +1131,7 @@
           '</div>' +
           '<div style="padding:22px 24px">' +
           (showHint ? '<div style="padding:10px 14px;background:var(--gold-dim);border-left:3px solid var(--gold);font-size:13px;color:var(--ink2);margin-bottom:16px;line-height:1.6">💡 Dica: escolha comandos curtos e diretos — quanto menor a frase, mais autoridade.</div>' : '') +
-          "<div style=\"font-family:'Playfair Display',serif;font-size:16px;line-height:1.8;color:var(--ink);margin-bottom:20px;padding:16px;background:" +
+          "<div style=\"font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;line-height:1.8;color:var(--ink);margin-bottom:20px;padding:16px;background:" +
           th.colorDim +
           ';border-left:3px solid ' +
           th.color +
@@ -1499,7 +1499,7 @@
                       .map(
                         ([w, count]) => `
                       <div style="background:rgba(45,106,79,0.07);border:1px solid rgba(45,106,79,0.25);padding:5px 12px">
-                        <div style="font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:#2d6a4f">${w}</div>
+                        <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;font-style:italic;color:#2d6a4f">${w}</div>
                         <div style="font-size:9px;color:var(--ink4);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">${count}x · domínio: ${mmMasteryPct(w)}%</div>
                       </div>`
                       )
@@ -1645,7 +1645,7 @@
                   <div style="font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:10px">${item.hint}</div>
                   <div style="background:var(--bg2);border-left:2px solid ${season.color}55;padding:10px 14px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4);margin-bottom:5px">Novo exemplo</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic">${item.newExample}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic">${item.newExample}</div>
                     <div style="font-size:12px;color:var(--ink4);margin-top:3px">${item.newExamplePT}</div>
                   </div>
                 </div>`
@@ -1687,7 +1687,7 @@
                   <span style="font-size:18px">🔍</span>
                   <div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2d6a4f">Nova palavra descoberta</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic">${item.word}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic">${item.word}</div>
                   </div>
                 </div>`
           : discCount > 1
@@ -1727,10 +1727,10 @@
                     </div>
                     <!-- Sentence -->
                     <div style="padding:22px 24px;border-bottom:1px solid var(--border)">
-                      <div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);line-height:1.7;margin-bottom:14px">${highlighted}</div>
+                      <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:24px;color:var(--ink);line-height:1.7;margin-bottom:14px">${highlighted}</div>
                       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                         <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3)">O que significa:</span>
-                        <span style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:${season.color};background:${season.color}12;border:1px solid ${season.color}44;padding:3px 12px;font-style:italic">${item.word}</span>
+                        <span style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;font-weight:700;color:${season.color};background:${season.color}12;border:1px solid ${season.color}44;padding:3px 12px;font-style:italic">${item.word}</span>
                         <button onclick="AudioEngine.speak('${item.sentence.replace(/'/g, "\\'")}',()=>{})"
                           style="background:transparent;border:1px solid var(--border);color:var(--ink3);padding:5px 12px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer">▶ Ouvir</button>
                       </div>
@@ -1861,7 +1861,7 @@
             return `
                   <div style="background:var(--surface);border:1px solid var(--border);padding:14px 16px;margin-bottom:10px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${season.color};margin-bottom:6px">${REGISTER_LABELS[ctx.register] || ctx.register}</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.8;font-style:italic">${sceneHtml}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.8;font-style:italic">${sceneHtml}</div>
                   </div>`;
           })
           .join('');
@@ -1879,7 +1879,7 @@
                   <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid ${season.color};padding:14px 18px;margin-bottom:18px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);margin-bottom:4px">A palavra em 3 mundos diferentes</div>
                     <div style="font-size:13px;color:var(--ink3);line-height:1.7">
-                      Veja "<span style="font-family:'Playfair Display',serif;font-style:italic;color:${season.color}">${item.word}</span>" em três situações reais.
+                      Veja "<span style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-style:italic;color:${season.color}">${item.word}</span>" em três situações reais.
                       ${isCorrect ? 'Leia cada uma com atenção.' : 'Como você errou essa, preste atenção nos trechos destacados — eles mostram a pista que indica o sentido.'}
                     </div>
                   </div>
@@ -1951,7 +1951,7 @@
                   <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
                     <span style="font-size:14px">${isOk ? '✅' : '❌'}</span>
                     <div style="flex:1">
-                      <div style="font-family:'Playfair Display',serif;font-size:14px;color:var(--ink);font-style:italic">${it.sentence}</div>
+                      <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;color:var(--ink);font-style:italic">${it.sentence}</div>
                       <div style="font-size:11px;color:var(--ink4);margin-top:2px">${it.word} = ${correct}</div>
                     </div>
                   </div>`;
@@ -1964,7 +1964,7 @@
                     <div style="font-size:44px;margin-bottom:8px">${season.emoji}</div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:${season.color};line-height:1">${pct}%</div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:10px">${correctCount}/${total} corretas</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 20px;line-height:1.7">${msg}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 20px;line-height:1.7">${msg}</div>
                     ${!dominated ? `<div style="font-size:12px;color:var(--ink4);margin-bottom:20px">Você precisa de ≥80% para avançar ao nível ${mmData.currentLevel + 1}. Continue praticando este nível.</div>` : ''}
                   </div>
                   <!-- Breakdown -->
@@ -1988,7 +1988,7 @@
                   <div style="font-size:52px;margin-bottom:12px">🏆</div>
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:${season.color};letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Nível ${newLevel - 1} Completo!</div>
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin-bottom:20px">Desbloqueado: Nível ${newLevel}</div>
-                  <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 28px;line-height:1.7">
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 28px;line-height:1.7">
                     Sua compreensão está crescendo. O próximo nível traz frases mais ricas e contextos mais complexos.
                   </div>
                   <!-- level bar -->
@@ -2023,7 +2023,7 @@
                 <div style="background:var(--surface);border:1px solid var(--border);border-top:4px solid ${season.color};padding:48px 32px;text-align:center">
                   <div style="font-size:56px;margin-bottom:12px">🏆</div>
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:6px">Temporada Completa!</div>
-                  <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:20px">${season.emoji} ${season.name}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:20px">${season.emoji} ${season.name}</div>
                   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:400px;margin:0 auto 28px">
                     ${[
                       ['Níveis', season.levels],
@@ -2053,7 +2053,7 @@
                       Iniciar ${nextSeason.name} →
                     </button>`
                       : `
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:360px;margin:0 auto 24px;line-height:1.7">
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:360px;margin:0 auto 24px;line-height:1.7">
                       Você completou todas as temporadas disponíveis. Novas temporadas em breve.
                     </div>`
                   }
@@ -2083,7 +2083,7 @@
                   </div>
                   <div style="padding:24px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Você errou esta palavra 3x seguidas</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#c4922a;margin-bottom:20px;font-style:italic">"${word}"</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;font-weight:700;color:#c4922a;margin-bottom:20px;font-style:italic">"${word}"</div>
                     <!-- Steps progression -->
                     <div style="display:flex;gap:3px;margin-bottom:20px">
                       ${progression.map((_, i) => `<div style="flex:1;height:4px;border-radius:2px;background:${i <= step ? '#c4922a' : 'var(--border)'};transition:background 0.3s"></div>`).join('')}
@@ -2098,7 +2098,7 @@
                         return `
                         <div style="padding:14px 18px;margin-bottom:8px;background:${isActive ? 'rgba(196,146,42,0.07)' : 'var(--bg2)'};border-left:${isActive ? '4px solid #c4922a' : '2px solid var(--border)'};transition:all 0.3s">
                           <div style="font-size:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;color:var(--ink4);margin-bottom:4px">Nível ${i + 1}</div>
-                          <div style="font-family:'Playfair Display',serif;font-size:${isActive ? '20px' : '16px'};color:var(--ink);line-height:1.7;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:${isActive ? '20px' : '16px'};color:var(--ink);line-height:1.7;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
                             ${hl}
                             <button onclick="AudioEngine.speak('${sentence.replace(/'/g, "\\'")}',()=>{})" style="background:transparent;border:1px solid var(--border);color:var(--ink3);padding:4px 10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;flex-shrink:0">▶</button>
                           </div>
@@ -2289,12 +2289,12 @@
                     <div style="font-size:40px;margin-bottom:12px">💾</div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#7b3fa0;line-height:1">${saved}</div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:16px">chunks identificados</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:400px;margin:0 auto 20px;line-height:1.7">
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:400px;margin:0 auto 20px;line-height:1.7">
                       Você aprendeu a enxergar chunks — não palavras isoladas. É assim que os nativos armazenam o idioma.
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px">
                       ${Object.values(smGameState.spAnswered)
-                        .map((ch) => `<span style="font-family:'Playfair Display',serif;font-size:14px;font-style:italic;background:rgba(123,63,160,0.08);border:1px solid rgba(123,63,160,0.3);color:#7b3fa0;padding:5px 14px">${ch}</span>`)
+                        .map((ch) => `<span style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;font-style:italic;background:rgba(123,63,160,0.08);border:1px solid rgba(123,63,160,0.3);color:#7b3fa0;padding:5px 14px">${ch}</span>`)
                         .join('')}
                     </div>
                     <button class="btn-check" style="background:#7b3fa0;border:none;color:#fff;padding:10px 28px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer"
@@ -2316,7 +2316,7 @@
             } else if (selected === ch) {
               extra = 'background:rgba(123,63,160,0.12);border-color:#7b3fa0;color:#7b3fa0;';
             }
-            return `<button class="quiz-option" style="${extra}font-size:14px;padding:10px 18px;font-family:'Playfair Display',serif;font-style:italic;"
+            return `<button class="quiz-option" style="${extra}font-size:14px;padding:10px 18px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-style:italic;"
                   onclick="smGameState.spSelected='${ch.replace(/'/g, "\\'")}';renderSMSavePhrase()">
                   "${ch}"
                 </button>`;
@@ -2339,7 +2339,7 @@
                   </div>
                   <div style="padding:24px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Qual expressão parece mais útil para guardar?</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);line-height:1.8;padding:18px 22px;background:var(--bg2);border-left:4px solid #7b3fa0;margin-bottom:8px">
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);line-height:1.8;padding:18px 22px;background:var(--bg2);border-left:4px solid #7b3fa0;margin-bottom:8px">
                       ${item.sentence}
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
@@ -2375,7 +2375,7 @@
                   <div style="background:var(--surface);border:1px solid var(--border);border-top:4px solid #7b3fa0;padding:40px 32px;text-align:center">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#7b3fa0;line-height:1">${pct}%</div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:16px">${correct}/${total} montados corretamente</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
                       ${pct === 100 ? 'Perfeito — você conhece as estruturas por dentro.' : pct >= 75 ? 'Bom trabalho. Os padrões estão se formando.' : 'Continue. Cada chunk montado se fixa melhor do que uma palavra isolada.'}
                     </div>
                     <button class="btn-check" style="background:#7b3fa0;border:none;color:#fff;padding:10px 28px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer"
@@ -2404,7 +2404,7 @@
                     onclick="${answered !== undefined ? '' : `smBCRemove('${w.replace(/'/g, "\\'")}',${idx})`}">${w}${answered !== undefined ? '' : ' <span style="font-size:10px;opacity:0.7">✕</span>'}</span>`
                 )
                 .join(' ')
-            : `<span style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink4);font-style:italic">Clique nas palavras abaixo para montar…</span>`;
+            : `<span style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink4);font-style:italic">Clique nas palavras abaixo para montar…</span>`;
 
         const optBtns = opts
           .map((w) => {
@@ -2432,7 +2432,7 @@
                   </div>
                   <div style="padding:24px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Monte a expressão em inglês:</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);padding:16px 20px;background:var(--bg2);border-left:4px solid #7b3fa0;margin-bottom:18px;font-style:italic">
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);padding:16px 20px;background:var(--bg2);border-left:4px solid #7b3fa0;margin-bottom:18px;font-style:italic">
                       ${item.translation}
                     </div>
                     <!-- construction area -->

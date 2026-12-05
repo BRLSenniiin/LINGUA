@@ -363,7 +363,7 @@
           <!-- Empty state -->
           <div style="background:var(--surface);border:1px solid var(--border);padding:48px 32px;text-align:center;margin-bottom:32px">
             <div style="font-size:40px;margin-bottom:16px">🔁</div>
-            <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:10px;font-style:italic">Sua fila está vazia.</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:10px;font-style:italic">Sua fila está vazia.</div>
             <div style="font-size:13px;color:var(--ink4);max-width:340px;margin:0 auto;line-height:1.8">Digite uma palavra acima e o sistema vai gerar um baralho de estudo personalizado na hora.</div>
           </div>
           `
@@ -777,7 +777,7 @@
           '</span>' +
           '</div>' +
           '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 32px;text-align:center">' +
-          '<div style="font-family:\'Playfair Display\',serif;font-size:24px;color:var(--ink);line-height:1.7;margin-bottom:20px">' +
+          '<div style="font-family:\'Libre Caslon Text\',\'Playfair Display\',serif;font-size:24px;color:var(--ink);line-height:1.7;margin-bottom:20px">' +
           cardText +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' +
@@ -810,7 +810,7 @@
           '</div>' +
           '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 32px;text-align:center">' +
           mediaHtml +
-          '<div style="font-family:\'Playfair Display\',serif;font-size:24px;color:var(--ink);line-height:1.7;margin-bottom:16px;font-style:italic">' +
+          '<div style="font-family:\'Libre Caslon Text\',\'Playfair Display\',serif;font-size:24px;color:var(--ink);line-height:1.7;margin-bottom:16px;font-style:italic">' +
           (card.pt || cardText) +
           '</div>' +
           '<div style="font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:20px">' +
@@ -999,7 +999,7 @@
           <div class="srs-complete">
             <div class="srs-complete-num" style="color:${pct >= 80 ? '#2d6a4f' : 'var(--red)'}">${pct}%</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:10px">${known} of ${total} known · "${term}"</div>
-            <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">${msg}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">${msg}</div>
 
             <!-- breakdown -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:300px;margin:0 auto 28px">

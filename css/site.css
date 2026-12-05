@@ -330,7 +330,7 @@
       }
 
       .hero-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(36px, 5vw, 60px);
         font-weight: 900;
         color: #fff;
@@ -576,7 +576,7 @@
         margin-bottom: 6px;
       }
       .my-level-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 28px;
         font-weight: 700;
         color: #fff;
@@ -953,7 +953,7 @@
       }
 
       .skill-panel-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(32px, 5vw, 52px);
         font-weight: 900;
         color: #fff;
@@ -1060,7 +1060,7 @@
       }
 
       .lesson-detail-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(26px, 4vw, 42px);
         font-weight: 700;
         color: var(--ink);
@@ -1480,7 +1480,7 @@
       }
 
       .vocab-word {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 20px;
         font-weight: 700;
         color: var(--ink);
@@ -1602,7 +1602,7 @@
       }
 
       .chunk-anchor {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 20px;
         font-weight: 700;
         color: var(--ink);
@@ -1685,7 +1685,7 @@
         position: absolute;
         right: -10px;
         bottom: -16px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 80px;
         font-weight: 900;
         color: rgba(255, 255, 255, 0.04);
@@ -1695,7 +1695,7 @@
       }
 
       .chunk-detail-anchor {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(26px, 4vw, 40px);
         font-weight: 700;
         color: #fff;
@@ -1751,7 +1751,7 @@
       }
 
       .native-example-text {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 16px;
         color: var(--ink);
         flex: 1;
@@ -1822,7 +1822,7 @@
       }
 
       .slot-display {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 28px;
         color: var(--ink);
         line-height: 1.5;
@@ -3069,7 +3069,7 @@
       border-radius: 6px;
       padding: 26px 30px;
       text-align: left;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Libre Caslon Text', 'Playfair Display', serif;
       font-size: 19px;
       line-height: 1.65;
       color: var(--bz-ink);
@@ -3577,7 +3577,7 @@
         border-radius: 6px;
         padding: 22px 20px;
         text-align: left;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 18px;
         line-height: 1.85;
         color: var(--sr-ink);
@@ -3650,7 +3650,7 @@
         padding: 16px 14px;
         text-align: center;
         cursor: pointer;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-style: italic;
         font-size: 16px;
         color: var(--sr-ink);
@@ -3665,7 +3665,7 @@
       }
       .lw-sr .opt-card::before {
         content: '\201c';
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 22px;
         color: var(--sr-border-accent);
         margin-right: 4px;
@@ -3675,7 +3675,7 @@
       }
       .lw-sr .opt-card::after {
         content: '\201d';
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 22px;
         color: var(--sr-border-accent);
         margin-left: 4px;
@@ -4163,7 +4163,7 @@
     }
 
       .lw-sorter .placed-en {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Libre Caslon Text', 'Playfair Display', serif;
       font-weight: 700;
       font-size: 15px;
       color: var(--srt-green);
@@ -4208,7 +4208,7 @@
       border: 1.5px solid var(--srt-border-accent);
       border-radius: 8px;
       padding: 10px 16px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Libre Caslon Text', 'Playfair Display', serif;
       font-style: italic;
       font-size: 15px;
       color: var(--srt-ink);
@@ -4289,7 +4289,7 @@
     }
 
       .lw-sorter .reward-en {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Libre Caslon Text', 'Playfair Display', serif;
       font-size: 22px;
       font-weight: 700;
       color: var(--srt-ink);
@@ -4520,7 +4520,7 @@
       border-radius: 4px;
       padding: 18px;
       margin-bottom: 20px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Libre Caslon Text', 'Playfair Display', serif;
       font-size: 18.5px;
       line-height: 1.6;
       color: var(--mtc-ink);
@@ -4557,7 +4557,7 @@
       border: 1.5px solid var(--mtc-border);
       border-radius: 8px;
       padding: 12px 14px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Libre Caslon Text', 'Playfair Display', serif;
       font-size: 15px;
       color: var(--mtc-ink);
       cursor: pointer;
@@ -4818,7 +4818,7 @@
         margin-bottom: 4px;
       }
       .lw-vcm .target-verb-text {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 26px;
         font-weight: 700;
         color: var(--vcm-purple);
@@ -4848,7 +4848,7 @@
         border-left: 4px solid var(--vcm-gold);
         border-radius: 8px;
         padding: 12px 16px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-style: italic;
         font-size: 15px;
         color: var(--vcm-ink);
@@ -4875,7 +4875,7 @@
         border: 1.5px solid var(--vcm-border);
         border-radius: 10px;
         padding: 16px 18px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 16px;
         line-height: 1.5;
         color: var(--vcm-ink);
@@ -4927,7 +4927,7 @@
       .lw-vcm .mem-row strong { color: var(--vcm-green); font-weight: 800; }
       .lw-vcm .mem-row.original-en {
         border-left-color: #3182ce;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-style: italic;
         color: #1a365d;
       }
@@ -4976,7 +4976,7 @@
         padding: 30px 20px;
       }
       .lw-vcm .win-modal h2 {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 24px;
         color: var(--vcm-gold);
         margin-bottom: 10px;
@@ -5141,7 +5141,7 @@
       }
 
       .madlib-prompt {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 22px;
         color: var(--ink);
         line-height: 1.7;
@@ -5175,7 +5175,7 @@
         color: var(--ink);
         padding: 10px 14px;
         font-size: 15px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         outline: none;
         transition: border-color 0.15s;
       }
@@ -5384,7 +5384,7 @@
       }
 
       .sm-sentence {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 24px;
         color: var(--ink);
         line-height: 1.6;
@@ -5480,7 +5480,7 @@
       }
 
       .sm-sentence-replay {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 18px;
         color: var(--ink);
         line-height: 1.6;
@@ -5624,7 +5624,7 @@
       }
 
       .sm-session-msg {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-style: italic;
         font-size: 16px;
         color: var(--ink2);
@@ -5856,7 +5856,7 @@
       }
 
       .história-reader-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 28px;
         font-weight: 700;
         color: var(--ink);
@@ -5959,7 +5959,7 @@
       }
 
       .scene-text {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 22px;
         line-height: 1.9;
         color: var(--ink);
@@ -6067,7 +6067,7 @@
       }
 
       .história-vocab-word {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 15px;
         font-style: italic;
         color: var(--ink2);
@@ -6124,7 +6124,7 @@
       }
 
       .comp-q-text {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 17px;
         color: var(--ink);
         margin-bottom: 14px;
@@ -6226,7 +6226,7 @@
       }
 
       .história-result-msg {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-style: italic;
         font-size: 17px;
         color: var(--ink2);
@@ -6303,7 +6303,7 @@
         border-radius: 12px;
       }
       .method-intro {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 18px;
         line-height: 1.85;
         color: var(--ink2);
@@ -7087,7 +7087,7 @@
         color: var(--ink);
         padding: 12px 16px;
         font-size: 16px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         outline: none;
         transition: border-color 0.15s;
       }
@@ -7258,7 +7258,7 @@
 
       /* back card layered hierarchy */
       .srs-back-sentence {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 21px;
         color: var(--ink);
         line-height: 1.7;
@@ -7344,7 +7344,7 @@
         border-bottom-color: #2d6a4f;
       }
       .srs-gap-sentence {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 18px;
         color: var(--ink);
         line-height: 1.8;
@@ -7398,7 +7398,7 @@
         opacity: 0.6;
       }
       .srs-pt-prompt {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: 18px;
         font-style: italic;
         color: var(--ink2);
@@ -7415,7 +7415,7 @@
         color: var(--ink);
         padding: 12px 16px;
         font-size: 15px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         outline: none;
         resize: vertical;
         min-height: 70px;
@@ -7457,7 +7457,7 @@
         border: 1px solid var(--border);
         margin-bottom: 8px;
         font-size: 14px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         line-height: 1.6;
       }
       .srs-user-sentence-row .srs-us-text {
@@ -7667,7 +7667,7 @@
         margin-bottom: 18px;
       }
       .mjvs-player-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(14px, 3.6vw, 17px);
         font-weight: 700;
         color: var(--ink);
@@ -7800,7 +7800,7 @@
       .mjvs-fcard.success .mjvs-fbadge { background: rgba(45, 106, 79, 0.08); color: var(--a1); border: 2px solid var(--a1); }
       .mjvs-fcard.timeout .mjvs-fbadge { background: var(--gold-dim); color: var(--gold); border: 2px solid var(--gold); }
       .mjvs-fcard.error .mjvs-fbadge { background: var(--red-dim); color: var(--red); border: 2px solid var(--red); }
-      .mjvs-ftitle { font-family: 'Playfair Display', serif; font-size: clamp(16px, 4vw, 19px); font-weight: 700; }
+      .mjvs-ftitle { font-family: 'Libre Caslon Text', 'Playfair Display', serif; font-size: clamp(16px, 4vw, 19px); font-weight: 700; }
       .mjvs-fcard.success .mjvs-ftitle { color: var(--a1); }
       .mjvs-fcard.timeout .mjvs-ftitle { color: var(--gold); }
       .mjvs-fcard.error .mjvs-ftitle { color: var(--red); }
@@ -7864,7 +7864,7 @@
         margin-bottom: 4px;
       }
       .mjsb-target-meaning {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(16px, 4vw, 20px);
         font-weight: 700;
         color: var(--red);
@@ -7881,7 +7881,7 @@
         color: var(--surface);
         padding: 14px clamp(16px, 5vw, 28px);
         border-radius: 12px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(16px, 4.2vw, 22px);
         font-weight: 700;
         letter-spacing: 0.5px;
@@ -7974,7 +7974,7 @@
         color: var(--surface);
         padding: 8px 22px;
         border-radius: 30px;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(18px, 4.6vw, 24px);
         font-weight: 700;
         letter-spacing: 1px;
@@ -7991,7 +7991,7 @@
         margin-bottom: 4px;
       }
       .mjsn-context {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Libre Caslon Text', 'Playfair Display', serif;
         font-size: clamp(12.5px, 3.4vw, 14px);
         color: var(--ink2);
         font-style: italic;
@@ -8073,7 +8073,7 @@
       }
       .mjctx-round-indicator { position: absolute; top: 14px; right: 16px; font-size: 11px; font-weight: 700; color: var(--ink4); font-family: 'Barlow Condensed', sans-serif; }
       .mjctx-theme-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-      .mjctx-quote { font-family: 'Playfair Display', serif; font-size: clamp(14px, 3.8vw, 17px); color: var(--ink); font-style: italic; line-height: 1.5; }
+      .mjctx-quote { font-family: 'Libre Caslon Text', 'Playfair Display', serif; font-size: clamp(14px, 3.8vw, 17px); color: var(--ink); font-style: italic; line-height: 1.5; }
       .mjctx-question { font-size: clamp(14px, 3.6vw, 16px); font-weight: 800; color: var(--ink); margin-bottom: 16px; line-height: 1.4; }
       .mjctx-options { display: flex; flex-direction: column; gap: 12px; }
       .mjctx-option {
@@ -8112,7 +8112,7 @@
       .mjctx-option.wrong .mjctx-option-letter { background: var(--red); color: #fff; }
       .mjctx-recap { background: #fffdf5; border: 2px solid var(--gold); border-radius: 10px; padding: 14px; margin-bottom: 14px; text-align: left; }
       .mjctx-recap-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 1px; }
-      .mjctx-recap-quote { font-family: 'Playfair Display', serif; font-size: clamp(14px, 3.6vw, 16px); font-style: italic; color: var(--ink); margin-top: 4px; line-height: 1.4; }
+      .mjctx-recap-quote { font-family: 'Libre Caslon Text', 'Playfair Display', serif; font-size: clamp(14px, 3.6vw, 16px); font-style: italic; color: var(--ink); margin-top: 4px; line-height: 1.4; }
       .mjctx-target { background: #f4f0fa; border-left: 4px solid var(--b2); border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; text-align: left; font-size: 12.5px; color: var(--ink2); }
       .mjctx-target strong { color: var(--b2); }
       .mjctx-anatomy { background: #fcfaef; border: 1px solid #ebd9a8; border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; text-align: left; }
@@ -8172,7 +8172,7 @@
         0%, 100% { height: 20%; background: #4a3e35; }
         50% { height: 100%; background: var(--gold); }
       }
-      .mjpa-segment-display { font-family: 'Playfair Display', serif; font-size: clamp(13px, 3.6vw, 16px); font-style: italic; color: #f0e6d8; line-height: 1.5; }
+      .mjpa-segment-display { font-family: 'Libre Caslon Text', 'Playfair Display', serif; font-size: clamp(13px, 3.6vw, 16px); font-style: italic; color: #f0e6d8; line-height: 1.5; }
       .mjpa-blank-tag { color: var(--gold); background: rgba(196, 146, 42, 0.2); padding: 2px 8px; border-radius: 4px; border: 1px dashed var(--gold); font-style: normal; font-weight: bold; }
       .mjpa-block { border-radius: 10px; padding: 14px 16px; text-align: left; margin-bottom: 12px; }
       .mjpa-block-header { font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 6px; }
@@ -8287,3 +8287,29 @@
       .mjres-attention strong { color: var(--ink); }
       .mjres-attention-label { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--red); margin-bottom: 5px; }
       .mjres-attention.ok .mjres-attention-label { color: var(--a1); }
+
+      /* ══════════════════════════════════════════════════════════════════
+         FONTE ENGLISH — Libre Caslon Text (estilo Caslon, o tipo clássico inglês).
+         Arquivos na pasta Font/ (licença OFL, uso livre). Pesos: 400, 400 itálico, 700.
+         Entra na frente da Playfair Display, que continua como reserva.
+         ══════════════════════════════════════════════════════════════════ */
+      @font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('../Font/libre-caslon-text-latin-400-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Libre Caslon Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('../Font/libre-caslon-text-latin-400-italic.woff2') format('woff2'); }
+      @font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('../Font/libre-caslon-text-latin-700-normal.woff2') format('woff2'); }
+
+      /* ══════════════════════════════════════════════════════════════════
+         ÍCONES PRÓPRIOS (SVG) — tamanho e cor. Veja js/icones.js e dados/icones.js.
+         O ícone tem 1.1em: acompanha o tamanho da letra do lugar onde está.
+         ══════════════════════════════════════════════════════════════════ */
+      .ico { position: relative; display: inline-block; flex: none; width: 1.1em; height: 1.1em; line-height: 1; vertical-align: -0.2em; }
+      /* ícones de destaque (cartões de habilidade, abas de método, práticas): um pouco maiores */
+      .skill-card-icon .ico, .method-tab-icon .ico, .practice-icon .ico { width: 1.25em; height: 1.25em; vertical-align: top; }
+      .ico--bandeira { width: 1.2em; vertical-align: -0.2em; }
+      .ico-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .ico-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; color: transparent; font-size: 1px; }
+      .ico--gold { color: var(--gold); }
+      .ico--red { color: var(--red3); }
+      .ico--green { color: var(--a1); }
+      .ico--fire { color: #c2570c; }
+      .ico--silver { color: #8a8f98; }
+      .ico--bronze { color: #a8662c; }

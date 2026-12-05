@@ -181,7 +181,7 @@
                 </div>
               </div>
               <div class="method-info-box" style="border-top-color:var(--gold);padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
                 <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--ink4);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif">— ${m.author}</div>
               </div>
             </aside>

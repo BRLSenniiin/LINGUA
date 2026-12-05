@@ -1356,7 +1356,7 @@
           '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:20px;color:var(--ink2)">' +
           reduction.formal +
           '</div></div>' +
-          "<div style=\"font-family:'Playfair Display',serif;font-size:19px;color:var(--ink);line-height:1.8;padding:14px 18px;background:var(--bg2);border-left:4px solid " +
+          "<div style=\"font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;color:var(--ink);line-height:1.8;padding:14px 18px;background:var(--bg2);border-left:4px solid " +
           HI_COLOR +
           ';margin-bottom:10px">' +
           d.sentence +
@@ -1493,7 +1493,7 @@
           '<div style="font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px">A frase aparece escrita. Identifique o chunk auditivo principal.</div></div>' +
           '<div style="padding:22px">' +
           hiSourceBadgeHtml(reduction) +
-          "<div style=\"font-family:'Playfair Display',serif;font-size:19px;color:var(--ink);line-height:1.8;padding:14px 18px;background:var(--bg2);border-left:4px solid " +
+          "<div style=\"font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;color:var(--ink);line-height:1.8;padding:14px 18px;background:var(--bg2);border-left:4px solid " +
           HI_COLOR +
           ';margin-bottom:10px">' +
           round.audio +
@@ -1541,7 +1541,7 @@
           '<div style="margin-bottom:16px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:' +
           HI_COLOR +
           ';margin-bottom:6px">Como foi dito (fala natural)</div>' +
-          "<div style=\"font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);padding:12px 16px;background:" +
+          "<div style=\"font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--ink);padding:12px 16px;background:" +
           HI_COLOR_DIM +
           ';border-left:4px solid ' +
           HI_COLOR +
@@ -1553,7 +1553,7 @@
           HI_COLOR +
           ';cursor:pointer;font-size:11px;margin-left:8px">&#9654;</button></div></div>' +
           '<div style="margin-bottom:16px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Como seria escrito formalmente</div>' +
-          '<div style="font-family:\'Playfair Display\',serif;font-size:18px;color:var(--ink);padding:12px 16px;background:var(--bg2);border-left:4px solid var(--border2)">' +
+          '<div style="font-family:\'Libre Caslon Text\',\'Playfair Display\',serif;font-size:18px;color:var(--ink);padding:12px 16px;background:var(--bg2);border-left:4px solid var(--border2)">' +
           round.formal +
           ' <button onclick="hiResolveAudio(\'' +
           formalSafe +
@@ -1648,7 +1648,7 @@
           '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:8px">' +
           score +
           '/3 etapas corretas</div>' +
-          '<div style="font-family:\'Playfair Display\',serif;font-size:14px;font-style:italic;color:var(--ink2);line-height:1.7">' +
+          '<div style="font-family:\'Libre Caslon Text\',\'Playfair Display\',serif;font-size:14px;font-style:italic;color:var(--ink2);line-height:1.7">' +
           (pct === 100 ? 'Perfeito — você reconheceu essa redução em dois contextos diferentes.' : pct >= 67 ? 'Bom. O padrão está se fixando.' : 'Continue. Cada encontro com essa redução aumenta seu domínio auditivo.') +
           '</div></div>' +
           '<div style="padding:20px 24px;border-bottom:1px solid var(--border)">' +
@@ -2178,7 +2178,7 @@
               border = 'var(--border)';
               color = 'var(--ink2)';
             }
-            return '<button onclick="hiAnswerTwoSounds(\'' + k + '\')" style="flex:1;padding:14px 10px;background:' + bg + ';border:2px solid ' + border + ';color:' + color + ";font-family:'Playfair Display',serif;font-size:15px;font-style:italic;cursor:" + (answered !== null ? 'default' : 'pointer') + ';line-height:1.5;text-align:center">' + text + '</button>';
+            return '<button onclick="hiAnswerTwoSounds(\'' + k + '\')" style="flex:1;padding:14px 10px;background:' + bg + ';border:2px solid ' + border + ';color:' + color + ";font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;cursor:" + (answered !== null ? 'default' : 'pointer') + ';line-height:1.5;text-align:center">' + text + '</button>';
           })
           .join('');
 

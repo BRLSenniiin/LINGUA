@@ -118,7 +118,7 @@
       function srsBodyPersonalAssociation(term) {
         return `
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink);margin-bottom:4px">✨ Primeira Impressão</div>
-                <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--red2);text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);margin:10px 0 14px">${term}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--red2);text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);margin:10px 0 14px">${term}</div>
                 <div style="font-size:13px;color:var(--ink3);margin-bottom:10px;line-height:1.7">Escreva uma memória pessoal ou associação com essa expressão (1–2 frases).</div>
                 <textarea id="srs-personal-textarea" placeholder="Pode ser em português ou inglês — o que vier à mente..." style="width:100%;min-height:80px;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:12px 14px;font-size:14px;font-family:'Barlow',sans-serif;outline:none;resize:vertical;box-sizing:border-box">${srsAdaptiveState.personalInput}</textarea>
                 <div style="display:flex;justify-content:flex-end;margin-top:10px">
@@ -273,8 +273,8 @@
         }
         const sc = srsAdaptiveState._scrambled;
         const remaining = sc.words.filter((tok) => !sc.placed.some((p) => p.i === tok.i));
-        const placedHtml = sc.placed.map((tok) => `<span style="display:inline-block;background:var(--bg2);border:1px solid var(--border);padding:6px 10px;margin:2px;font-family:'Playfair Display',serif">${tok.w}</span>`).join('');
-        const remainingHtml = remaining.map((tok) => `<button onclick="srsScrambledPick(${tok.i})" style="display:inline-block;background:var(--surface);border:1px solid var(--red2);color:var(--ink);padding:6px 10px;margin:2px;font-family:'Playfair Display',serif;cursor:pointer">${tok.w}</button>`).join('');
+        const placedHtml = sc.placed.map((tok) => `<span style="display:inline-block;background:var(--bg2);border:1px solid var(--border);padding:6px 10px;margin:2px;font-family:'Libre Caslon Text', 'Playfair Display',serif">${tok.w}</span>`).join('');
+        const remainingHtml = remaining.map((tok) => `<button onclick="srsScrambledPick(${tok.i})" style="display:inline-block;background:var(--surface);border:1px solid var(--red2);color:var(--ink);padding:6px 10px;margin:2px;font-family:'Libre Caslon Text', 'Playfair Display',serif;cursor:pointer">${tok.w}</button>`).join('');
 
         let resultHtml = '';
         if (sc.placed.length === sc.words.length) {
@@ -359,8 +359,8 @@
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink);margin-bottom:4px">✨ Conexão</div>
                 <div style="font-size:12px;color:var(--ink4);margin-bottom:14px">Dois itens da sua sessão compartilham território semântico: "<strong>${cluster}</strong>".</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-                  <div style="background:var(--bg2);border:1px solid var(--border);padding:12px;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--red2);margin-bottom:4px">${term}</div><div style="font-size:12px;color:var(--ink3);font-style:italic">${ex1}</div></div>
-                  <div style="background:var(--bg2);border:1px solid var(--border);padding:12px;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--red2);margin-bottom:4px">${otherTerm}</div><div style="font-size:12px;color:var(--ink3);font-style:italic">${ex2}</div></div>
+                  <div style="background:var(--bg2);border:1px solid var(--border);padding:12px;text-align:center"><div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--red2);margin-bottom:4px">${term}</div><div style="font-size:12px;color:var(--ink3);font-style:italic">${ex1}</div></div>
+                  <div style="background:var(--bg2);border:1px solid var(--border);padding:12px;text-align:center"><div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--red2);margin-bottom:4px">${otherTerm}</div><div style="font-size:12px;color:var(--ink3);font-style:italic">${ex2}</div></div>
                 </div>
                 <div style="font-size:13px;color:var(--ink2);margin-bottom:10px">Qual das duas expressões caberia melhor nesta frase: <em>"___ I just need a few more minutes to finish this."</em></div>
                 <div style="display:flex;gap:8px">${optsHtml}</div>
@@ -673,7 +673,7 @@
 
         container.innerHTML = `
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Escreva sua própria frase</div>
-            <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--red2);text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);margin-bottom:14px">${term}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--red2);text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);margin-bottom:14px">${term}</div>
             <textarea class="srs-free-input" id="srs-free-textarea" placeholder="Escreva uma frase em inglês usando &quot;${term}&quot;...">${state.input}</textarea>
             <div style="display:flex;justify-content:flex-end;margin-top:10px;margin-bottom:${state.revealed ? '14px' : '0'}">
               <button class="btn-check" style="background:#7b3fa0;border:none;color:#fff;padding:9px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer"

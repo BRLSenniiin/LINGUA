@@ -691,8 +691,8 @@
         const modelsHtml = submitted
           ? `<div style="margin-top:16px;background:var(--bg2);border:1px solid var(--border);padding:16px 18px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">2 respostas nativas para comparar</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic;line-height:1.7;margin-bottom:8px;padding-left:10px;border-left:2px solid ${set.color}">${model1}</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic;line-height:1.7;padding-left:10px;border-left:2px solid ${set.color}">${model2}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic;line-height:1.7;margin-bottom:8px;padding-left:10px;border-left:2px solid ${set.color}">${model1}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic;line-height:1.7;padding-left:10px;border-left:2px solid ${set.color}">${model2}</div>
                   </div>
                   <div style="margin-top:14px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Como você avalia sua resposta?</div>
@@ -741,7 +741,7 @@
                     phase.quote
                       ? `<div style="padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg2)">
                     <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);display:block;margin-bottom:4px">CENA</span>
-                    <div style="font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.7">"${phase.quote}"</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.7">"${phase.quote}"</div>
                   </div>`
                       : ''
                   }
@@ -945,7 +945,7 @@
                   </div>
                   <div style="margin-bottom:10px">
                     <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4)">Novo exemplo</span>
-                    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);margin-top:4px;line-height:1.7;font-style:italic">${fb.example}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);margin-top:4px;line-height:1.7;font-style:italic">${fb.example}</div>
                     <div style="font-size:12px;color:var(--ink4);margin-top:4px">${fb.translation}</div>
                   </div>
                 </div>`
@@ -998,7 +998,7 @@
                     phase.quote
                       ? `<div style="padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg2)">
                     <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);display:block;margin-bottom:4px">CENA</span>
-                    <div style="font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.7">"${phase.quote}"</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.7">"${phase.quote}"</div>
                   </div>`
                       : ''
                   }
@@ -2102,7 +2102,7 @@
                 </div>
                 <div style="background:var(--surface);border:1px solid var(--border);padding:22px 20px">
                   <div style="font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:16px">Veja "<strong style="color:${set.color}">${word}</strong>" em três tempos verbais. Depois, você terá <strong>25 segundos por tempo</strong> para escrever sua própria frase usando a expressão nesse tempo.</div>
-                  ${examples.map((ex, i) => `<div style="background:var(--bg2);border-left:3px solid ${set.color};padding:10px 14px;margin-bottom:8px"><span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4)">${ST_TENSE_LABELS[i]}</span><div style="font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:var(--ink2);margin-top:3px">${ex}</div></div>`).join('')}
+                  ${examples.map((ex, i) => `<div style="background:var(--bg2);border-left:3px solid ${set.color};padding:10px 14px;margin-bottom:8px"><span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4)">${ST_TENSE_LABELS[i]}</span><div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;font-style:italic;color:var(--ink2);margin-top:3px">${ex}</div></div>`).join('')}
                   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
                     <button onclick="stSkipTimedPhase()" style="background:transparent;border:1px solid var(--border);color:var(--ink3);padding:10px 22px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer">PULAR</button>
                     <button onclick="stStartTimedPhase()" style="background:${set.color};border:none;color:#fff;padding:10px 28px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer">COMEÇAR ⏱️</button>
@@ -2226,7 +2226,7 @@
             (i) => `
                 <div style="background:var(--bg2);border-left:3px solid ${set.color};padding:10px 14px;margin-bottom:8px">
                   <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4)">${ST_TENSE_LABELS[i]}</span>
-                  <div style="font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:var(--ink);margin-top:3px">${st.inputs[i] || '(em branco)'}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;font-style:italic;color:var(--ink);margin-top:3px">${st.inputs[i] || '(em branco)'}</div>
                 </div>`
           )
           .join('');
@@ -2353,7 +2353,7 @@
                 </div>
                 <div style="background:var(--surface);border:1px solid var(--border);padding:22px 20px">
                   <div style="font-size:12px;color:var(--ink4);margin-bottom:14px">Complete a frase com a expressão que falta:</div>
-                  <div style="background:var(--bg2);border-left:3px solid ${item.color};padding:14px 16px;font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.8;margin-bottom:16px">${item.sentence}</div>
+                  <div style="background:var(--bg2);border-left:3px solid ${item.color};padding:14px 16px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.8;margin-bottom:16px">${item.sentence}</div>
                   <input type="text" id="st-recall-input" value="${ciGameState.stRecallInput}" ${answered ? 'disabled' : ''} placeholder="type the missing expression..." style="width:100%;background:${answered ? 'var(--bg2)' : 'var(--bg)'};border:1px solid var(--border);color:var(--ink);padding:11px 14px;font-size:14px;font-family:'Barlow',sans-serif;outline:none;box-sizing:border-box" oninput="ciGameState.stRecallInput=this.value" onkeydown="if(event.key==='Enter')stSubmitRecall()">
                   ${!answered ? `<div style="display:flex;justify-content:flex-end;margin-top:10px"><button onclick="stSubmitRecall()" style="background:${item.color};border:none;color:#fff;padding:9px 22px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer">VERIFICAR →</button></div>` : ''}
                   ${
@@ -2502,7 +2502,7 @@
 
                   ${attentionHtml}
 
-                  <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);max-width:440px;margin:0 auto 24px;line-height:1.7">
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);max-width:440px;margin:0 auto 24px;line-height:1.7">
                     Você explorou todas as variações de <strong>${set.word}</strong> — do uso mais básico ao mais expressivo. É assim que nativos realmente falam.
                   </div>
                   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -2536,7 +2536,7 @@
         const modelsHtml = submitted
           ? `<div style="margin-top:16px;background:var(--bg2);border:1px solid var(--border);padding:16px 18px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">2 respostas nativas pré-escritas</div>
-                    ${bt.modelResponses.map((m) => `<div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic;line-height:1.7;margin-bottom:8px;padding-left:10px;border-left:2px solid ${set.color}">${m}</div>`).join('')}
+                    ${bt.modelResponses.map((m) => `<div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);font-style:italic;line-height:1.7;margin-bottom:8px;padding-left:10px;border-left:2px solid ${set.color}">${m}</div>`).join('')}
                   </div>`
           : '';
 
@@ -2760,13 +2760,13 @@
         const timelineHtml = scene.showTimeline
           ? `<div style="background:var(--surface2);border:1px solid var(--b1);border-radius:8px;padding:12px 14px;margin-bottom:14px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;color:var(--b1);text-transform:uppercase;letter-spacing:0.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px">⏳ FOCO DO TEMPO / MODELO MENTAL: <span style="background:var(--b1);color:#fff;padding:2px 6px;border-radius:4px;font-weight:800;font-size:10px">${scene.timelineBadge || ''}</span></div>
-                <div style="font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:var(--ink2)">${scene.timelineText || ''}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;font-style:italic;color:var(--ink2)">${scene.timelineText || ''}</div>
               </div>`
           : '';
         const thoughtHtml = scene.showThoughtBubble
           ? `<div style="background:var(--gold-dim);border:2px dashed var(--gold);border-radius:8px;padding:12px 14px;margin-bottom:14px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">🧠 Frase Alvo em Inglês (Foco da Mente):</div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink)">"${scene.thoughtText || ''}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink)">"${scene.thoughtText || ''}"</div>
               </div>`
           : '';
         const chatHtml = scene.showChat
@@ -2837,7 +2837,7 @@
                   ${emailHtml}
                   ${breakdownHtml}
                   <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid ${color};border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;font-size:13px;color:var(--ink2);line-height:1.5;font-style:italic">${scene.context || ''}</div>
-                  <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.4">${scene.question || ''}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.4">${scene.question || ''}</div>
                   ${bodyHtml}
                   ${feedbackHtml}
                 </div>
@@ -3233,7 +3233,7 @@
                   <div style="background:var(--surface);border:1px solid var(--border);border-top:4px solid #1d6fa4;padding:40px 32px;text-align:center">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#1d6fa4;line-height:1">${pct}%</div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:16px">${correct}/${total} corretas</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
                       ${pct === 100 ? 'Perfeito — você usou o contexto para entender cada frase.' : pct >= 75 ? 'Bom trabalho. O contexto está guiando sua compreensão.' : 'Continue. Cada frase que você encontra em contexto real fica mais clara.'}
                     </div>
                     <button class="btn-check" style="background:#1d6fa4;border:none;color:#fff;padding:10px 28px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer"
@@ -3281,7 +3281,7 @@
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Qual é o significado desta frase em contexto?</div>
                     <div style="background:var(--bg2);border-left:4px solid #1d6fa4;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:14px">
                       <span style="font-size:28px;flex-shrink:0">🖼️</span>
-                      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);line-height:1.5">${item.sentence}</div>
+                      <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);line-height:1.5">${item.sentence}</div>
                     </div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px">Escolha a tradução correta:</div>
                     <div style="display:flex;flex-direction:column;gap:8px">${optHtml}</div>

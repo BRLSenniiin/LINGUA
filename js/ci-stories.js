@@ -257,7 +257,7 @@
                 <div class="method-info-row"><span class="method-info-key">Approach</span><span class="method-info-val">${m.tag}</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:var(--gold);padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
                 <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--ink4);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif">— ${m.author}</div>
               </div>
             </aside>
@@ -429,7 +429,7 @@
               <div class="scene-text-box" id="scene-text-box">
                 ${
                   isListen
-                    ? `<div style="text-align:center;padding:20px;color:var(--ink4);font-style:italic;font-family:'Playfair Display',serif;font-size:16px">
+                    ? `<div style="text-align:center;padding:20px;color:var(--ink4);font-style:italic;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px">
                       🎧 Listen carefully...<br>
                       <button class="btn-scene-nav" style="margin-top:12px;font-size:11px" onclick="revealText()">Show text</button>
                      </div>`
@@ -733,7 +733,7 @@
                     .map(
                       (w) => `
                     <div style="background:var(--surface);border:1px solid var(--border);padding:12px 14px">
-                      <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);font-style:italic;margin-bottom:4px">${w}</div>
+                      <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);font-style:italic;margin-bottom:4px">${w}</div>
                       <div style="font-size:10px;color:var(--ink4);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">
                         vista em ${wb[w].length} ${wb[w].length === 1 ? 'história' : 'histórias'}
                       </div>

@@ -1014,7 +1014,7 @@
         }).join('');
         return `<div>
                 <div style="margin-bottom:20px">
-                  <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px">Central Music</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px">Central Music</div>
                   <div style="font-size:13px;color:var(--ink3)">Aprenda inglês através de músicas reais. Cada música, uma pequena jornada.</div>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">${cards}</div>
@@ -2353,7 +2353,7 @@
         return `<div style="text-align:center;padding:8px 0">
                 <div style="font-size:48px;margin-bottom:8px">${song.emoji}</div>
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:4px">Música concluída</div>
-                <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:2px">${song.title}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:2px">${song.title}</div>
                 <div style="font-size:13px;color:var(--ink3);margin-bottom:20px">${song.artist}</div>
                 <div style="display:inline-block;padding:10px 24px;background:${score === 3 ? 'var(--gold-dim)' : 'var(--red-dim)'};border-radius:20px;margin-bottom:20px">
                   <span style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:${score === 3 ? 'var(--gold)' : 'var(--red)'}">${pct}%</span>

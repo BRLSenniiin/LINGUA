@@ -313,7 +313,7 @@
                 <div class="method-info-row"><span class="method-info-key">Minigames</span><span class="method-info-val">5 modes</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:#1d6fa4;padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
               </div>
               <button class="btn-scene-nav primary" onclick="switchVPTab('patterns')"
                 style="width:100%;text-align:center;background:#1d6fa4;color:#fff;border-color:#1d6fa4;margin-top:12px">
@@ -366,7 +366,7 @@
               <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.12s"
                 onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background=''"
                 onclick="AudioEngine.speak('${ex.sentence.replace(/'/g, "\\'")}', ()=>{})">
-                <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);flex:1;line-height:1.5">
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;color:var(--ink);flex:1;line-height:1.5">
                   ${highlighted}${ex.note ? ` <em style="font-size:11px;color:var(--ink4)">${ex.note}</em>` : ''}
                 </div>
                 <div style="font-size:11px;color:var(--ink4);flex-shrink:0">▶</div>
@@ -501,7 +501,7 @@
             <div style="background:var(--surface);border:1px solid var(--border);border-top:4px solid #1d6fa4;padding:36px 32px;text-align:center">
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#1d6fa4;line-height:1">${pct}%</div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:16px">${correct}/${total} correct</div>
-              <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
                 ${pct === 100 ? 'Perfeito — você identificou todos os padrões.' : pct >= 75 ? 'Bom trabalho. Os padrões estão se tornando automáticos.' : 'Continue. Cada vez que você os encontrar, fica mais claro.'}
               </div>
               <button class="btn-check" style="background:#1d6fa4;border:none;color:#fff;padding:10px 28px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer"
@@ -518,7 +518,7 @@
         const sentencesHtml = game.sentences
           .map(
             (s) => `
-          <div style="background:var(--bg2);border-left:3px solid ${cat?.color || '#1d6fa4'};padding:10px 14px;margin-bottom:6px;font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.5">
+          <div style="background:var(--bg2);border-left:3px solid ${cat?.color || '#1d6fa4'};padding:10px 14px;margin-bottom:6px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.5">
             ${s}
           </div>`
           )
@@ -592,13 +592,13 @@
               <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;background:${color}12;border:1px solid ${color}44;color:${color}">${item.category}</span>
               </div>
-              <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.7;margin-bottom:12px">
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.7;margin-bottom:12px">
                 ${before}<span style="border-bottom:3px solid ${color};padding:0 4px;min-width:100px;display:inline-block;color:${color};font-style:italic;text-align:center">${val || '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>${after || ''}
               </div>
               <div style="font-size:11px;color:var(--ink4);font-style:italic;margin-bottom:10px">${item.hint}</div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                 <input type="text" value="${val}"
-                  style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:8px 12px;font-size:14px;font-family:'Playfair Display',serif;outline:none;transition:border-color 0.15s"
+                  style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:8px 12px;font-size:14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;outline:none;transition:border-color 0.15s"
                   placeholder="Complete a frase..."
                   oninput="updateVPBuilder(${i}, this.value)"
                   onfocus="this.style.borderColor='${color}'"
@@ -683,7 +683,7 @@
 
           return `
             <div style="background:var(--surface);border:1px solid ${assigned ? (isCorrect ? '#2d6a4f44' : 'var(--red)') : 'var(--border)'};padding:12px 16px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-              <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);flex:1">${item.sentence}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);flex:1">${item.sentence}</div>
               <div style="display:flex;gap:5px;flex-wrap:wrap">
                 ${cats
                   .map((c) => {
@@ -743,7 +743,7 @@
             <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:12px">
               <div style="padding:16px 20px;border-bottom:1px solid var(--border)">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:8px">Sentence ${i + 1} — Fix the error</div>
-                <div style="background:rgba(139,26,26,0.06);border-left:3px solid var(--red);padding:10px 14px;font-family:'Playfair Display',serif;font-size:17px;color:var(--red2);margin-bottom:14px;display:flex;align-items:center;gap:10px">
+                <div style="background:rgba(139,26,26,0.06);border-left:3px solid var(--red);padding:10px 14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--red2);margin-bottom:14px;display:flex;align-items:center;gap:10px">
                   <span style="font-size:14px">✗</span> ${item.wrong}
                 </div>
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--ink3);text-transform:uppercase;margin-bottom:8px">What is the correct form?</div>

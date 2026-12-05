@@ -1227,7 +1227,7 @@
 
             <div class="modal-end" id="lw-bz-end-area">
               <div style="font-size: 48px; margin-bottom: 12px">🏆</div>
-              <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:var(--bz-ink);margin-bottom:12px">Blitz Concluído!</h2>
+              <h2 style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:30px;color:var(--bz-ink);margin-bottom:12px">Blitz Concluído!</h2>
               <p style="color:var(--bz-ink-muted);font-size:15px;line-height:1.6" id="lw-bz-end-stats"></p>
               <button class="btn-action" onclick="lwBzRestart()">Jogar Novamente (Speedrun) ↺</button>
               <button class="btn-action" style="background:var(--bz-green);margin-left:10px" onclick="ciGameState.lw.stage='p1-sr';renderLivingWorlds();scrollToCIContent()">Continuar pra Fase 1 →</button>
@@ -1569,7 +1569,7 @@
 
               <div class="modal-end" id="sr-end-area">
                 <div style="font-size:48px;margin-bottom:12px">🏆</div>
-                <h2 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--sr-ink);margin-bottom:12px">Cenas Restauradas com Sucesso!</h2>
+                <h2 style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:26px;color:var(--sr-ink);margin-bottom:12px">Cenas Restauradas com Sucesso!</h2>
                 <p style="color:var(--sr-ink-muted);font-size:15px;line-height:1.6" id="sr-end-stats"></p>
                 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
                   <button class="btn-next-step" style="background:var(--sr-red)" onclick="lwSrRestart()">Restaurar Novamente ↺</button>
@@ -1864,7 +1864,7 @@
 
             <div class="end-modal" id="lw-srt-modal-win">
               <div style="font-size: 48px; margin-bottom: 10px">🏆</div>
-              <h2 style="font-family:'Playfair Display',serif; font-size: 26px; margin-bottom: 8px">${(content.phase1.sorterWinTitle) || 'Tudo Organizado!'}</h2>
+              <h2 style="font-family:'Libre Caslon Text', 'Playfair Display',serif; font-size: 26px; margin-bottom: 8px">${(content.phase1.sorterWinTitle) || 'Tudo Organizado!'}</h2>
               <p style="color: var(--srt-ink-muted); font-size: 15px">Você dominou o vocabulário e garantiu um bônus de <strong>+50 XP</strong>!</p>
               <button class="btn-action" onclick="lwSorterFullReset()">Jogar Novamente ↺</button>
               <button class="btn-action" style="background:var(--srt-gold);margin-left:8px" onclick="ciGameState.lw.stage='p1-matcher';renderLivingWorlds();scrollToCIContent()">Continuar →</button>
@@ -1872,7 +1872,7 @@
 
             <div class="end-modal" id="lw-srt-modal-checkpoint">
               <div style="font-size: 48px; margin-bottom: 10px">🛡️</div>
-              <h2 style="font-family:'Playfair Display',serif; font-size: 26px; color: var(--srt-gold); margin-bottom: 8px">Checkpoint Ativado!</h2>
+              <h2 style="font-family:'Libre Caslon Text', 'Playfair Display',serif; font-size: 26px; color: var(--srt-gold); margin-bottom: 8px">Checkpoint Ativado!</h2>
               <p style="color: var(--srt-ink-muted); font-size: 15px; line-height: 1.5; max-width: 480px; margin: 0 auto">
                 Suas 3 vidas acabaram, mas <strong>seu XP acumulado e seus acertos permanecem intactos</strong>!<br>
                 Recarregamos suas 3 vidas para você terminar o desafio.
@@ -2254,7 +2254,7 @@
         card.innerHTML = `
           <div style="text-align:center;padding:20px 0">
             <div style="font-size:48px;margin-bottom:10px">🎉</div>
-            <h2 style="font-family:'Playfair Display',serif;font-size:24px;color:var(--mtc-ink);margin-bottom:10px">Excelente! Você dominou 100% das 12 expressões literárias de Mole & Rat!</h2>
+            <h2 style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:24px;color:var(--mtc-ink);margin-bottom:10px">Excelente! Você dominou 100% das 12 expressões literárias de Mole & Rat!</h2>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--mtc-gold);margin-bottom:20px">⭐ ${lwMatcherState.xp} XP final</div>
             <button class="btn-next" style="display:inline-block;width:auto;padding:12px 26px" onclick="renderLivingWorlds()">Jogar Novamente ↺</button>
             <button class="btn-next" style="display:inline-block;width:auto;padding:12px 26px;background:#1e293b;margin-left:8px" onclick="ciGameState.lw.stage='p1-vcm';renderLivingWorlds();scrollToCIContent()">Continuar pra Fase 1 →</button>
@@ -2795,7 +2795,7 @@
           <div onclick="lwOpenWorld('${w.id}')" style="background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:border-color .15s" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">
             <div style="font-size:32px">${w.icon}</div>
             <div>
-              <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:4px">${w.name}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:4px">${w.name}</div>
               <div style="font-size:12.5px;color:var(--ink3);line-height:1.5">${w.desc}</div>
             </div>
           </div>`
@@ -2867,7 +2867,7 @@
                 return `
               <div onclick="lwStartScene('${sc.id}')" style="background:var(--surface);border:2px solid ${done ? '#2d6a4f' : 'var(--border)'};border-radius:10px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .15s">
                 <div>
-                  <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);margin-bottom:3px">${sc.title}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);margin-bottom:3px">${sc.title}</div>
                   <div style="font-size:12px;color:var(--ink3);line-height:1.4">${sc.subtitle}</div>
                 </div>
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:${done ? '#2d6a4f' : 'var(--ink4)'};white-space:nowrap">${done ? '✔ Feita' : '▶ Jogar'}</div>
@@ -3418,7 +3418,7 @@
           </div>
           <div id="lw-flash-wrap" class="lw-flash" style="border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--surface)">
             <div style="display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 14px;border-radius:20px;margin-bottom:10px">${term.type}</div>
-            <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin:0 0 10px">${term.term}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin:0 0 10px">${term.term}</div>
             <div style="font-size:13px;color:var(--ink3);font-style:italic;line-height:1.6;margin-bottom:16px;padding:10px 13px;background:var(--bg2);border-left:3px solid var(--border)">"${term.context}"</div>
             ${
               !lw.flashRunning && !answered
@@ -3452,7 +3452,7 @@
           ${lwHeader('← Cenas', 'lwBackToScenes()', scene.title + ' — Flash Reaction (FASE 2 JOGO 3)')}
           <div class="lw-flash-result" style="text-align:center;padding:24px 10px">
             <div style="font-size:44px;margin-bottom:8px">${passed ? '⚡' : '📖'}</div>
-            <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px">${passed ? 'Reflexos afiados!' : 'Vale a pena reler'}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px">${passed ? 'Reflexos afiados!' : 'Vale a pena reler'}</div>
             <div style="font-size:12.5px;color:var(--ink4);margin-bottom:20px">${
               passed ? 'Você mandou bem nos phrasal verbs e expressões da cena.' : 'O desempenho ficou baixo — dá uma olhada de novo no texto e tenta outra vez.'
             }</div>
@@ -3652,7 +3652,7 @@
 
         return `<div class="lw-connector">${header}${progressBar}
           <div style="padding:16px;border-radius:12px;background:var(--surface2)">
-            <div style="font-family:'Playfair Display',serif;font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:14px">${sceneText}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:14px">${sceneText}</div>
             ${hintBtn}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${optionsHtml}</div>
           </div>
@@ -3666,7 +3666,7 @@
           ${lwHeader('← Cenas', 'lwBackToScenes()', scene.title + ' — Conectores (FASE 2 JOGO 4)')}
           <div class="lw-connector-result" style="text-align:center;padding:24px 10px">
             <div style="font-size:44px;margin-bottom:8px">🏆</div>
-            <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px">Jornada concluída!</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px">Jornada concluída!</div>
             <div style="font-size:12.5px;color:var(--ink4);margin-bottom:20px">Você praticou o uso e a posição de todos os conectores da história do piquenique.</div>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:0 auto 22px">
               <div style="background:var(--bg2);padding:14px;border-radius:10px"><div style="font-size:22px;font-weight:800;color:var(--gold2)">${lw.connXP}</div><div style="font-size:10px;color:var(--ink4);letter-spacing:1px;text-transform:uppercase">XP nesta partida</div></div>
@@ -3760,7 +3760,7 @@
           ${lwHeader('← Cenas', 'lwBackToScenes()', scene.title + ' — Progresso')}
           <div style="text-align:center;padding:24px 10px">
             <div style="font-size:44px;margin-bottom:8px">🏁</div>
-            <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px">Cena concluída!</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px">Cena concluída!</div>
             <div style="font-size:12.5px;color:var(--ink4);margin-bottom:18px">O caminho todo — Combine os Verbos, Teatrinho, Reação Rápida, Conectores e Edição Master — soma pro mesmo progresso.</div>
 
             <div style="max-width:340px;margin:0 auto 20px;background:#1e293b;border-radius:14px;padding:16px 18px">
@@ -3865,7 +3865,7 @@
           ${lwHeader('← Cenas', 'lwBackToScenes()', scene.title + ' — Resultado da Fase 1')}
           <div style="text-align:center;padding:10px 10px 22px">
             <div style="font-size:40px;margin-bottom:6px">${badge.icon}</div>
-            <div style="font-family:'Playfair Display',serif;font-size:19px;color:var(--ink);margin-bottom:4px">${badge.label}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;color:var(--ink);margin-bottom:4px">${badge.label}</div>
             <div style="font-size:12px;color:var(--ink4)">Fase 1 concluída — vamos ver como foi</div>
           </div>
 

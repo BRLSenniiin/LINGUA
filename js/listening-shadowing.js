@@ -539,7 +539,7 @@
                 <div class="method-info-row"><span class="method-info-key">Phases</span><span class="method-info-val">4 per track</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:#1d6fa4;padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
               </div>
               <button class="btn-scene-nav primary" onclick="switchLSTab('tracks')"
                 style="width:100%;text-align:center;background:#1d6fa4;color:#fff;border-color:#1d6fa4;margin-top:12px">
@@ -695,7 +695,7 @@
             <div style="padding:24px">
               <div style="margin-bottom:20px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Topic</div>
-                <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);font-style:italic">${track.topic}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);font-style:italic">${track.topic}</div>
               </div>
               <div style="margin-bottom:24px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Key vocabulary — these words will appear in the audio</div>
@@ -705,7 +705,7 @@
                       (w) => `
                     <div style="background:rgba(29,111,164,0.06);border:1px solid rgba(29,111,164,0.25);padding:8px 14px;cursor:pointer;transition:all 0.15s"
                       onclick="AudioEngine.speak('${w}',()=>{}); this.style.background='rgba(29,111,164,0.15)'; setTimeout(()=>this.style.background='rgba(29,111,164,0.06)',800)">
-                      <div style="font-family:'Playfair Display',serif;font-size:16px;color:#1d6fa4;font-style:italic">${w}</div>
+                      <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;color:#1d6fa4;font-style:italic">${w}</div>
                       <div style="font-size:9px;color:var(--ink4);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:2px">tap to hear</div>
                     </div>`
                     )
@@ -740,7 +740,7 @@
                 </button>
                 ${
                   isRevealed
-                    ? `<div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.6;flex:1">
+                    ? `<div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.6;flex:1">
                       ${line.text.replace(new RegExp(`(${line.chunks.map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi'), `<strong style="color:#2d6a4f;border-bottom:2px solid rgba(45,106,79,0.3)">$1</strong>`)}
                      </div>`
                     : `<button onclick="lsState.listenLineRevealed[${i}]=true;renderLSTrackView()"
@@ -804,7 +804,7 @@
             <div style="background:var(--surface);border:1px solid var(--border);padding:36px 32px;text-align:center">
               <div style="font-size:36px;margin-bottom:12px">🗣️</div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:#7b3fa0;margin-bottom:6px">Todas linhas shadowed!</div>
-              <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink3);max-width:360px;margin:0 auto 24px;line-height:1.7">
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink3);max-width:360px;margin:0 auto 24px;line-height:1.7">
                 Repita cada linha quantas vezes precisar. Quando sentir o ritmo, siga em frente.
               </div>
               <button class="btn-check" style="background:#7b3fa0;border:none;color:#fff;padding:12px 32px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer"
@@ -833,7 +833,7 @@
               <div style="background:#fffbf0;border-left:3px solid var(--gold);padding:10px 16px;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.7">
                 <strong>Como fazer:</strong> Pressione ▶ e repita imediatamente a frase em voz alta. Tente copiar o <em>ritmo</em> e a <em>entonação</em> — não só as palavras. Repita até sentir o fluxo natural.
               </div>
-              <div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);line-height:1.8;margin-bottom:20px;text-align:center;padding:20px;background:var(--bg2);border:1px solid var(--border)">
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:24px;color:var(--ink);line-height:1.8;margin-bottom:20px;text-align:center;padding:20px;background:var(--bg2);border:1px solid var(--border)">
                 ${highlighted}
               </div>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">
@@ -885,7 +885,7 @@
 
             return `
             <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">
-              <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:12px;line-height:1.5">${qi + 1}. ${q.q}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:12px;line-height:1.5">${qi + 1}. ${q.q}</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px">${optHtml}</div>
               ${
                 chosen !== undefined
@@ -953,7 +953,7 @@
             <div style="font-size:40px;margin-bottom:12px">🎧</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#1d6fa4;line-height:1">${pct}%</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:14px">${correct}/${total} comprehension questions</div>
-            <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:400px;margin:0 auto 24px;line-height:1.7">
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:400px;margin:0 auto 24px;line-height:1.7">
               ${pct === 100 ? 'Compreensão perfeita. Faça o shadowing mais uma vez para fluência total.' : pct >= 75 ? 'Strong listening session. Revisit any difficult linhas before moving on.' : 'Bom esforço. Repita a fase de escuta mais uma vez e veja o que muda.'}
             </div>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -1075,7 +1075,7 @@
                 placeholder="Escreva o que você entendeu — com suas próprias palavras..."
                 onfocus="this.style.borderColor='#1d6fa4'" onblur="this.style.borderColor='var(--border)'"
                 oninput="if(!lsState.gapAnswers['rebuild'])lsState.gapAnswers['rebuild']={};lsState.gapAnswers['rebuild'][${i}]=this.value">${val}</textarea>
-              <div id="ls-rb-reveal-${i}" style="display:none;margin-top:8px;background:var(--bg2);border-left:3px solid #1d6fa4;padding:10px 14px;font-family:'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.6">
+              <div id="ls-rb-reveal-${i}" style="display:none;margin-top:8px;background:var(--bg2);border-left:3px solid #1d6fa4;padding:10px 14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.6">
                 ${line.text}
               </div>
               <button onclick="document.getElementById('ls-rb-reveal-${i}').style.display='block';this.style.display='none'"
@@ -1110,7 +1110,7 @@
             const highlighted = line.text.replace(new RegExp(`(${line.chunks.map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi'), `<strong style="color:#7b3fa0;border-bottom:2px solid rgba(123,63,160,0.3)">$1</strong>`);
             return `
             <div style="background:var(--surface);border:1px solid var(--border);padding:18px 20px;margin-bottom:10px">
-              <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.7;margin-bottom:14px;text-align:center">${highlighted}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.7;margin-bottom:14px;text-align:center">${highlighted}</div>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
                 <button onclick="AudioEngine.speak('${line.audio_text.replace(/'/g, "\\'")}',()=>{})"
                   style="background:#7b3fa0;color:#fff;border:none;padding:10px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;cursor:pointer">
@@ -1167,7 +1167,7 @@
                 style="background:#c4922a;color:#fff;border:none;padding:5px 12px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;flex-shrink:0;margin-top:2px">
                 ▶ ${li + 1}
               </button>
-              <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.7;flex:1">${lineHtml}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.7;flex:1">${lineHtml}</div>
             </div>`;
           })
           .join('');
@@ -1210,7 +1210,7 @@
 
             return `
             <div style="background:var(--surface);border:1px solid var(--border);padding:16px 20px;margin-bottom:10px">
-              <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.7;margin-bottom:12px">
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.7;margin-bottom:12px">
                 ${item.pre} <span style="border-bottom:3px solid ${isAnswered ? (isCorrect ? '#2d6a4f' : 'var(--red)') : 'var(--gold)'};padding:0 4px;color:${isAnswered ? (isCorrect ? '#2d6a4f' : 'var(--red)') : 'var(--gold2)'};font-style:italic;min-width:80px;display:inline-block;text-align:center">
                   ${isAnswered ? val : '___'}
                 </span> ${item.post}
@@ -1219,7 +1219,7 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <input type="text" value="${val}"
                   placeholder="Complete a lacuna..."
-                  style="flex:1;min-width:180px;background:var(--bg);border:1px solid ${isAnswered ? (isCorrect ? '#2d6a4f44' : 'rgba(139,26,26,0.3)') : 'var(--border)'};color:var(--ink);padding:8px 12px;font-size:14px;font-family:'Playfair Display',serif;outline:none;transition:border-color 0.15s"
+                  style="flex:1;min-width:180px;background:var(--bg);border:1px solid ${isAnswered ? (isCorrect ? '#2d6a4f44' : 'rgba(139,26,26,0.3)') : 'var(--border)'};color:var(--ink);padding:8px 12px;font-size:14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;outline:none;transition:border-color 0.15s"
                   oninput="if(!lsState.gapAnswers['gap'])lsState.gapAnswers['gap']={};lsState.gapAnswers['gap'][${i}]=this.value;renderLSGameGap(LS_TRACKS.find(t=>t.id==='${track.id}'))"
                   onfocus="this.style.borderColor='#1d6fa4'" onblur="this.style.borderColor=''">
                 <button onclick="AudioEngine.speak('${(item.pre + ' ' + item.blank + ' ' + item.post).trim().replace(/'/g, "\\'")}',()=>{})"
@@ -1260,7 +1260,7 @@
             (line, i) => `
           <div style="background:var(--surface);border:1px solid var(--border);padding:18px 20px;margin-bottom:12px">
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Line ${i + 1}</div>
-            <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.7;margin-bottom:14px">${line.text}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.7;margin-bottom:14px">${line.text}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
               <button onclick="AudioEngine.speak('${line.audio_text.replace(/'/g, "\\'")}',()=>{})"
                 style="background:#1d6fa4;color:#fff;border:none;padding:9px 20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;cursor:pointer">

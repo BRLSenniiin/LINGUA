@@ -17062,7 +17062,7 @@
                       onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink3)'">← Jogos</button>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red)">Conversation Discovery</div>
                   </div>
-                  <div style="font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:8px">O que você não reconheceu ainda?</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:clamp(22px,4vw,32px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:8px">O que você não reconheceu ainda?</div>
                   <div style="font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:16px">Cada frase veio de algum lugar real — uma série, um jogo, um livro. Escolha a que despertou curiosidade.</div>
                   <button onclick="cdStartRandom()" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:6px;border:none;background:var(--red);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-bottom:24px;transition:opacity .15s"
                       onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
@@ -17148,7 +17148,7 @@
                   <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:32px;margin-bottom:28px;position:relative;overflow:hidden">
                     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent)"></div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:12px">NPC</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,26px);font-weight:700;font-style:italic;color:var(--ink);line-height:1.3">${e.phrase}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:clamp(18px,4vw,26px);font-weight:700;font-style:italic;color:var(--ink);line-height:1.3">${e.phrase}</div>
                     <div style="margin-top:18px;font-size:13px;color:var(--ink3);line-height:1.6">Apenas leia. Sem tradução. Sem ajuda. O que você acha que significa?</div>
                   </div>
                   <button onclick="cdGoStage(2)" style="${cdBtnStyle()}">Continuar →</button>`;
@@ -17240,7 +17240,7 @@
                   <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden">
                     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),#4a9e6a,transparent)"></div>
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink4);margin-bottom:12px">Hoje você aprendeu</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#e8b060;margin-bottom:4px">${e.summary.en}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:26px;font-weight:700;color:#e8b060;margin-bottom:4px">${e.summary.en}</div>
                     <div style="font-size:15px;color:var(--ink3);margin-bottom:18px">${e.summary.pt}</div>
                     <div style="font-size:14px;color:var(--ink2);line-height:1.7;padding-top:16px;border-top:1px solid var(--border)">${e.summary.situation}</div>
                     <div style="margin-top:18px;font-size:13px;color:var(--ink2);line-height:1.7;padding:13px 15px;border:1px solid rgba(200,148,58,.2);border-radius:6px;background:rgba(200,148,58,.04);white-space:pre-line">${e.summary.warn}</div>
@@ -17277,7 +17277,7 @@
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">Parte 1 — Localização</div>
                   <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:16px">
                     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:10px">Chunk-alvo: ${chunkLabel}</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.5">"${highlightedTarget}"</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.5">"${highlightedTarget}"</div>
                   </div>
                   <div style="font-size:15px;color:var(--ink2);margin-bottom:14px;line-height:1.5">Qual frase em português é a tradução desta frase?</div>
                   <div id="cd-part1-opts" style="display:flex;flex-direction:column;gap:8px">${part1OptsHtml}</div>
@@ -17394,7 +17394,7 @@
                     <div style="font-size:14px;color:var(--ink2);line-height:1.8">${mainText.replace(/\n/g, '<br>').replace(/\r/g, '<br>')}</div>
                   </div>
                   <div style="font-size:15px;color:var(--ink2);margin-bottom:20px;line-height:1.5">${altQ}</div>`
-          : `<div style="font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--ink);margin-bottom:5px">${mainText}</div>
+          : `<div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--ink);margin-bottom:5px">${mainText}</div>
                    <div style="font-size:12px;color:var(--ink4);margin-bottom:24px">${subText}</div>`;
 
         return `

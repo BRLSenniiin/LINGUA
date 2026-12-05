@@ -1522,7 +1522,7 @@
                 <div class="method-info-row"><span class="method-info-key">Minigames</span><span class="method-info-val">5 modes</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:#52796f;padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
               </div>
               <button class="btn-scene-nav primary" onclick="switchCFTab('connectors')"
                 style="width:100%;text-align:center;background:#52796f;color:#fff;border-color:#52796f;margin-top:12px">
@@ -1580,7 +1580,7 @@
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink4)">${cn.register}</span>
               </div>
               <div style="padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px">
-                <span style="font-family:'Playfair Display',serif;font-size:14px;color:var(--ink2);font-style:italic;line-height:1.5;flex:1">
+                <span style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;color:var(--ink2);font-style:italic;line-height:1.5;flex:1">
                   ${cn.example.replace(cn.word, `<strong style="color:${cat.color};font-style:normal">${cn.word}</strong>`)}
                 </span>
                 <span style="font-size:11px;color:var(--ink4);flex-shrink:0">▶</span>
@@ -1685,7 +1685,7 @@
             <div style="background:var(--surface);border:1px solid var(--border);border-top:4px solid #52796f;padding:36px 32px;text-align:center">
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#52796f;line-height:1">${pct}%</div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--ink4);text-transform:uppercase;margin-bottom:16px">${correct}/${total} correct</div>
-              <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink2);max-width:380px;margin:0 auto 24px;line-height:1.7">
                 ${pct === 100 ? 'Perfeito — você identificou todas as relações lógicas.' : pct >= 75 ? 'Bom. As relações lógicas estão se tornando automáticas.' : 'Continue. Cada relação que você analisa aprofunda o padrão.'}
               </div>
               <button class="btn-check" style="background:#52796f;border:none;color:#fff;padding:10px 28px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer"
@@ -1723,9 +1723,9 @@
             <div style="padding:24px">
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:16px">What connector best links these two ideas?</div>
               <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
-                <div style="background:var(--bg2);border-left:3px solid #52796f;padding:14px 18px;font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);line-height:1.5">${game.partA}</div>
+                <div style="background:var(--bg2);border-left:3px solid #52796f;padding:14px 18px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);line-height:1.5">${game.partA}</div>
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--ink4);text-align:center">→</div>
-                <div style="background:var(--bg2);border-left:3px solid var(--border);padding:14px 18px;font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);line-height:1.5">${game.partB}</div>
+                <div style="background:var(--bg2);border-left:3px solid var(--border);padding:14px 18px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);line-height:1.5">${game.partB}</div>
               </div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px">Choose the connector:</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">${optHtml}</div>
@@ -1770,7 +1770,7 @@
             <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:12px">
               <div style="padding:16px 20px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:#52796f;text-transform:uppercase;margin-bottom:10px">Sentence ${i + 1}</div>
-                <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.7;margin-bottom:14px">
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--ink);line-height:1.7;margin-bottom:14px">
                   ${item.sentence_a} <span style="color:#52796f;border-bottom:2px solid #52796f44;font-style:italic">[___]</span> ${item.sentence_b}
                 </div>
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Choose the connector:</div>
@@ -1885,14 +1885,14 @@
               <div style="padding:16px 20px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:#52796f;text-transform:uppercase;margin-bottom:10px">Sentence ${i + 1}</div>
                 <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
-                  <div style="background:var(--bg2);border-left:3px solid #52796f;padding:10px 14px;font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);flex:1;min-width:160px">${item.a}</div>
-                  <div style="background:var(--bg2);border-left:3px solid var(--border);padding:10px 14px;font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);flex:1;min-width:160px">${item.b}</div>
+                  <div style="background:var(--bg2);border-left:3px solid #52796f;padding:10px 14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);flex:1;min-width:160px">${item.a}</div>
+                  <div style="background:var(--bg2);border-left:3px solid var(--border);padding:10px 14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink);flex:1;min-width:160px">${item.b}</div>
                 </div>
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">Combine into one sentence:</div>
                 <div style="display:flex;gap:8px;align-items:center">
                   <input type="text" value="${val}"
                     placeholder="Combine as duas frases em uma só..."
-                    style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:10px 14px;font-size:14px;font-family:'Playfair Display',serif;outline:none;transition:border-color 0.15s"
+                    style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:10px 14px;font-size:14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;outline:none;transition:border-color 0.15s"
                     oninput="cfState.mergeInputs[${i}]=this.value"
                     onfocus="this.style.borderColor='#52796f'"
                     onblur="this.style.borderColor='var(--border)'"
@@ -1958,7 +1958,7 @@
         return `<div style="background:${color};padding:13px 20px"><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff">${title}</div><div style="font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px">${sub}</div></div>`;
       }
       function ccSentBox(html, color) {
-        return `<div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.85;padding:16px 20px;background:var(--bg2);border-left:4px solid ${color};margin-bottom:10px">${html}</div>`;
+        return `<div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.85;padding:16px 20px;background:var(--bg2);border-left:4px solid ${color};margin-bottom:10px">${html}</div>`;
       }
       function ccImg(desc) {
         if (!desc) return '';
@@ -2153,14 +2153,14 @@
         const exHtml = phase.examples
           .map((ex) => {
             const exs = ex.replace(/'/g, "\\'");
-            return `<div style="font-family:'Playfair Display',serif;font-size:13px;color:var(--ink2);line-height:1.6;padding:6px 12px;border-left:2px solid ${color}44;margin-bottom:3px;font-style:italic">${ex} <button onclick="typeof AudioEngine!=='undefined'&&AudioEngine.speak('${exs}',()=>{})" style="background:transparent;border:none;color:var(--ink4);cursor:pointer;font-size:10px">▶</button></div>`;
+            return `<div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:13px;color:var(--ink2);line-height:1.6;padding:6px 12px;border-left:2px solid ${color}44;margin-bottom:3px;font-style:italic">${ex} <button onclick="typeof AudioEngine!=='undefined'&&AudioEngine.speak('${exs}',()=>{})" style="background:transparent;border:none;color:var(--ink4);cursor:pointer;font-size:10px">▶</button></div>`;
           })
           .join('');
         return `<div style="padding:20px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:11px">${phase.prompt}</div>
                 <div style="display:flex;align-items:center;border:1px solid ${isDone ? '#2d6a4f44' : 'var(--border)'};overflow:hidden;margin-bottom:12px">
-                  <div style="background:${color};color:#fff;padding:10px 14px;font-family:'Playfair Display',serif;font-size:15px;white-space:nowrap;flex-shrink:0">${phase.starter}</div>
-                  <input type="text" id="cc-prod-input" value="${val}" placeholder="complete aqui..." style="flex:1;background:var(--bg);border:none;color:var(--ink);padding:10px 13px;font-size:14px;font-family:'Playfair Display',serif;outline:none;min-width:0;${isDone ? 'pointer-events:none' : ''}" oninput="cfState.cc.productionInput=this.value" onkeydown="if(event.key==='Enter')ccSubmitProd('${key}')">
+                  <div style="background:${color};color:#fff;padding:10px 14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;white-space:nowrap;flex-shrink:0">${phase.starter}</div>
+                  <input type="text" id="cc-prod-input" value="${val}" placeholder="complete aqui..." style="flex:1;background:var(--bg);border:none;color:var(--ink);padding:10px 13px;font-size:14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;outline:none;min-width:0;${isDone ? 'pointer-events:none' : ''}" oninput="cfState.cc.productionInput=this.value" onkeydown="if(event.key==='Enter')ccSubmitProd('${key}')">
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
                   <button onclick="ccSubmitProd('${key}')" ${isDone ? 'disabled' : ''} style="background:${color};border:none;color:#fff;padding:8px 20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;${isDone ? 'opacity:0.5' : ''}">Verificar →</button>

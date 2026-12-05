@@ -98,7 +98,7 @@
                 <div class="method-info-row"><span class="method-info-key">Chunks</span><span class="method-info-val">${LA_CHUNKS.length} patterns</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:var(--gold);padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
                 <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--ink4);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif">— Michael Lewis</div>
               </div>
               <button class="btn-scene-nav primary" onclick="switchLATab('chunks')"
@@ -580,7 +580,7 @@
                 <div class="method-info-row"><span class="method-info-key">Cards</span><span class="method-info-val">${SM_SENTENCES.length} available</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:var(--gold);padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
                 <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--ink4);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif">— Sentence Mining</div>
               </div>
               <div style="margin-top:12px">
@@ -629,7 +629,7 @@
         if (total === 0) {
           container.innerHTML = `
             <div class="sm-deck-wrap">
-              <div style="color:var(--ink4);font-style:italic;text-align:center;padding:60px 20px;font-family:'Playfair Display',serif;font-size:17px">
+              <div style="color:var(--ink4);font-style:italic;text-align:center;padding:60px 20px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px">
                 Nenhuma frase neste nível ainda.<br>
                 <small style="font-family:'Barlow',sans-serif;font-size:13px;margin-top:8px;display:block">Selecione um nível diferente ou adicione frases ao SM_SENTENCES.</small>
               </div>

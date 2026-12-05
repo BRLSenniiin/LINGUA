@@ -518,7 +518,7 @@
           const barColor = agg >= WB_DNA_THRESHOLD ? '#2d6a4f' : agg >= 40 ? 'var(--gold)' : 'var(--red)';
           return `<div onclick="renderWBWord('${wordData.word}')" style="background:var(--surface);border:1px solid ${dnaUnlocked ? 'var(--gold)' : 'var(--border)'};padding:16px 18px;cursor:pointer;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
-                    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:0.5px">${wordData.word}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:0.5px">${wordData.word}</div>
                     ${dnaUnlocked ? '<span style="font-size:18px">🧬</span>' : ''}
                   </div>
                   <div style="margin-bottom:10px">${diffBadge}</div>
@@ -583,7 +583,7 @@
 
                 <div style="background:var(--surface);border:1px solid var(--border);padding:22px 20px;margin-bottom:18px">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
-                    <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--ink);text-transform:uppercase">${word}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--ink);text-transform:uppercase">${word}</div>
                     <div style="text-align:right">
                       <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:${agg >= 70 ? '#2d6a4f' : agg >= 40 ? 'var(--gold)' : 'var(--red)'}">${agg}%</div>
                       <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4)">domínio geral</div>
@@ -661,19 +661,19 @@
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:#2a1c00;letter-spacing:1px;text-transform:uppercase">${word}</div>
                 </div>
                 <div style="background:var(--surface);border:1px solid var(--border);padding:24px 22px">
-                  <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--red2);text-align:center;margin-bottom:6px">${branch.meaning}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--red2);text-align:center;margin-bottom:6px">${branch.meaning}</div>
                   <div style="display:flex;justify-content:center;gap:8px;margin-bottom:18px">
                     <span style="background:var(--bg2);border:1px solid var(--border);color:var(--ink4);font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px">${branch.register}</span>
                     <span style="background:var(--bg2);border:1px solid var(--border);color:var(--ink4);font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px">freq. ${branch.frequency}</span>
                   </div>
                   <div style="background:var(--bg2);border-left:3px solid var(--red);padding:14px 16px;margin-bottom:10px">
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.7">${ex.en}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.7">${ex.en}</div>
                     <div style="font-size:13px;color:var(--ink3);margin-top:4px">${ex.pt}</div>
                   </div>
                   ${
                     branch.examples[1]
                       ? `<div style="background:var(--bg2);border-left:3px solid var(--red);padding:14px 16px;margin-bottom:16px">
-                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.7">${branch.examples[1].en}</div>
+                    <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.7">${branch.examples[1].en}</div>
                     <div style="font-size:13px;color:var(--ink3);margin-top:4px">${branch.examples[1].pt}</div>
                   </div>`
                       : ''
@@ -784,7 +784,7 @@
                 ${wbHeaderHtml('🔗 Same Meaning')}
                 <div style="background:var(--surface);border:1px solid var(--border);padding:22px 20px">
                   <div style="font-size:12px;color:var(--ink4);margin-bottom:10px">Qual das opções abaixo significa a mesma coisa que "<strong style="color:var(--red2)">${word}</strong>" neste ramo?</div>
-                  <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);margin-bottom:16px;text-transform:uppercase">${word}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);margin-bottom:16px;text-transform:uppercase">${word}</div>
                   <div style="display:flex;flex-direction:column;gap:8px">${optsHtml}</div>
                   ${feedback}
                   ${nextBtn}
@@ -869,7 +869,7 @@
                 ${wbHeaderHtml('🎯 Meaning Hunter')}
                 <div style="background:var(--surface);border:1px solid var(--border);padding:22px 20px">
                   <div style="font-size:12px;color:var(--ink4);margin-bottom:10px">Em qual sentido "<strong style="color:var(--red2)">${word}</strong>" está sendo usado nesta frase?</div>
-                  <div style="background:var(--bg2);border-left:3px solid var(--red);padding:14px 16px;font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);margin-bottom:16px;line-height:1.7">"${highlightedEn}"</div>
+                  <div style="background:var(--bg2);border-left:3px solid var(--red);padding:14px 16px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);margin-bottom:16px;line-height:1.7">"${highlightedEn}"</div>
                   <div style="display:flex;flex-direction:column;gap:8px">${optsHtml}</div>
                   ${feedback}
                   ${nextBtn}
@@ -1063,7 +1063,7 @@
                 <div style="background:linear-gradient(135deg,var(--gold),#c4922a);padding:32px 24px;text-align:center;margin-bottom:0">
                   <div style="font-size:44px;margin-bottom:8px">🧬</div>
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,0.55)">WORD DNA DESBLOQUEADO</div>
-                  <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#2a1c00;text-transform:uppercase">${word}</div>
+                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:36px;font-weight:700;color:#2a1c00;text-transform:uppercase">${word}</div>
                   <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:rgba(0,0,0,0.6)">Domínio agregado: ${agg}%</div>
                 </div>
                 <div style="background:var(--surface);border:1px solid var(--border);padding:22px 20px">
@@ -1072,7 +1072,7 @@
                   <div style="margin-bottom:14px"><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4)">Frequência por ramo</span><div style="font-size:14px;color:var(--ink2);margin-top:2px">${freqSummary}</div></div>
                   <div style="margin-bottom:14px"><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4)">Registro</span><div style="font-size:14px;color:var(--ink2);margin-top:2px">${registerSummary}</div></div>
                   <div style="margin-bottom:14px;background:var(--red-dim);border-left:3px solid var(--red);padding:12px 14px"><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red2)">🇧🇷 Erro mais comum de brasileiros</span><div style="font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.7">${mostCommonTrap}</div></div>
-                  ${relatedWords.length ? `<div><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4)">Palavras relacionadas no sistema</span><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${relatedWords.map((w) => `<span onclick="renderWBWord('${w}')" style="cursor:pointer;background:var(--bg2);border:1px solid var(--border);padding:4px 10px;font-family:'Playfair Display',serif;font-size:13px;color:var(--ink2)">${w}</span>`).join('')}</div></div>` : ''}
+                  ${relatedWords.length ? `<div><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4)">Palavras relacionadas no sistema</span><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${relatedWords.map((w) => `<span onclick="renderWBWord('${w}')" style="cursor:pointer;background:var(--bg2);border:1px solid var(--border);padding:4px 10px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:13px;color:var(--ink2)">${w}</span>`).join('')}</div></div>` : ''}
                 </div>`;
       }
 

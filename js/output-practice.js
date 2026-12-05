@@ -346,7 +346,7 @@
                 <div class="method-info-row"><span class="method-info-key">Minigames</span><span class="method-info-val">5 modes</span></div>
               </div>
               <div class="method-info-box" style="border-top-color:#c4922a;padding:20px">
-                <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:10px">"${m.summary}"</div>
               </div>
               <div style="margin-top:12px;background:var(--surface);border:1px solid var(--border);border-top:3px solid #c4922a;padding:16px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px">Best minigames to start</div>
@@ -493,7 +493,7 @@
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;background:rgba(196,146,42,0.1);border:1px solid rgba(196,146,42,0.3);color:#c4922a">${item.category}</span>
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;background:var(--bg2);border:1px solid var(--border);color:var(--ink4)">${item.level.toUpperCase()}</span>
               </div>
-              <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:14px">${item.topic}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:14px">${item.topic}</div>
               <div style="background:var(--bg2);border-left:3px solid #c4922a;padding:12px 18px;margin-bottom:18px;font-size:14px;color:var(--ink2);line-height:1.8">${item.prompt}</div>
               <div style="background:#fffbf0;border:1px solid #e8c84a44;border-left:3px solid var(--gold);padding:10px 16px;margin-bottom:18px;font-size:13px;color:var(--ink2);line-height:1.7">
                 <strong>Vocabulário esperado:</strong> ${item.keywords.map((k) => `<em>${k}</em>`).join(', ')}
@@ -619,7 +619,7 @@
             </div>
             <div style="padding:24px">
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">The Scene</div>
-              <div style="background:var(--bg2);border-left:3px solid #1d6fa4;padding:16px 20px;font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);line-height:1.9;margin-bottom:18px">${item.scene}</div>
+              <div style="background:var(--bg2);border-left:3px solid #1d6fa4;padding:16px 20px;font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);line-height:1.9;margin-bottom:18px">${item.scene}</div>
 
               <div style="background:#fffbf0;border-left:3px solid var(--gold);padding:10px 16px;margin-bottom:16px;font-size:13px;color:var(--ink2);line-height:1.7">
                 Feche o texto acima e retome com suas palavras. Palavras-chave esperadas: ${item.keywords.map((k) => `<em>${k}</em>`).join(', ')}
@@ -657,7 +657,7 @@
               </div>
               <div id="op-rt-model" style="display:none;background:rgba(29,111,164,0.06);border:1px solid rgba(29,111,164,0.2);border-left:3px solid #1d6fa4;padding:14px 18px;margin-bottom:12px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1d6fa4;margin-bottom:8px">Resposta modelo natural</div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.8;font-style:italic">"${item.model}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.8;font-style:italic">"${item.model}"</div>
               </div>`
                   : ''
               }
@@ -693,14 +693,14 @@
               <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:rgba(255,255,255,0.7)">${opState.sitIdx + 1} / ${total}</span>
             </div>
             <div style="padding:24px">
-              <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);line-height:1.7;margin-bottom:12px;padding:18px 20px;background:var(--bg2);border-left:3px solid #2d6a4f">${item.situation}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);line-height:1.7;margin-bottom:12px;padding:18px 20px;background:var(--bg2);border-left:3px solid #2d6a4f">${item.situation}</div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.5px;color:var(--ink);margin-bottom:14px">${item.question}</div>
 
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
                 ${item.hints.map((h) => `<span style="font-size:11px;font-style:italic;color:var(--ink4);background:var(--bg2);border:1px solid var(--border);padding:3px 10px">${h}</span>`).join('')}
               </div>
 
-              <div style="font-family:'Playfair Display',serif;font-size:14px;color:var(--ink4);font-style:italic;margin-bottom:6px">Starter: "${item.starter}"</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:14px;color:var(--ink4);font-style:italic;margin-bottom:6px">Starter: "${item.starter}"</div>
 
               <textarea id="op-sit-input" rows="5"
                 style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:14px 16px;font-size:15px;font-family:'Barlow',sans-serif;outline:none;resize:vertical;transition:border-color 0.15s;line-height:1.8;margin-bottom:12px"
@@ -724,7 +724,7 @@
                   ? `
               <div style="background:rgba(45,106,79,0.06);border:1px solid rgba(45,106,79,0.2);border-left:3px solid #2d6a4f;padding:14px 18px;margin-bottom:14px">
                 <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2d6a4f;margin-bottom:8px">Resposta modelo natural</div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.8;font-style:italic">"${OP_SIT_MODELS[item.id]}"</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;color:var(--ink2);line-height:1.8;font-style:italic">"${OP_SIT_MODELS[item.id]}"</div>
                 <div style="margin-top:10px;font-size:12px;color:var(--ink4)">Compare com sua resposta. Não se julgue — apenas observe. O que você expressou de forma diferente? O que soa mais natural no modelo?</div>
               </div>`
                   : ''
@@ -767,13 +767,13 @@
 
               <div style="background:var(--bg2);border-left:3px solid ${color};padding:14px 20px;margin-bottom:6px;display:flex;gap:12px;align-items:flex-start">
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:${color};flex-shrink:0;margin-top:3px">${item.speaker}:</span>
-                <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.6">${item.line}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.6">${item.line}</div>
               </div>
 
               <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px">
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:var(--red);flex-shrink:0;margin-top:16px">B:</span>
                 <textarea id="op-dl-input" rows="4"
-                  style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:12px 14px;font-size:15px;font-family:'Playfair Display',serif;outline:none;resize:vertical;transition:border-color 0.15s;line-height:1.8"
+                  style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--ink);padding:12px 14px;font-size:15px;font-family:'Libre Caslon Text', 'Playfair Display',serif;outline:none;resize:vertical;transition:border-color 0.15s;line-height:1.8"
                   placeholder="${item.continue_hint}"
                   onfocus="this.style.borderColor='${color}'" onblur="this.style.borderColor='var(--border)'"
                   oninput="opState.dlInput=this.value">${opState.dlInput}</textarea>
@@ -824,7 +824,7 @@
             <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--ink4);min-width:18px">${i + 1}.</span>
             <input type="text" value="${val}"
               placeholder="Crie uma frase em inglês usando: ${item.chunk}"
-              style="flex:1;background:var(--bg);border:1px solid ${val.trim() ? 'rgba(196,146,42,0.4)' : 'var(--border)'};color:var(--ink);padding:10px 14px;font-size:14px;font-family:'Playfair Display',serif;outline:none;transition:border-color 0.15s"
+              style="flex:1;background:var(--bg);border:1px solid ${val.trim() ? 'rgba(196,146,42,0.4)' : 'var(--border)'};color:var(--ink);padding:10px 14px;font-size:14px;font-family:'Libre Caslon Text', 'Playfair Display',serif;outline:none;transition:border-color 0.15s"
               oninput="if(!opState.ckInputs[${opState.ckIdx}])opState.ckInputs[${opState.ckIdx}]=['','','','',''];opState.ckInputs[${opState.ckIdx}][${i}]=this.value;document.getElementById('op-ck-count').textContent=opState.ckInputs[${opState.ckIdx}].filter(v=>v.trim()).length+'/5 frases'"
               onfocus="this.style.borderColor='#c4922a'" onblur="this.style.borderColor=this.value.trim()?'rgba(196,146,42,0.4)':'var(--border)'"
               onkeydown="if(event.key==='Enter'&&${i}<4){setTimeout(()=>document.querySelectorAll('#op-ck-inputs input')[${i + 1}]?.focus(),50)}">
@@ -847,7 +847,7 @@
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;background:rgba(196,146,42,0.1);border:1px solid rgba(196,146,42,0.3);color:#c4922a">${item.pattern}</span>
                 <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;background:var(--bg2);border:1px solid var(--border);color:var(--ink4)">${item.level.toUpperCase()}</span>
               </div>
-              <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ink);margin-bottom:8px">${item.chunk}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ink);margin-bottom:8px">${item.chunk}</div>
               <div style="font-size:12px;color:var(--ink4);margin-bottom:18px">${item.hint}</div>
 
               <div style="background:var(--bg2);border-left:3px solid rgba(196,146,42,0.4);padding:10px 16px;margin-bottom:16px;font-size:12px;color:var(--ink3)">

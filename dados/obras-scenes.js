@@ -67651,7 +67651,7 @@ blindListeningData: [
             <div style="background:var(--surface);border:2px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'" onclick="obOpenWork('${w.id}')">
               <div style="height:240px;background:linear-gradient(135deg,#2a2d33 0%,#101114 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">${coverHtml}</div>
               <div style="padding:14px 16px 16px">
-                <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:8px">${w.title}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:8px">${w.title}</div>
                 <div style="height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-bottom:6px">
                   <div style="height:100%;width:${pct}%;background:var(--red);border-radius:3px"></div>
                 </div>
@@ -67729,7 +67729,7 @@ blindListeningData: [
             return `
             <div style="background:var(--surface);border:2px solid ${done ? 'var(--green)' : 'var(--border)'};border-radius:10px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .15s" onclick="obStartScene('${sc.id}')">
               <div>
-                <div style="font-family:'Playfair Display',serif;font-size:15.5px;color:var(--ink);margin-bottom:3px">${sc.title}</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15.5px;color:var(--ink);margin-bottom:3px">${sc.title}</div>
                 <div style="font-size:12px;color:var(--ink3);line-height:1.4">${sc.subtitle}</div>
               </div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:${done ? 'var(--green)' : 'var(--ink4)'};white-space:nowrap">${done ? '✔ Feita' : '▶ Jogar'}</div>
@@ -67740,7 +67740,7 @@ blindListeningData: [
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
             <button onclick="obBackToWorks()" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);background:none;border:none;cursor:pointer;padding:6px 0">← Obras</button>
           </div>
-          <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:16px">${work ? work.title : ''}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:16px">${work ? work.title : ''}</div>
           <div style="display:flex;flex-direction:column;gap:10px">${cards || '<span style="font-size:12px;color:var(--ink4)">Nenhuma cena cadastrada ainda pra essa obra.</span>'}</div>
         `;
       }
@@ -67943,11 +67943,11 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Cena concluída — Relatório de Desempenho')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:18px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:18px">${scene.title}</div>
 
           <div style="background:${tier.bg};border:2px solid ${tier.color};border-radius:14px;padding:22px;margin-bottom:20px;text-align:center">
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1.5px;color:${tier.color};margin-bottom:8px">${tier.label}</div>
-            <div style="font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:${tier.color}">${overallPct}%</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:44px;font-weight:700;color:${tier.color}">${overallPct}%</div>
             <div style="font-size:12px;color:var(--ink4);margin-top:4px">de acerto geral em ${totalAttempts} tentativa${totalAttempts === 1 ? '' : 's'} nos minijogos dessa cena</div>
           </div>
 
@@ -68632,7 +68632,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa 1 — Compreensão auditiva às cegas')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: chegada a Inaba', true, null, true)}
           ${obInstructions('Ouça cada fala em inglês (o texto fica borrado até você responder) e escolha o que ela realmente quer dizer, em português. Use o botão de palavra-chave se travar numa expressão específica.')}
           ${progressHtml}
@@ -68650,7 +68650,7 @@ blindListeningData: [
           const pct = Math.round((s.correctCount / quiz.length) * 100);
           return `
             ${obEyebrow('Etapa 1 — Quem fala e o que vem depois')}
-            <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
             <div style="text-align:center;padding:20px 0">
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;color:var(--red)">${s.correctCount} de ${quiz.length}</div>
               <div style="font-size:12px;color:var(--ink3)">respostas certas (${pct}%)</div>
@@ -68697,7 +68697,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa 1 — Quem fala e o que vem depois')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: delegacia de Armadillo', true, null, true)}
           <div style="font-size:11px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;color:var(--ink4);text-transform:uppercase;margin-bottom:8px">${sectionLabel} · pergunta ${s.qIdx + 1} de ${quiz.length}</div>
           <div style="margin-bottom:14px;max-height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -68754,7 +68754,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa 1 — Quem fala')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: chegada a Bullworth', true, null, true)}
           ${obInstructions(`Toque em quem disse a fala em destaque: ${roleKeys.map((k) => `<strong>${scene.characters[k]}</strong>`).join(', ')}. Errar reinicia a etapa inteira — com três vozes possíveis, preste atenção redobrada no tom antes de tocar.`)}
           <div style="margin-bottom:14px;max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -68844,7 +68844,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa 1 — Quadro de Estudos em Leblanc')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: sessão de estudos em Leblanc', true, null, true)}
           ${obInstructions(`Toque em quem disse a fala em destaque: ${roleKeys.map((k) => `<strong>${scene.characters[k]}</strong>`).join(', ')}. Errar reinicia a etapa inteira — com 5 vozes na mesa (e o Morgana sempre pronto pra opinar), presta atenção redobrada no tom antes de tocar.`)}
           <div style="margin-bottom:14px;max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -68937,7 +68937,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa 1 — Scanner de Identidade')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: ressurreição de Elvis', true, null, true)}
           ${obInstructions(`Toque no blip do radar que corresponde a quem fala: ${roleKeys.map((k) => `<strong>${scene.characters[k]}</strong>`).join(', ')}. Errar reinicia o scanner do zero — um dos três (Steinberg) só aparece uma vez, então preste atenção mesmo nas falas curtas.`)}
           <div style="margin-bottom:10px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -69004,7 +69004,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa 1 — Conferência de Caixa')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: compras no supermercado', true, null, true)}
           ${obInstructions(`Toque no carrinho de quem fala a linha em destaque: ${roleKeys.map((k) => `<strong>${scene.characters[k]}</strong>`).join(', ')}. Errar reinicia a conferência do zero — com quatro vozes na fila do caixa, preste atenção redobrada antes de tocar.`)}
           <div style="margin-bottom:14px;max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -69044,7 +69044,7 @@ blindListeningData: [
         if (done) {
           return `
             ${obEyebrow('Etapa ' + obStageNum(scene, 1) + ' — Monte a Frase')}
-            <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
             ${obSceneMedia(scene, 'cena completa', true, null, true)}
             <div style="margin:14px 0;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
             ${obBtn('Continuar →', 'obGoStage(2)')}
@@ -69079,7 +69079,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa ' + obStageNum(scene, 1) + ' — Monte a Frase')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena completa, com legenda', true, null, true)}
           ${obInstructions(`Toque nas palavras embaralhadas abaixo, na ordem certa, pra reconstruir a frase que <strong>${scene.characters.EU}</strong> diz na cena. Uma palavra fora de ordem só pisca em vermelho — não reseta nada, tenta de novo.`)}
           <div style="margin-bottom:12px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -69121,7 +69121,7 @@ blindListeningData: [
         if (done) {
           return `
             ${obEyebrow('Etapa ' + obStageNum(scene, 1) + ' — Antes que Escape')}
-            <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
             ${obSceneMedia(scene, 'cena completa', true, null, true)}
             <div style="margin:14px 0;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
             ${obBtn('Continuar →', 'obGoStage(2)')}
@@ -69133,11 +69133,11 @@ blindListeningData: [
         if (s.phase === 'flash') {
           return `
             ${obEyebrow('Etapa ' + obStageNum(scene, 1) + ' — Antes que Escape')}
-            <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
             ${obSceneMedia(scene, 'cena completa, com legenda', true, null, true)}
             <div style="margin-bottom:12px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
             <div style="text-align:center;padding:34px 10px;animation:obMemoryFlashPulse 1.7s ease-in-out">
-              <div style="font-family:'Playfair Display',serif;font-size:19px;color:var(--red);text-shadow:0 0 16px rgba(181,66,58,.35);line-height:1.4">${line.text}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;color:var(--red);text-shadow:0 0 16px rgba(181,66,58,.35);line-height:1.4">${line.text}</div>
               <div style="margin-top:10px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;color:var(--ink4)">memorize — ela vai fragmentar</div>
             </div>
             <style>@keyframes obMemoryFlashPulse { 0% { opacity:0 } 15% { opacity:1 } 80% { opacity:1 } 100% { opacity:0 } }</style>
@@ -69159,7 +69159,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow('Etapa ' + obStageNum(scene, 1) + ' — Antes que Escape')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena completa, com legenda', true, null, true)}
           ${obInstructions(`Toque nas palavras abaixo, na ordem certa, antes que a lembrança desbote por completo — reconstrua o que <strong>${scene.characters.EU}</strong> disse. Errar só pisca, não reseta nada.`)}
           <div style="margin-bottom:12px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${contextHtml}</div>
@@ -69224,7 +69224,7 @@ blindListeningData: [
 
         return `
           ${obEyebrow(eyebrowLabel)}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obSceneMedia(scene, 'cena: encontro na estrada', true, bounds, true)}
           ${partNote}
           ${obInstructions(`Arraste a fala em destaque para a esquerda (<strong>${scene.characters.EU}</strong>) ou para a direita (<strong>${scene.characters.OUTROS}</strong>). Errar reinicia a etapa inteira — presta atenção na voz e no tom antes de soltar.`)}
@@ -69838,7 +69838,7 @@ blindListeningData: [
         return `
           ${scene.audioFile ? `<audio id="ob-scene-audio" src="${scene.audioFile}" style="display:none"></audio>` : ''}
           ${obEyebrow('Etapa ' + obStageNum(scene, 2) + ' — Conexão Rápida por Áudio')}
-          <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
+          <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px">${scene.title}</div>
           ${obInstructions(
             'Toque no alto-falante pra ouvir cada fala em inglês e conecte com a tradução certa em português. <strong style="color:var(--red)">Errar a conexão (ou cair numa armadilha) reinicia todos os pares dessa rodada.</strong> Se travar, use o embaralhar — ele revela 2 falas em texto, mas também reseta o progresso atual.'
           )}
@@ -69985,7 +69985,7 @@ blindListeningData: [
             <div style="font-size:13px;line-height:1.5;color:var(--ink2)">Analise as 3 falas gramaticalmente mais densas da cena. Toque numa fala pra abri-la e alterne entre as 4 lentes de estudo abaixo pra explorar cada camada.</div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-            <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink)">${scene.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--ink)">${scene.title}</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--ink4);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px">📑 Exploração: ${g.explored.length} / ${data.length}</div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px">${tabsHtml}</div>
@@ -69994,7 +69994,7 @@ blindListeningData: [
               <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold2);background:var(--gold-dim);border:1px solid var(--border2);padding:3px 10px;border-radius:6px">${quote.speaker}</span>
               <button id="ob-game3-audio-btn" onclick="obGame3PlayAudio(event)" style="background:var(--gold-dim);border:1px solid var(--border2);color:var(--gold2);padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer">🔊 Ouvir fala em inglês</button>
             </div>
-            <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px">${quote.en}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px">${quote.en}</div>
             <div style="font-size:14px;color:var(--ink3);font-style:italic">${quote.pt}</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)">${chipsHtml}</div>
           </div>
@@ -70289,12 +70289,12 @@ blindListeningData: [
             <div style="font-size:13px;line-height:1.5;color:var(--ink2)">Estude os 4 pilares do manual de apoio antes de digitar. Se você chegar perto da resposta, o Raio-X de Ajuste mostra exatamente o que faltou.</div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-            <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink)">${scene.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;color:var(--ink)">${scene.title}</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--ink4);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px">Progresso: ${g.idx + 1} / ${total}</div>
           </div>
           <div style="background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:22px">
             <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gold2);background:var(--gold-dim);border:1px solid var(--border2);padding:3px 10px;border-radius:6px">SITUAÇÃO #${g.idx + 1} • ${item.tag}</span>
-            <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin:14px 0;line-height:1.45;color:var(--ink)">${item.promptPt}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:19px;font-weight:700;margin:14px 0;line-height:1.45;color:var(--ink)">${item.promptPt}</div>
             <div style="background:var(--gold-dim);border:1.5px solid var(--border2);border-radius:12px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
               <div style="display:flex;align-items:center;gap:8px">
                 <span style="font-size:20px">🎧</span>
@@ -70524,7 +70524,7 @@ blindListeningData: [
 
         const hudHtml = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-            <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--ink)">${item.title}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:20px;color:var(--ink)">${item.title}</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--ink4);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px">Progresso: ${g.idx + 1} / ${total}</div>
           </div>
         `;
@@ -70688,12 +70688,12 @@ blindListeningData: [
                   <button onclick="obGame5TogglePills()" style="background:var(--surface);border:1.5px solid var(--b2);color:var(--b2);padding:5px 10px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer">🧠 Pílulas gramaticais</button>
                 </div>
               </div>
-              <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;line-height:1.5;color:var(--ink)">${item.thoughtPtHtml}</div>
+              <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;font-weight:600;line-height:1.5;color:var(--ink)">${item.thoughtPtHtml}</div>
               ${g.hintOpen ? `<div style="margin-top:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;font-size:14px;color:var(--gold2);line-height:1.6">${item.cognitiveHint}</div>` : ''}
             </div>
             <button id="ob-game5-audio-btn" onclick="obGame5PlayAudio(event)" style="display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1.5px solid var(--b2);color:var(--b2);padding:8px 14px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;cursor:pointer;margin-bottom:16px">🔊 Ouvir guia de pronúncia e cadência</button>
             <p style="font-size:13px;font-weight:700;color:var(--ink4);text-transform:uppercase;margin-bottom:12px">✍️ Preencha os blocos faltantes na frase abaixo:</p>
-            <div style="font-family:'Playfair Display',serif;font-size:18px;line-height:2.4;color:var(--ink);margin-bottom:8px">${sentenceHtml}</div>
+            <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:18px;line-height:2.4;color:var(--ink);margin-bottom:8px">${sentenceHtml}</div>
             ${showEmergency ? `<button onclick="obGame5EmergencyHint()" style="display:block;background:#b91c1c;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;cursor:pointer;margin-top:14px">🚨 Andaime de emergência: exibir classes gramaticais nas lacunas</button>` : ''}
             ${precisionHtml}
             <button onclick="obGame5Check()" style="background:var(--b2);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;cursor:pointer;float:right;margin-top:16px">Avaliar assertividade ➔</button>
