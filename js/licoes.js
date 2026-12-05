@@ -299,10 +299,10 @@
         const noted = Object.keys(store.notes).filter((k) => store.notes[k]).length;
 
         document.getElementById('progress-overview').innerHTML = `
-          <div class="progress-stat"><div class="progress-stat-num">${total}</div><div class="progress-stat-label">Total de lições</div></div>
-          <div class="progress-stat"><div class="progress-stat-num">${done}</div><div class="progress-stat-label">Concluídas</div></div>
-          <div class="progress-stat"><div class="progress-stat-num">${total - done}</div><div class="progress-stat-label">Restantes</div></div>
-          <div class="progress-stat"><div class="progress-stat-num">${noted}</div><div class="progress-stat-label">Com anotações</div></div>
+          <div class="progress-stat"><div class="progress-stat-num">${total}</div><div class="progress-stat-label">📚 Total de lições</div></div>
+          <div class="progress-stat"><div class="progress-stat-num">${done}</div><div class="progress-stat-label">✅ Concluídas</div></div>
+          <div class="progress-stat"><div class="progress-stat-num">${total - done}</div><div class="progress-stat-label">⏳ Restantes</div></div>
+          <div class="progress-stat"><div class="progress-stat-num">${noted}</div><div class="progress-stat-label">✍️ Com anotações</div></div>
         `;
 
         const bySkill = document.getElementById('progress-by-skill');

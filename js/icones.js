@@ -19,9 +19,9 @@
   const IGNORAR = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1, SELECT: 1, INPUT: 1, TITLE: 1, NOSCRIPT: 1 }
 
   function criarIcone(emoji) {
-    const [nome, cor] = MAPA[SEM_VS(emoji)]
+    const nome = MAPA[SEM_VS(emoji)]
     const span = document.createElement('span')
-    span.className = 'ico' + (cor ? ' ico--' + cor : '') + (nome.indexOf('bandeira-') === 0 ? ' ico--bandeira' : '')
+    span.className = 'ico' + (nome.indexOf('bandeira-') === 0 ? ' ico--bandeira' : '') + (/^(seta|chevron)/.test(nome) ? ' ico--seta' : '')
     span.innerHTML = LINGUA_ICONES[nome] + '<span class="ico-t">' + emoji + '</span>'
     return span
   }

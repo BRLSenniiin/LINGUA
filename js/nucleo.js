@@ -41,7 +41,7 @@
           const btn = document.createElement('button');
           btn.className = 'nav-skill';
           btn.dataset.skill = s.id;
-          btn.textContent = s.name;
+          btn.textContent = s.icon + ' ' + s.name;
           btn.onclick = () => (s.isMethods ? showMethods() : showSkill(s.id));
           nav.appendChild(btn);
         });
