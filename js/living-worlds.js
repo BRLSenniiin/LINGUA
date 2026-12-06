@@ -2741,6 +2741,8 @@
         const container = document.getElementById('cig-content');
         if (!container) return;
         const lw = ciGameState.lw;
+        const oldMomentsBar = document.getElementById('lw-moments-bar');
+        if (oldMomentsBar) oldMomentsBar.remove();
         if (lw.view === 'worlds') {
           container.innerHTML = lwRenderWorlds();
           return;
@@ -2769,6 +2771,11 @@
             container.innerHTML = `${lwHeader('← Cenas', 'lwBackToScenes()', scene.title)}<div style="padding:20px;text-align:center;color:var(--ink4);font-size:13px">Conteúdo desta cena ainda está em construção.</div>`;
             return;
           }
+          // botão fixo (fora do container) para voltar ao menu de escolhas de momentos
+          container.insertAdjacentHTML(
+            'beforebegin',
+            `<div id="lw-moments-bar" style="display:flex;justify-content:flex-end;margin-bottom:10px"><button onclick="lwBackToMoments()" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);background:none;border:1px solid var(--border);border-radius:6px;cursor:pointer;padding:6px 12px">☰ Menu de momentos</button></div>`
+          );
           if (lw.stage === 'p1-read') container.innerHTML = lwRenderP1Read(scene, content);
           else if (lw.stage === 'p1-blitz') { container.innerHTML = lwRenderBlitz(scene, content); lwBzInit(); }
           else if (lw.stage === 'p1-sr') { container.innerHTML = lwRenderSentenceRepair(scene, content); lwSrInit(); }
@@ -3960,6 +3967,11 @@
       function lwBackToScenes() {
         ciGameState.lw.view = 'scenes';
         renderLivingWorlds();
+      }
+      function lwBackToMoments() {
+        ciGameState.lw.view = 'area';
+        renderLivingWorlds();
+        typeof scrollToCIContent === 'function' && scrollToCIContent();
       }
       function lwStartScene(id) {
         const lw = ciGameState.lw;

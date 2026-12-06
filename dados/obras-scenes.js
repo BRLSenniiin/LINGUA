@@ -67649,7 +67649,7 @@ blindListeningData: [
             const coverHtml = w.coverImage ? `<img src="${w.coverImage}" alt="${w.title}" style="width:100%;height:100%;object-fit:cover;object-position:center top">` : `<div style="font-size:36px">${w.coverEmoji || '🎬'}</div>`;
             return `
             <div style="background:var(--surface);border:2px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'" onclick="obOpenWork('${w.id}')">
-              <div style="height:240px;background:linear-gradient(135deg,#2a2d33 0%,#101114 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">${coverHtml}</div>
+              <div class="ob-work-cover" style="background:linear-gradient(135deg,#2a2d33 0%,#101114 100%);display:flex;align-items:center;justify-content:center;overflow:hidden">${coverHtml}</div>
               <div style="padding:14px 16px 16px">
                 <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:8px">${w.title}</div>
                 <div style="height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-bottom:6px">
@@ -67702,7 +67702,7 @@ blindListeningData: [
             />
             <div id="ob-search-clear" onclick="obClearSearch()" style="display:${search ? 'flex' : 'none'};position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--ink3);align-items:center;justify-content:center;font-size:13px;cursor:pointer;line-height:1">✕</div>
           </div>
-          <div id="ob-works-grid" style="display:grid;grid-template-columns:1fr;gap:12px">${obBuildWorksCards(search)}</div>
+          <div id="ob-works-grid" style="display:grid;gap:12px">${obBuildWorksCards(search)}</div>
         `;
       }
 

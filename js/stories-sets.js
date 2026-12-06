@@ -547,7 +547,7 @@
                     onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''"
                     onclick="openStoriesSet(${si})">
                     <div style="background:${set.color};padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-                      <span style="font-size:28px">${set.emoji}</span>
+                      <span class="st-set-emoji" style="font-size:28px">${set.emoji}</span>
                       <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.8)">${set.phases.length} FASE${set.phases.length === 1 ? '' : 'S'}</span>
                     </div>
                     <div style="padding:16px 18px">
@@ -588,6 +588,15 @@
         ciGameState.stConstructionPool = null;
         ciGameState.stConstructionSelected = [];
         ciGameState.stConstructionAnswered = false;
+        // fase de construção: ordem das rodadas sorteada a cada vez que o set é aberto
+        STORIES_SETS[setIdx].phases.forEach((ph) => {
+          if (ph.type === 'construction' && ph.rounds) {
+            for (let i = ph.rounds.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [ph.rounds[i], ph.rounds[j]] = [ph.rounds[j], ph.rounds[i]];
+            }
+          }
+        });
         ciGameState.stScenarioRound = 0;
         ciGameState.stScenarioSelected = null;
         ciGameState.stScenarioAnswered = false;
@@ -1171,7 +1180,7 @@
                 <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
                   <div style="font-size:28px;background:#fff;width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--border2)">${round.emoji}</div>
                   <div>
-                    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:0.5px">${round.tag}</div>
+                    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:0.5px">${round.tag.replace(/^\d+\.\s*/, '')}</div>
                     <div style="font-size:13px;color:var(--ink);font-weight:600;line-height:1.35;margin-top:2px">${round.desc}</div>
                     <div style="font-size:12px;color:var(--red);font-weight:700;text-transform:uppercase;margin-top:3px">${round.targetMeaning}</div>
                   </div>

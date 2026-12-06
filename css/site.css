@@ -177,6 +177,27 @@
         vertical-align: middle;
         display: inline-block;
       }
+      .st-set-emoji .icon {
+        width: 96px;
+        height: 96px;
+      }
+
+      /* Obras: grade e capas. Celular mantém 1 coluna e 240px de altura; PC usa capas quadradas */
+      #ob-works-grid {
+        grid-template-columns: 1fr;
+      }
+      .ob-work-cover {
+        height: 240px;
+      }
+      @media (min-width: 601px) {
+        #ob-works-grid {
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        }
+        .ob-work-cover {
+          height: auto;
+          aspect-ratio: 1 / 1;
+        }
+      }
 
       .nav-skills {
         display: flex;
