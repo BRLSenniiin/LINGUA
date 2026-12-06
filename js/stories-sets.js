@@ -541,15 +541,24 @@
         const container = document.getElementById('cig-content');
         const setCards = STORIES_SETS.map((set, si) => {
           const done = store.done && store.done['stories-' + set.id];
+          const coverMatch = /<img[^>]*src="([^"]+)"/.exec(set.emoji || '');
+          const coverSrc = coverMatch ? coverMatch[1] : '';
           return `
                   <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all 0.18s"
                     onmouseover="this.style.borderColor='${set.color}';this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.1)'"
                     onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''"
                     onclick="openStoriesSet(${si})">
-                    <div style="background:${set.color};padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
+                    ${
+                      coverSrc
+                        ? `<div style="position:relative;background:${set.color};height:190px;overflow:hidden">
+                      <img src="${coverSrc}" alt="${set.word}" style="width:100%;height:100%;object-fit:cover;display:block">
+                      <span style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.45);padding:3px 8px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff">${set.phases.length} FASE${set.phases.length === 1 ? '' : 'S'}</span>
+                    </div>`
+                        : `<div style="background:${set.color};padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
                       <span class="st-set-emoji" style="font-size:28px">${set.emoji}</span>
                       <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.8)">${set.phases.length} FASE${set.phases.length === 1 ? '' : 'S'}</span>
-                    </div>
+                    </div>`
+                    }
                     <div style="padding:16px 18px">
                       <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:${set.color};letter-spacing:1px;margin-bottom:3px">${set.word}</div>
                       <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">${set.subtitle}</div>
@@ -2764,7 +2773,7 @@
         // ── blocos visuais opcionais (imagem, linha do tempo, pensamento,
         // chat, e-mail, decomposição conceitual) ──
         const imageHtml = scene.imageUrl
-          ? `<div style="width:100%;height:160px;border-radius:8px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px;background:var(--bg2)"><img src="${scene.imageUrl}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`
+          ? `<div style="width:100%;aspect-ratio:3/2;max-height:440px;border-radius:8px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px;background:var(--bg2)"><img src="${scene.imageUrl}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
           : '';
         const timelineHtml = scene.showTimeline
           ? `<div style="background:var(--surface2);border:1px solid var(--b1);border-radius:8px;padding:12px 14px;margin-bottom:14px">
