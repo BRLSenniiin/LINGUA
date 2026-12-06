@@ -174,13 +174,13 @@
 
       function sbImageHtml(node) {
         var th = sbTheme();
-        if (node && node.image) return '<img src="' + node.image + '" alt="" style="width:100%;height:200px;object-fit:cover;display:block">';
+        if (node && node.image) return '<img src="' + node.image + '" alt="" style="width:100%;aspect-ratio:3/2;max-height:440px;object-fit:cover;display:block">';
         var icon = node && node.imageIcon ? node.imageIcon : th.emoji;
         var overlay = sbMoodOverlay(th.mood, th.color, th.colorMid);
         // Label especial por mood
         var sceneLabel = th.mood === 'noir' ? 'cena' : th.mood === 'thriller' ? '⚠ cena' : th.mood === 'horror' ? '▲ cena' : th.mood === 'scifi' ? '◈ cena' : th.mood === 'gothic' ? '✦ cena' : 'cena';
         return (
-          '<div style="width:100%;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' +
+          '<div style="width:100%;aspect-ratio:3/2;max-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' +
           th.color +
           ';position:relative;overflow:hidden">' +
           '<div style="position:absolute;inset:0;background:linear-gradient(135deg,' +
@@ -1721,7 +1721,7 @@
                   <!-- Sentence card -->
                   <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:16px">
                     <!-- Image placeholder area -->
-                    <div style="background:linear-gradient(135deg,${season.color}18,${season.color}06);border-bottom:1px solid var(--border);padding:20px 24px;display:flex;align-items:center;gap:16px;min-height:90px">
+                    <div style="background:linear-gradient(135deg,${season.color}18,${season.color}06);border-bottom:1px solid var(--border);padding:20px 24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;aspect-ratio:3/2;max-height:440px">
                       <span style="font-size:40px;opacity:0.65">${season.emoji}</span>
                       <div style="font-size:12px;font-style:italic;color:var(--ink3);line-height:1.7;flex:1">${item.image_desc}</div>
                     </div>

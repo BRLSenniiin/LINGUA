@@ -1962,7 +1962,7 @@
       }
       function ccImg(desc) {
         if (!desc) return '';
-        return `<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:90px;justify-content:center"><div style="font-size:26px">🖼️</div><div style="font-size:11px;color:var(--ink4);text-align:center;font-style:italic;max-width:340px;line-height:1.4">${desc}</div></div>`;
+        return `<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;aspect-ratio:3/2;max-height:440px;justify-content:center"><div style="font-size:26px">🖼️</div><div style="font-size:11px;color:var(--ink4);text-align:center;font-style:italic;max-width:340px;line-height:1.4">${desc}</div></div>`;
       }
       function ccListen(text, color) {
         const s = text.replace(/'/g, "\\'");

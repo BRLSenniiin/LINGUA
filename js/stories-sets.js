@@ -749,8 +749,8 @@
 
                 <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:16px">
                   <div style="background:linear-gradient(135deg,${set.color}18,${set.color}06);border-bottom:1px solid var(--border);padding:0;min-height:160px;display:flex;align-items:stretch;position:relative;overflow:hidden">
-                    <img src="${phase.image}" alt="${phase.image_desc}" style="width:100%;object-fit:cover;max-height:260px;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;min-height:160px;gap:18px">
+                    <img src="${phase.image}" alt="${phase.image_desc}" style="width:100%;aspect-ratio:3/2;object-fit:cover;max-height:440px;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;box-sizing:border-box;aspect-ratio:3/2;max-height:440px;gap:18px">
                       <span style="font-size:52px;opacity:0.6">${set.emoji}</span>
                       <div style="font-size:13px;font-style:italic;color:var(--ink3);line-height:1.7">${phase.image_desc}</div>
                     </div>
@@ -1005,9 +1005,9 @@
                   <!-- image area -->
                   <div style="background:linear-gradient(135deg,${set.color}18,${set.color}06);border-bottom:1px solid var(--border);padding:0;min-height:160px;display:flex;align-items:stretch;position:relative;overflow:hidden">
                     <img src="${phase.image}" alt="${phase.image_desc}"
-                      style="width:100%;object-fit:cover;max-height:260px;display:block"
+                      style="width:100%;aspect-ratio:3/2;object-fit:cover;max-height:440px;display:block"
                       onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;min-height:160px;gap:18px">
+                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;box-sizing:border-box;aspect-ratio:3/2;max-height:440px;gap:18px">
                       <span style="font-size:52px;opacity:0.6">${set.emoji}</span>
                       <div style="font-size:13px;font-style:italic;color:var(--ink3);line-height:1.7">${phase.image_desc}</div>
                     </div>

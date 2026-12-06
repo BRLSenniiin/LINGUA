@@ -2559,7 +2559,7 @@
             const clickable = answered === undefined;
             const alt = (img.alt || '').replace(/"/g, '&quot;');
             return `<div ${clickable ? `onclick="lwAnsImageChoice('${keyPrefix}',${qIdx},'${img.id}')"` : ''} style="border:2px solid ${border};border-radius:10px;overflow:hidden;cursor:${clickable ? 'pointer' : 'default'};background:var(--surface)">
-              <img src="${img.file}" alt="${alt}" style="width:100%;height:110px;object-fit:cover;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <img src="${img.file}" alt="${alt}" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
               <div style="display:none">${ccImg(img.alt)}</div>
               ${answered !== undefined && (isAnswer || isPicked) ? `<div style="padding:6px 8px;font-size:11px;color:${isAnswer ? '#2d6a4f' : 'var(--red2)'};text-align:center">${isAnswer ? '✓ certa' : '✗ sua escolha'}</div>` : ''}
             </div>`;
