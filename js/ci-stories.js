@@ -25,9 +25,8 @@
           this.utterance.rate = 0.88;
           this.utterance.pitch = 1;
 
-          // preferência por voz nativa inglesa
-          const voices = this.synth.getVoices();
-          const enVoice = voices.find((v) => v.lang.startsWith('en') && v.localService) || voices.find((v) => v.lang.startsWith('en'));
+          // escolhe a voz inglesa mais natural disponível no aparelho
+          const enVoice = this.pickVoice();
           if (enVoice) this.utterance.voice = enVoice;
 
           this.utterance.onend = () => {
@@ -36,6 +35,29 @@
           };
           this.isPlaying = true;
           this.synth.speak(this.utterance);
+        },
+
+        // Pontua as vozes em inglês do aparelho: prefere neurais/naturais
+        // (Edge "Natural/Online", Google US English, Apple Samantha/Ava...),
+        // en-US antes de outros sotaques, e evita vozes de novidade/robóticas.
+        pickVoice() {
+          if (!this.synth) return null;
+          const voices = (this.synth.getVoices() || []).filter((v) => /^en(-|_|$)/i.test(v.lang));
+          if (!voices.length) return null;
+          const score = (v) => {
+            const n = v.name || '';
+            let sc = 0;
+            if (/^en[-_]US$/i.test(v.lang)) sc += 30;
+            else if (/^en[-_](GB|AU|CA)$/i.test(v.lang)) sc += 10;
+            if (/natural|neural|online/i.test(n)) sc += 60;
+            if (/google us english/i.test(n)) sc += 45;
+            if (/\b(samantha|ava|allison|evan|nathan|zoe|jenny|aria|guy|ana|emma|andrew|brian)\b/i.test(n)) sc += 35;
+            if (/premium|enhanced/i.test(n)) sc += 25;
+            if (v.localService) sc += 5;
+            if (/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|espeak/i.test(n)) sc -= 80;
+            return sc;
+          };
+          return voices.slice().sort((x, y) => score(y) - score(x))[0];
         },
 
         stop() {

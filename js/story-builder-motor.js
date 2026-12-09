@@ -174,13 +174,13 @@
 
       function sbImageHtml(node) {
         var th = sbTheme();
-        if (node && node.image) return '<img src="' + node.image + '" alt="" style="width:100%;aspect-ratio:3/2;max-height:440px;object-fit:cover;display:block">';
+        if (node && node.image) return '<img src="' + node.image + '" alt="" style="width:100%;height:200px;object-fit:cover;display:block">';
         var icon = node && node.imageIcon ? node.imageIcon : th.emoji;
         var overlay = sbMoodOverlay(th.mood, th.color, th.colorMid);
         // Label especial por mood
         var sceneLabel = th.mood === 'noir' ? 'cena' : th.mood === 'thriller' ? '⚠ cena' : th.mood === 'horror' ? '▲ cena' : th.mood === 'scifi' ? '◈ cena' : th.mood === 'gothic' ? '✦ cena' : 'cena';
         return (
-          '<div style="width:100%;aspect-ratio:3/2;max-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' +
+          '<div style="width:100%;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' +
           th.color +
           ';position:relative;overflow:hidden">' +
           '<div style="position:absolute;inset:0;background:linear-gradient(135deg,' +
@@ -305,6 +305,41 @@
 
       function sbPtText(t) {
         return '<div class="sb-handwriting">' + t + '</div>';
+      }
+
+      // Inglês e português lado a lado (também no celular; ver .sb-lado em css/site.css).
+      // Os pontos de dificuldade (SB_MARCAS) saem sublinhados nos dois textos, na mesma cor por par.
+      var SB_MARCA_CORES = ['#c4922a', '#2d8f6f', '#b5483a'];
+      function sbMarcar(texto, trechos, lado) {
+        // lado: 0 = inglês, 1 = português. Acha as posições no texto original e só então monta o HTML.
+        var pos = [];
+        (trechos || []).forEach(function (par, i) {
+          var t = par[lado];
+          var ini = t ? texto.indexOf(t) : -1;
+          if (ini >= 0) pos.push({ ini: ini, fim: ini + t.length, cor: i });
+        });
+        pos.sort(function (a, b) { return a.ini - b.ini; });
+        var html = '';
+        var cur = 0;
+        pos.forEach(function (p) {
+          if (p.ini < cur) return;
+          html += texto.slice(cur, p.ini) + '<span class="sb-marca" style="--sb-m:' + SB_MARCA_CORES[p.cor % SB_MARCA_CORES.length] + '">' + texto.slice(p.ini, p.fim) + '</span>';
+          cur = p.fim;
+        });
+        return html + texto.slice(cur);
+      }
+      function sbLadoALado(en, pt, nodeId) {
+        var marcas = null;
+        if (typeof SB_MARCAS !== 'undefined' && SB_MARCAS[sbState.caseId]) marcas = SB_MARCAS[sbState.caseId][nodeId] || null;
+        var enHtml = marcas ? sbMarcar(en, marcas, 0) : en;
+        var ptHtml = marcas ? sbMarcar(pt, marcas, 1) : pt;
+        return (
+          '<div class="sb-lado">' +
+          '<div class="sb-lado-col"><div class="sb-lado-tag">English</div>' + sbEnText(enHtml) + '</div>' +
+          '<div class="sb-lado-col sb-lado-col--pt"><div class="sb-lado-tag">Português</div>' + sbPtText(ptHtml) + '</div>' +
+          '</div>' +
+          (marcas ? '<div class="sb-lado-legenda"><span class="sb-marca" style="--sb-m:var(--ink3)">Sublinhado</span> = ponto de dificuldade. A mesma cor liga o inglês à tradução.</div>' : '')
+        );
       }
 
       function sbEndingTag(kind) {
@@ -506,9 +541,7 @@
             '</div>' +
             // corpo
             '<div style="padding:22px 24px">' +
-            sbEnText(node.textEN) +
-            sbDivider('Português') +
-            sbPtText(node.textPT) +
+            sbLadoALado(node.textEN, node.textPT, nodeId) +
             sbFeedback('Por que funciona', node.feedback) +
             '<div style="margin-top:22px;display:flex;justify-content:flex-end">' +
             (node.next ? sbBtn('Próxima fase &#8594;', "sbGo('" + node.next + "')") : '') +
@@ -548,9 +581,7 @@
             '<div style="margin-bottom:16px">' +
             sbAudioBtn(nodeId) +
             '</div>' +
-            sbEnText(node.textEN) +
-            sbDivider('Português') +
-            sbPtText(node.textPT) +
+            sbLadoALado(node.textEN, node.textPT, nodeId) +
             sbFeedback(fbTitle, node.feedback) +
             '<div style="margin-top:22px;display:flex;justify-content:flex-end;gap:10px">' +
             menuBtn +
@@ -709,6 +740,11 @@
       }
       function sbWritePick(value, nodeId) {
         sbState.p3WriteValue = value;
+        var wNode = sbGetNodeById(nodeId);
+        if (wNode && wNode.next && sbGetNodeById(wNode.next)) {
+          sbGo(wNode.next);
+          return;
+        }
         var lower = value.toLowerCase();
         var next;
         if (lower.indexOf('bartender') >= 0) next = 'p3_card_bartender';
@@ -1721,7 +1757,7 @@
                   <!-- Sentence card -->
                   <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:16px">
                     <!-- Image placeholder area -->
-                    <div style="background:linear-gradient(135deg,${season.color}18,${season.color}06);border-bottom:1px solid var(--border);padding:20px 24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;aspect-ratio:3/2;max-height:440px">
+                    <div style="background:linear-gradient(135deg,${season.color}18,${season.color}06);border-bottom:1px solid var(--border);padding:20px 24px;display:flex;align-items:center;gap:16px;min-height:90px">
                       <span style="font-size:40px;opacity:0.65">${season.emoji}</span>
                       <div style="font-size:12px;font-style:italic;color:var(--ink3);line-height:1.7;flex:1">${item.image_desc}</div>
                     </div>

@@ -541,24 +541,15 @@
         const container = document.getElementById('cig-content');
         const setCards = STORIES_SETS.map((set, si) => {
           const done = store.done && store.done['stories-' + set.id];
-          const coverMatch = /<img[^>]*src="([^"]+)"/.exec(set.emoji || '');
-          const coverSrc = coverMatch ? coverMatch[1] : '';
           return `
                   <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all 0.18s"
                     onmouseover="this.style.borderColor='${set.color}';this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.1)'"
                     onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''"
                     onclick="openStoriesSet(${si})">
-                    ${
-                      coverSrc
-                        ? `<div style="position:relative;background:${set.color};height:190px;overflow:hidden">
-                      <img src="${coverSrc}" alt="${set.word}" style="width:100%;height:100%;object-fit:cover;display:block">
-                      <span style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.45);padding:3px 8px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff">${set.phases.length} FASE${set.phases.length === 1 ? '' : 'S'}</span>
-                    </div>`
-                        : `<div style="background:${set.color};padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-                      <span class="st-set-emoji" style="font-size:28px">${set.emoji}</span>
+                    <div style="background:${set.color};padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
+                      <span style="font-size:28px">${set.emoji}</span>
                       <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.8)">${set.phases.length} FASE${set.phases.length === 1 ? '' : 'S'}</span>
-                    </div>`
-                    }
+                    </div>
                     <div style="padding:16px 18px">
                       <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:${set.color};letter-spacing:1px;margin-bottom:3px">${set.word}</div>
                       <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">${set.subtitle}</div>
@@ -597,15 +588,6 @@
         ciGameState.stConstructionPool = null;
         ciGameState.stConstructionSelected = [];
         ciGameState.stConstructionAnswered = false;
-        // fase de construção: ordem das rodadas sorteada a cada vez que o set é aberto
-        STORIES_SETS[setIdx].phases.forEach((ph) => {
-          if (ph.type === 'construction' && ph.rounds) {
-            for (let i = ph.rounds.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [ph.rounds[i], ph.rounds[j]] = [ph.rounds[j], ph.rounds[i]];
-            }
-          }
-        });
         ciGameState.stScenarioRound = 0;
         ciGameState.stScenarioSelected = null;
         ciGameState.stScenarioAnswered = false;
@@ -749,8 +731,8 @@
 
                 <div style="background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:16px">
                   <div style="background:linear-gradient(135deg,${set.color}18,${set.color}06);border-bottom:1px solid var(--border);padding:0;min-height:160px;display:flex;align-items:stretch;position:relative;overflow:hidden">
-                    <img src="${phase.image}" alt="${phase.image_desc}" style="width:100%;aspect-ratio:3/2;object-fit:cover;max-height:440px;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;box-sizing:border-box;aspect-ratio:3/2;max-height:440px;gap:18px">
+                    <img src="${phase.image}" alt="${phase.image_desc}" style="width:100%;object-fit:cover;max-height:260px;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;min-height:160px;gap:18px">
                       <span style="font-size:52px;opacity:0.6">${set.emoji}</span>
                       <div style="font-size:13px;font-style:italic;color:var(--ink3);line-height:1.7">${phase.image_desc}</div>
                     </div>
@@ -1005,9 +987,9 @@
                   <!-- image area -->
                   <div style="background:linear-gradient(135deg,${set.color}18,${set.color}06);border-bottom:1px solid var(--border);padding:0;min-height:160px;display:flex;align-items:stretch;position:relative;overflow:hidden">
                     <img src="${phase.image}" alt="${phase.image_desc}"
-                      style="width:100%;aspect-ratio:3/2;object-fit:cover;max-height:440px;display:block"
+                      style="width:100%;object-fit:cover;max-height:260px;display:block"
                       onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;box-sizing:border-box;aspect-ratio:3/2;max-height:440px;gap:18px">
+                    <div style="display:none;align-items:center;justify-content:center;padding:28px 24px;width:100%;min-height:160px;gap:18px">
                       <span style="font-size:52px;opacity:0.6">${set.emoji}</span>
                       <div style="font-size:13px;font-style:italic;color:var(--ink3);line-height:1.7">${phase.image_desc}</div>
                     </div>
@@ -1189,7 +1171,7 @@
                 <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
                   <div style="font-size:28px;background:#fff;width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--border2)">${round.emoji}</div>
                   <div>
-                    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:0.5px">${round.tag.replace(/^\d+\.\s*/, '')}</div>
+                    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:0.5px">${round.tag}</div>
                     <div style="font-size:13px;color:var(--ink);font-weight:600;line-height:1.35;margin-top:2px">${round.desc}</div>
                     <div style="font-size:12px;color:var(--red);font-weight:700;text-transform:uppercase;margin-top:3px">${round.targetMeaning}</div>
                   </div>
@@ -1252,7 +1234,7 @@
         const userStr = ciGameState.stConstructionSelected.map((i) => pool[i].word).join(' ');
         const isCorrect = userStr === round.correctTokens.join(' ');
         if (isCorrect) {
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         stRecordPhaseAttempt(ciGameState.stPhase, isCorrect);
         ciGameState.stConstructionAnswered = true;
@@ -1397,7 +1379,7 @@
         const round = phase.rounds[ciGameState.stScenarioRound];
         const opt = round.options[ciGameState.stScenarioSelected];
         if (opt && opt.correct) {
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         stRecordPhaseAttempt(ciGameState.stPhase, !!(opt && opt.correct));
         ciGameState.stScenarioAnswered = true;
@@ -1594,7 +1576,7 @@
         const shuffled = ciGameState.stChunkShuffled;
         const isCorrect = selections.every((selIdx, stageIdx) => shuffled[stageIdx][selIdx] && shuffled[stageIdx][selIdx].correct);
         if (isCorrect) {
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         stRecordPhaseAttempt(ciGameState.stPhase, isCorrect);
         renderStoriesPhase();
@@ -1697,7 +1679,7 @@
         b.isCorrect = opt.correct;
         if (opt.correct) {
           b.score += Math.round(b.timeLeft * 10);
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         stRecordPhaseAttempt(ciGameState.stPhase, opt.correct);
         renderStoriesPhase();
@@ -1907,7 +1889,7 @@
         if (opt.correct) {
           ciGameState.stDoctorScore += 30;
           ciGameState.stDoctorStep = 3;
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         renderStoriesPhase();
       }
@@ -1927,7 +1909,7 @@
         ciGameState.stDoctorRecallCorrect = isCorrect;
         if (isCorrect) {
           ciGameState.stDoctorScore += 50;
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         renderStoriesPhase();
       }
@@ -2274,7 +2256,7 @@
         const phase = STORIES_SETS[ciGameState.stSetIdx].phases[ciGameState.stPhase];
         const v = getActiveVariant(phase, ciGameState.stPhase);
         if (optionIdx === v.correct) {
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         // Fase genérica de múltipla escolha: registra a tentativa no
         // resumo final, igual às outras 5 mecânicas (construction,
@@ -2644,12 +2626,114 @@
       function renderCIContext() {
         const el = document.getElementById('cig-content');
         if (!el) return;
-        ciGameState.cc.view === 'menu' ? renderCCMenuCI(el) : renderCCPhaseCI(el);
+        const v = ciGameState.cc.view;
+        v === 'menu' ? renderCCMenuCI(el) : v === 'summary' ? renderCCSummaryCI(el) : renderCCPhaseCI(el);
       }
 
       function ciCCTop() {
         const el = document.getElementById('cig-content');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ── Cards de início do Context Choice: cor, palavra forte e ilustração de cada expressão ──
+      var CI_CC_ACCENT = { 'looking-forward': '#b5483a', 'cant-help': '#c4922a', 'used-to': '#52796f', 'end-up': '#1d6fa4' };
+      var CI_CC_STRONG = { 'looking-forward': 'forward', 'cant-help': 'help', 'used-to': 'used', 'end-up': 'end' };
+      function ciCCAccent(id) {
+        return CI_CC_ACCENT[id] || '#1d6fa4';
+      }
+      function ciCCChunkHtml(concept) {
+        var words = String(concept.chunk || '').split(' ');
+        var strong = CI_CC_STRONG[concept.id];
+        if (!strong) {
+          strong = words.slice().sort(function (a, b) { return b.length - a.length; })[0];
+        }
+        return words
+          .map(function (w) {
+            var clean = w.replace(/[^A-Za-z']/g, '').toLowerCase();
+            return clean === strong ? '<b class="cc-strong">' + w + '</b>' : '<span class="cc-weak">' + w + '</span>';
+          })
+          .join(' ');
+      }
+      function ciCCArt(concept) {
+        var c = ciCCAccent(concept.id);
+        var head = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="' + c + '" fill-opacity="0.13"/>';
+        var body;
+        if (concept.id === 'looking-forward') {
+          body =
+            '<rect x="22" y="28" width="56" height="50" rx="7" fill="var(--surface)" stroke="' + c + '" stroke-width="3"/>' +
+            '<path d="M22 40V35a7 7 0 0 1 7-7h42a7 7 0 0 1 7 7v5z" fill="' + c + '"/>' +
+            '<path d="M36 22v11M64 22v11" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<g fill="' + c + '" fill-opacity="0.35"><circle cx="34" cy="52" r="2.6"/><circle cx="46" cy="52" r="2.6"/><circle cx="58" cy="52" r="2.6"/><circle cx="34" cy="64" r="2.6"/><circle cx="46" cy="64" r="2.6"/></g>' +
+            '<circle cx="62" cy="64" r="9" fill="none" stroke="' + c + '" stroke-width="3.4"/><circle cx="62" cy="64" r="3.4" fill="' + c + '"/>' +
+            '<path d="M80 18l2.2 5.6 5.6 2.2-5.6 2.2L80 33.6l-2.2-5.6-5.6-2.2 5.6-2.2z" fill="#e0ab4a"/>';
+        } else if (concept.id === 'cant-help') {
+          body =
+            '<circle cx="50" cy="52" r="27" fill="#f6d56b" stroke="' + c + '" stroke-width="3"/>' +
+            '<path d="M36 46q5-7 10 0M54 46q5-7 10 0" fill="none" stroke="#5a3a12" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M35 56q15 22 30 0z" fill="#7a2e2e" stroke="#5a3a12" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<path d="M41 62q9 7 18 0q-9-3-18 0z" fill="#e8807a"/>' +
+            '<path d="M22 50q-6 8-2 12q6-3 2-12zM78 50q6 8 2 12q-6-3-2-12z" fill="#6ec1e4"/>';
+        } else if (concept.id === 'used-to') {
+          body =
+            '<circle cx="50" cy="52" r="24" fill="var(--surface)" stroke="' + c + '" stroke-width="3.4"/>' +
+            '<path d="M50 52V37M50 52l10 6" stroke="' + c + '" stroke-width="3.6" stroke-linecap="round"/>' +
+            '<circle cx="50" cy="52" r="2.6" fill="' + c + '"/>' +
+            '<g stroke="' + c + '" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"><path d="M50 31v3M50 70v3M29 52h3M68 52h3"/></g>' +
+            '<path d="M24 36A33 33 0 0 1 70 22" fill="none" stroke="#e0ab4a" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/>' +
+            '<path d="M24 36l-1.5-11M24 36l11-2" fill="none" stroke="#e0ab4a" stroke-width="4" stroke-linecap="round"/>';
+        } else if (concept.id === 'end-up') {
+          body =
+            '<path d="M26 82L26 36" stroke="' + c + '" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>' +
+            '<path d="M21 26l10 10M31 26l-10 10" stroke="' + c + '" stroke-opacity="0.45" stroke-width="3.4" stroke-linecap="round"/>' +
+            '<path d="M26 84C26 64 66 70 56 52C50 42 72 40 70 28" fill="none" stroke="' + c + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<circle cx="26" cy="84" r="4.4" fill="' + c + '"/>' +
+            '<path d="M70 28V12" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/><path d="M70 12h16l-4 6 4 6H70z" fill="#e0ab4a" stroke="#a67820" stroke-width="1.6" stroke-linejoin="round"/>';
+        } else {
+          body = '<text x="50" y="62" text-anchor="middle" font-size="40">' + concept.icon + '</text>';
+        }
+        return head + body + '</svg>';
+      }
+
+      // ── Context Choice: perguntas que se alternam a cada clique na expressão ──
+      // As variantes ficam em dados/context-choice-variantes.js (CC_VARIANTS). A cada clique
+      // no card, cada fase com variantes ainda não respondida passa para a próxima da fila
+      // (original, variante 1, 2, 3, original...). Fases já respondidas não mudam, para a
+      // revisão continuar mostrando a pergunta que a pessoa realmente respondeu.
+      function ciCCScene(concept, idx) {
+        var base = concept.phases[idx];
+        if (typeof CC_VARIANTS === 'undefined' || !CC_VARIANTS[concept.id]) return base;
+        var vs = CC_VARIANTS[concept.id][idx];
+        var pick = ciGameState.cc.variantPick && ciGameState.cc.variantPick[concept.id];
+        var n = pick ? pick[idx] : 0;
+        return vs && n > 0 && vs[n - 1] ? vs[n - 1] : base;
+      }
+      function ciCCRotate(concept) {
+        if (typeof CC_VARIANTS === 'undefined' || !CC_VARIANTS[concept.id]) return;
+        var V = CC_VARIANTS[concept.id];
+        var cc = ciGameState.cc;
+        if (!cc.variantPick) cc.variantPick = {};
+        if (!cc.variantPick[concept.id]) cc.variantPick[concept.id] = {};
+        var pick = cc.variantPick[concept.id];
+        var rounds = {};
+        try {
+          rounds = JSON.parse(localStorage.getItem('lingua_cc_rounds') || '{}') || {};
+        } catch (e) {}
+        var r = rounds[concept.id] || 0;
+        rounds[concept.id] = r + 1;
+        try {
+          localStorage.setItem('lingua_cc_rounds', JSON.stringify(rounds));
+        } catch (e) {}
+        var finished =
+          concept.phases.length > 0 &&
+          concept.phases.every(function (_, i) {
+            return cc.answered[concept.id + '-' + i] !== undefined;
+          });
+        Object.keys(V).forEach(function (k) {
+          var i = +k;
+          var key = concept.id + '-' + i;
+          if (finished) delete cc.answered[key];
+          if (cc.answered[key] === undefined) pick[i] = (r + i) % (V[k].length + 1);
+        });
       }
 
       function renderCCMenuCI(el) {
@@ -2659,16 +2743,22 @@
           const done = concept.phases.filter((_, i) => cc.answered[concept.id + '-' + i] !== undefined).length;
           const pct = total ? Math.round((done / total) * 100) : 0;
           const comingSoon = total === 0;
-          return `<div onclick="ciCCOpen('${concept.id}')" style="background:var(--surface);border:1px solid var(--border);padding:18px;cursor:pointer;position:relative;overflow:hidden;transition:all 0.18s;${comingSoon ? 'opacity:0.6' : ''}" onmouseover="this.style.borderColor='var(--b1)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
-                  ${done >= total && total > 0 ? '<div style="position:absolute;top:8px;right:8px;background:var(--a1);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 7px">✓ DONE</div>' : ''}
-                  ${comingSoon ? '<div style="position:absolute;top:8px;right:8px;background:var(--gold-dim);color:var(--gold);font-family:\'Barlow Condensed\',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 7px">EM BREVE</div>' : ''}
-                  <div style="font-size:24px;margin-bottom:7px;line-height:1">${concept.icon}</div>
-                  <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:3px">${concept.name}</div>
-                  <div style="font-size:12px;color:var(--ink3);margin-bottom:10px;line-height:1.5">${concept.desc}</div>
-                  <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--b1);padding:3px 8px;background:var(--b1-dim);border:1px solid var(--b1);display:inline-block;margin-bottom:11px">${concept.chunk}</div>
-                  <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase"><span>Progresso</span><span>${done}/${total}</span></div>
-                  <div style="height:3px;background:var(--border);overflow:hidden"><div style="height:100%;width:100%;background:var(--b1);transform-origin:left;transform:scaleX(${pct / 100});transition:transform 0.4s;will-change:transform"></div></div>
-                </div>`;
+          const accent = ciCCAccent(concept.id);
+          const full = done >= total && total > 0;
+          return (
+            '<div class="cc-card' + (comingSoon ? ' cc-card--soon' : '') + (full ? ' cc-card--done' : '') + '" role="button" tabindex="0"' +
+            ' onclick="ciCCOpen(\'' + concept.id + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();ciCCOpen(\'' + concept.id + '\')}"' +
+            ' style="--cc:' + accent + ';--pct:' + pct + '">' +
+            (full ? '<div class="cc-tag cc-tag--done">✓ DONE</div>' : '') +
+            (comingSoon ? '<div class="cc-tag cc-tag--soon">EM BREVE</div>' : '') +
+            '<div class="cc-medal"><div class="cc-ring"><div class="cc-art">' + ciCCArt(concept) + '</div></div><div class="cc-pct">' + pct + '%</div></div>' +
+            '<div class="cc-name">' + concept.name + '</div>' +
+            '<div class="cc-chunk">' + ciCCChunkHtml(concept) + '</div>' +
+            '<div class="cc-desc">' + concept.desc + '</div>' +
+            '<div class="cc-prog"><div class="cc-prog-top"><span>Progresso</span><span>' + done + '/' + total + '</span></div>' +
+            '<div class="cc-bar"><i style="width:' + pct + '%"></i></div></div>' +
+            '</div>'
+          );
         }).join('');
         el.innerHTML = `
                 <div style="margin-bottom:16px">
@@ -2684,6 +2774,7 @@
         if (!concept) return;
         ciGameState.cc.conceptId = id;
         ciGameState.cc.view = 'concept';
+        ciCCRotate(concept);
         let idx = 0;
         for (let i = 0; i < concept.phases.length; i++) {
           if (ciGameState.cc.answered[id + '-' + i] !== undefined) idx = i + 1;
@@ -2722,10 +2813,95 @@
         ciCCTop();
       }
 
+      // ── Resumo no fim da expressão ─────────────────────────
+      // Lê o que o jogador respondeu (cc.answered) usando a mesma variante
+      // da rodada (ciCCScene), então o resumo bate com o que ele viu.
+      function ciCCFinish() {
+        ciCCResetSceneState();
+        ciGameState.cc.view = 'summary';
+        renderCIContext();
+        ciCCTop();
+      }
+
+      function ciCCSummaryData(concept) {
+        const cc = ciGameState.cc;
+        const rows = [];
+        concept.phases.forEach((_, i) => {
+          const scene = ciCCScene(concept, i);
+          const a = cc.answered[cc.conceptId + '-' + i];
+          if (a === undefined) return;
+          const row = { idx: i, tag: scene.tag || 'Fase ' + (i + 1), ok: true, formula: scene.formula || '', anchor: (scene.feedback && scene.feedback.anchor) || '' };
+          if (scene.type === 'choice') {
+            const right = scene.options.find((o) => o.correct);
+            row.right = right ? right.text : '';
+            if (a === -1) {
+              row.ok = false;
+              row.timeout = true;
+              row.why = 'Você não escolheu dentro dos 5 segundos — treine para reconhecer a estrutura na hora.';
+            } else {
+              const o = scene.options[a];
+              row.ok = !!o.correct;
+              if (!row.ok) {
+                row.mine = o.text;
+                row.why = o.diffReason || (scene.feedback && scene.feedback.error) || '';
+              }
+            }
+          } else if (scene.type === 'blocks') {
+            row.ok = !!(a && a.correct);
+            row.right = scene.targetBlocks.join(' ');
+            if (!row.ok) {
+              row.mine = ((a && a.chosen) || []).join(' ') || '(vazio)';
+              row.why = 'Os blocos precisam ficar exatamente nessa ordem para a frase fazer sentido.';
+            }
+          }
+          rows.push(row);
+        });
+        return rows;
+      }
+
+      function renderCCSummaryCI(el) {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((c) => c.id === cc.conceptId);
+        if (!concept) {
+          cc.view = 'menu';
+          renderCIContext();
+          return;
+        }
+        const rows = ciCCSummaryData(concept);
+        const miss = rows.filter((r) => !r.ok);
+        const hit = rows.length - miss.length;
+        const pct = rows.length ? Math.round((hit / rows.length) * 100) : 0;
+        const msg = miss.length === 0
+          ? 'Perfeito — você acertou todas as fases desta expressão.'
+          : pct >= 75 ? 'Quase lá. Revise só os pontos abaixo.' : 'Vale rever os pontos abaixo antes de jogar de novo.';
+        const missHtml = miss.map((r) => `
+            <div class="cc-resumo-item">
+              <div class="cc-resumo-tag">${r.tag}</div>
+              ${r.mine ? `<div class="cc-resumo-linha cc-resumo-erro"><span>Você</span><b>${r.mine}</b></div>` : `<div class="cc-resumo-linha cc-resumo-erro"><span>Você</span><b>⏰ tempo esgotado</b></div>`}
+              <div class="cc-resumo-linha cc-resumo-certo"><span>Certo</span><b>${r.right}</b></div>
+              ${r.why ? `<div class="cc-resumo-why"><em>Por quê:</em> ${r.why}</div>` : ''}
+              ${r.formula ? `<div class="cc-resumo-rev"><em>Revisar:</em> ${r.formula}</div>` : ''}
+              <button class="cc-resumo-btn" onclick="ciCCGoPhase(${r.idx})">Rever esta fase</button>
+            </div>`).join('');
+        el.innerHTML = `<div class="cc-resumo">
+            <div class="cc-resumo-topo">
+              <div class="cc-resumo-pct">${hit}/${rows.length}</div>
+              <div class="cc-resumo-sub">${concept.name || concept.id} · ${pct}% de acerto</div>
+              <div class="cc-resumo-msg">${msg}</div>
+            </div>
+            ${miss.length ? `<div class="cc-resumo-lista">${missHtml}</div>` : ''}
+            <div class="cc-resumo-acoes">
+              <button class="cc-resumo-btn" onclick="ciCCGoPhase(${concept.phases.length - 1})">← Voltar às fases</button>
+              <button class="cc-resumo-btn cc-resumo-prim" onclick="ciCCExit()">✓ Concluir → Conceitos</button>
+            </div>
+          </div>`;
+      }
+
       function ciCCGoPhase(idx) {
         const concept = CC_CONCEPTS.find((c) => c.id === ciGameState.cc.conceptId);
         if (!concept || idx < 0 || idx >= concept.phases.length) return;
         ciGameState.cc.phaseIdx = idx;
+        if (ciGameState.cc.view === 'summary') ciGameState.cc.view = 'concept';
         ciCCResetSceneState();
         renderCIContext();
         ciCCTop();
@@ -2753,7 +2929,7 @@
           return;
         }
 
-        const scene = concept.phases[cc.phaseIdx];
+        const scene = ciCCScene(concept, cc.phaseIdx);
         const key = cc.conceptId + '-' + cc.phaseIdx;
         const answered = cc.answered[key];
         const isAnswered = answered !== undefined;
@@ -2773,7 +2949,7 @@
         // ── blocos visuais opcionais (imagem, linha do tempo, pensamento,
         // chat, e-mail, decomposição conceitual) ──
         const imageHtml = scene.imageUrl
-          ? `<div style="width:100%;aspect-ratio:3/2;max-height:440px;border-radius:8px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px;background:var(--bg2)"><img src="${scene.imageUrl}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
+          ? `<div style="width:100%;height:160px;border-radius:8px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px;background:var(--bg2)"><img src="${scene.imageUrl}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`
           : '';
         const timelineHtml = scene.showTimeline
           ? `<div style="background:var(--surface2);border:1px solid var(--b1);border-radius:8px;padding:12px 14px;margin-bottom:14px">
@@ -2865,7 +3041,7 @@
                   <button onclick="ciCCGoPhase(${cc.phaseIdx - 1})" style="background:transparent;border:1px solid var(--border);color:var(--ink3);padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;${cc.phaseIdx === 0 ? 'opacity:0.3;cursor:not-allowed' : ''}" ${cc.phaseIdx === 0 ? 'disabled' : ''}>← Anterior</button>
                   ${
                     allDone && isLast
-                      ? `<button onclick="ciCCExit()" style="background:var(--a1);border:none;color:#fff;padding:8px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer">✓ Concluído → Voltar</button>`
+                      ? `<button onclick="ciCCFinish()" style="background:var(--a1);border:none;color:#fff;padding:8px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer">✓ Concluído → Ver resumo</button>`
                       : `<button onclick="ciCCGoPhase(${cc.phaseIdx + 1})" style="background:${color};border:none;color:#fff;padding:8px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer">${isLast ? 'Finalizar →' : 'Próxima →'}</button>`
                   }
                 </div>`
@@ -2904,7 +3080,7 @@
       function ciCCSelectChoice(origIdx) {
         const cc = ciGameState.cc;
         const concept = CC_CONCEPTS.find((c) => c.id === cc.conceptId);
-        const scene = concept.phases[cc.phaseIdx];
+        const scene = ciCCScene(concept, cc.phaseIdx);
         const key = cc.conceptId + '-' + cc.phaseIdx;
         if (cc.answered[key] !== undefined) return;
         if (cc.timerId) {
@@ -2913,7 +3089,7 @@
         }
         const opt = scene.options[origIdx];
         if (opt.correct) {
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         cc.answered[key] = origIdx;
         renderCIContext();
@@ -3043,14 +3219,14 @@
       function ciCCVerifyBlocks() {
         const cc = ciGameState.cc;
         const concept = CC_CONCEPTS.find((c) => c.id === cc.conceptId);
-        const scene = concept.phases[cc.phaseIdx];
+        const scene = ciCCScene(concept, cc.phaseIdx);
         const key = cc.conceptId + '-' + cc.phaseIdx;
         if (cc.answered[key] !== undefined || cc.selectedBlocks.length === 0) return;
         const chosenWords = cc.selectedBlocks.map((i) => cc.blockPool[i].word);
         const userPhrase = chosenWords.join(' ');
         const isCorrect = userPhrase === scene.targetBlocks.join(' ');
         if (isCorrect) {
-          typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak(['Correct!', 'Well done!', 'Exactly!'][Math.floor(Math.random() * 3)], () => {});
+          /* sem áudio de parabéns */
         }
         // Guarda as palavras escolhidas, não só true/false: `blockPool` e
         // `selectedBlocks` são zerados sempre que se sai da fase
@@ -3135,14 +3311,14 @@
         const cc = ciGameState.cc;
         if (!cc.matchSelectedLeftId || cc.matchedIds.includes(id)) return;
         const concept = CC_CONCEPTS.find((c) => c.id === cc.conceptId);
-        const scene = concept.phases[cc.phaseIdx];
+        const scene = ciCCScene(concept, cc.phaseIdx);
         const key = cc.conceptId + '-' + cc.phaseIdx;
 
         if (cc.matchSelectedLeftId === id) {
           cc.matchedIds.push(id);
           cc.matchSelectedLeftId = null;
           if (cc.matchedIds.length === scene.pairs.length) {
-            typeof AudioEngine !== 'undefined' && AudioEngine.speak && AudioEngine.speak('Excellent!', () => {});
+            /* sem áudio de parabéns */
             cc.answered[key] = true;
           }
           renderCIContext();
