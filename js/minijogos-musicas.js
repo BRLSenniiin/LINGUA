@@ -2378,61 +2378,19 @@
               </div>`;
       }
 
-      // ── NÍVEIS DE CONHECIMENTO (estrelas) ─────────────────────────────
-      // Cada minigame tem "stars" (1 a 5) na lista de jogos do hub. A explicação abaixo aparece no menu Minigames.
-      const CI_STAR_LEVELS = [
-        { n: 1, name: 'Iniciante', desc: 'Ainda não lê em inglês e depende da tradução para entender qualquer frase.' },
-        { n: 2, name: 'Básico', desc: 'Reconhece palavras e frases simples, com apoio de glossário e ponte em português.' },
-        { n: 3, name: 'Leitura e compreensão', desc: 'Lê textos em inglês e entende o sentido pelo contexto, sem traduzir palavra por palavra.' },
-        { n: 4, name: 'Leitura, compreensão e escuta', desc: 'Além de ler, acompanha o inglês falado real: reduções, ritmo e velocidade natural.' },
-        { n: 5, name: 'Experiente', desc: 'Domina nuances de registro, tom e uso natural; refina o que já sabe e corrige vícios de tradução.' },
-      ];
-
-      function ciStarsHtml(n, active, big) {
-        // Estrelas em SVG (não dependem da fonte do aparelho): cheia = nível atingido, vazia = só contorno.
-        const on = active ? '#fff' : 'var(--gold)';
-        const off = active ? 'rgba(255,255,255,0.5)' : 'var(--ink4)';
-        const size = big ? 15 : 12;
-        let out = '';
-        for (let i = 1; i <= 5; i++) {
-          const filled = i <= n;
-          out += `<svg data-star="${filled ? 'on' : 'off'}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M12 2.5l2.94 6.1 6.66.86-4.9 4.6 1.25 6.64L12 17.4 6.05 20.7l1.25-6.64-4.9-4.6 6.66-.86z" fill="${filled ? on : 'none'}" stroke="${filled ? on : off}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-        }
-        return `<span style="display:inline-flex;gap:2px;align-items:center;line-height:1">${out}</span>`;
-      }
-
-      function ciStarsLegendHtml() {
-        // Caixa discreta e recolhida: só uma linha no menu; os 5 níveis aparecem ao clicar.
-        const rows = CI_STAR_LEVELS.map(
-          (l) => `<div style="display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)">
-                <div style="flex:0 0 92px">${ciStarsHtml(l.n, false, true)}</div>
-                <div style="flex:1;font-size:12px;line-height:1.5;color:var(--ink2)"><strong style="color:var(--ink)">Nível ${l.n} · ${l.name}.</strong> ${l.desc}</div>
-              </div>`
-        ).join('');
-        return `<details id="ci-stars-legend" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:16px">
-                <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3)">
-                  ${ciStarsHtml(5, false, false)}<span style="flex:1">Níveis de conhecimento</span><span style="color:var(--red)">Ver como funciona ▾</span>
-                </summary>
-                <div style="padding:0 14px 12px">
-                  <div style="font-size:12.5px;line-height:1.55;color:var(--ink2);margin:2px 0 8px">As estrelas ao lado do ícone de cada minigame indicam o nível de inglês em que ele rende mais. Escolha pelo seu nível atual e avance à medida que a leitura e a escuta ficarem naturais.</div>
-                  ${rows}
-                </div>
-              </details>`;
-      }
-
       function renderCIGamesHub() {
         const container = document.getElementById('ci-tab-content');
         const games = [
-          { id: 'contextChoice', stars: 3, icon: '💬', label: 'Context Choice', desc: 'Aprenda expressões pelo contexto — não pela tradução. Cada conceito tem 10 fases: da descoberta à produção própria.' },
-          { id: 'missingMeaning', stars: 3, icon: '🔍', label: 'Missing Meaning', desc: 'Progressão por temporadas e níveis. Veja frases em contexto e compreenda — sem traduzir palavra por palavra.' },
-          { id: 'hearIt', stars: 4, icon: '🎧', label: 'Hear It', desc: 'Treine seu ouvido para compreender inglês falado real. Reduções, vocabulário, frases icônicas, expressões e connected speech — qualquer tipo de dificuldade auditiva, um treino de cada vez.' },
-          { id: 'storyBuilder', stars: 3, icon: '📖', label: 'Story Builder', desc: 'Transforme compreensão em produção. Avance por histórias textuais construindo frases cada vez mais complexas e naturais.' },
-          { id: 'stories', stars: 3, icon: '🎬', label: 'Expressions', desc: 'Cenas reais. Uma expressão, 10 fases — veja como ela evolui do básico ao natural em contextos autênticos.' },
-          { id: 'obras', stars: 4, icon: '🎥', label: 'Obras', desc: 'Cenas completas de vídeos reais. Identifique quem fala, reconstrua a ordem, conecte EN↔PT, aprofunde a gramática e produza a partir do contexto — tudo a partir da mesma cena.' },
-          { id: 'wordBranches', stars: 5, icon: '🌳', label: 'Word Branches', desc: 'Uma palavra é uma árvore de significados. Aprenda a distinguir os ramos, os registros e as armadilhas mais comuns de brasileiros — não decore traduções.' },
-          { id: 'musicJourney', stars: 4, icon: '🎵', label: 'Central Music', desc: 'Aprenda inglês através de músicas reais. Cada música ensina 1 ou 2 expressões com profundidade — não dezenas de palavras soltas.' },
-          { id: 'conversationDiscovery', stars: 2, icon: '🗣️', label: 'Conversation Discovery', desc: 'Frases reais que você encontrou e não reconheceu. Cada entrada te leva da exposição crua até a produção — com ponte PT-BR e contextos reais.' },
-          { id: 'livingWorlds', stars: 2, icon: '🌲', label: 'Living Worlds', desc: 'Explore cenários narrativos — floresta, rio, acampamento — através de situações do dia a dia. Cada cena tem objetos, texto contextual com glossário e perguntas de compreensão e produção.' },
+          { id: 'contextChoice', icon: '💬', label: 'Context Choice', desc: 'Aprenda expressões pelo contexto — não pela tradução. Cada conceito tem 10 fases: da descoberta à produção própria.' },
+          { id: 'missingMeaning', icon: '🔍', label: 'Missing Meaning', desc: 'Progressão por temporadas e níveis. Veja frases em contexto e compreenda — sem traduzir palavra por palavra.' },
+          { id: 'hearIt', icon: '🎧', label: 'Hear It', desc: 'Treine seu ouvido para compreender inglês falado real. Reduções, vocabulário, frases icônicas, expressões e connected speech — qualquer tipo de dificuldade auditiva, um treino de cada vez.' },
+          { id: 'storyBuilder', icon: '📖', label: 'Story Builder', desc: 'Transforme compreensão em produção. Avance por histórias textuais construindo frases cada vez mais complexas e naturais.' },
+          { id: 'stories', icon: '🎬', label: 'Expressions', desc: 'Cenas reais. Uma expressão, 10 fases — veja como ela evolui do básico ao natural em contextos autênticos.' },
+          { id: 'obras', icon: '🎥', label: 'Obras', desc: 'Cenas completas de vídeos reais. Identifique quem fala, reconstrua a ordem, conecte EN↔PT, aprofunde a gramática e produza a partir do contexto — tudo a partir da mesma cena.' },
+          { id: 'wordBranches', icon: '🌳', label: 'Word Branches', desc: 'Uma palavra é uma árvore de significados. Aprenda a distinguir os ramos, os registros e as armadilhas mais comuns de brasileiros — não decore traduções.' },
+          { id: 'musicJourney', icon: '🎵', label: 'Central Music', desc: 'Aprenda inglês através de músicas reais. Cada música ensina 1 ou 2 expressões com profundidade — não dezenas de palavras soltas.' },
+          { id: 'conversationDiscovery', icon: '🗣️', label: 'Conversation Discovery', desc: 'Frases reais que você encontrou e não reconheceu. Cada entrada te leva da exposição crua até a produção — com ponte PT-BR e contextos reais.' },
+          { id: 'livingWorlds', icon: '🌲', label: 'Living Worlds', desc: 'Explore cenários narrativos — floresta, rio, acampamento — através de situações do dia a dia. Cada cena tem objetos, texto contextual com glossário e perguntas de compreensão e produção.' },
         ];
         if (ciGameState.gameTab) {
           const activeGame = games.find((g) => g.id === ciGameState.gameTab);
@@ -2467,7 +2425,7 @@
                   onmouseover="if('${g.id}'!==ciGameState.gameTab){this.style.borderColor='var(--red)';this.style.background='var(--surface)'}"
                   onmouseout="if('${g.id}'!==ciGameState.gameTab){this.style.borderColor='var(--border)';this.style.background='var(--surface)'}"
                 >
-                  <span style="display:flex;align-items:center;gap:8px" title="Nível ${g.stars} de 5 — ${CI_STAR_LEVELS[g.stars - 1].name}" aria-label="Nível ${g.stars} de 5 — ${CI_STAR_LEVELS[g.stars - 1].name}"><span style="font-size:22px;line-height:1">${g.icon}</span>${ciStarsHtml(g.stars, isActive)}</span>
+                  <span style="font-size:22px;line-height:1">${g.icon}</span>
                   <span style="
                     font-family:'Barlow Condensed',sans-serif;
                     font-size:12px;font-weight:700;letter-spacing:1.5px;
@@ -2486,7 +2444,6 @@
           .join('');
         const isMobile = window.innerWidth <= 600;
         container.innerHTML = `
-                ${ciStarsLegendHtml()}
                 <div style="
                   display:grid;
                   grid-template-columns:repeat(${isMobile ? 2 : 3},1fr);

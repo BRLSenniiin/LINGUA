@@ -13,270 +13,133 @@ const CC_VARIANTS = {
     "0": [
       {
         "type": "choice",
-        "tag": "👁️ FASE 1: ACHE A EXPRESSÃO",
+        "tag": "👁️ FASE 1: RECONHECIMENTO EMOCIONAL",
         "showBreakdown": false,
         "showEmailMockup": false,
-        "showChat": true,
+        "showChat": false,
         "showThoughtBubble": false,
         "showTimeline": false,
         "isResponseBuilder": false,
-        "chatSender": "Priya",
-        "chatMessage": "Flight is on Friday and my suitcase has been packed since Monday. I'm really looking forward to this trip!",
-        "context": "Leia a mensagem. Ela não traz tradução: procure o trecho que carrega a ideia de esperar com vontade.",
-        "question": "Qual trecho da mensagem mostra que a pessoa espera algo com vontade?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+        "context": "Faltam três dias para a sua viagem dos sonhos. Você já arrumou a mala duas vezes e não para de olhar o calendário.",
+        "question": "Qual estado mental descreve esse sentimento de expectativa animada?",
+        "formula": "EAGER / EXCITED (Expectativa Positiva)",
         "options": [
           {
-            "text": "looking forward to this trip",
+            "text": "Eager (Ávido / Cheio de vontade)",
             "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Esperar com vontade por esta viagem."
+            "engMeaning": "Eager to travel soon.",
+            "ptMeaning": "Querer muito que algo aconteça logo, com energia positiva."
           },
           {
-            "text": "has been packed since Monday",
+            "text": "Reluctant (Relutante / Sem vontade)",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Está arrumada desde segunda.",
-            "diffReason": "<strong>É um fato</strong> sobre a mala. Mostra preparo, mas não diz o que ela sente em relação à viagem.",
-            "errType": "sentido"
+            "engMeaning": "Reluctant means unwilling.",
+            "ptMeaning": "Não querer que algo aconteça.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Reluctant' empurra o futuro para longe. Em 'look forward to', você puxa o futuro para perto, com vontade."
           },
           {
-            "text": "Flight is on Friday",
+            "text": "Indifferent (Indiferente)",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "O voo é na sexta.",
-            "diffReason": "<strong>É uma informação</strong> de data. A expressão de expectativa é a que fala do que ela sente.",
-            "errType": "sentido"
+            "engMeaning": "Indifferent means no feeling.",
+            "ptMeaning": "Tanto faz, sem emoção nenhuma.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Indifferent' não tem emoção. 'Look forward to' sempre carrega entusiasmo."
           }
         ],
         "feedback": {
-          "anchor": "A mala pronta desde segunda é a pista: quem arruma tudo cedo está <strong>looking forward to</strong> a viagem. A frase que diz o sentimento é \"I'm really looking forward to this trip\".",
-          "usageDetail": "Depois de <b>to</b> pode vir um substantivo: looking forward to <b>this trip</b>. Também poderia vir um verbo com -ing."
+          "anchor": "<strong>Eager</strong> é o sentimento por trás de <b>look forward to</b>: você está de olho no futuro porque quer que ele chegue.",
+          "usageDetail": "Se você espera algo ruim, NÃO usa 'look forward to'. Esse chunk é sempre positivo."
         }
       },
       {
         "type": "choice",
-        "tag": "👁️ FASE 1: ACHE A EXPRESSÃO",
+        "tag": "👁️ FASE 1: RECONHECIMENTO EMOCIONAL",
         "showBreakdown": false,
         "showEmailMockup": false,
-        "showChat": true,
+        "showChat": false,
         "showThoughtBubble": false,
         "showTimeline": false,
         "isResponseBuilder": false,
-        "chatSender": "Rafa · grupo do time",
-        "chatMessage": "Final is on Saturday. I can't sleep. I've been looking forward to this game for months.",
-        "context": "Leia a mensagem. Ela não traz tradução: procure o trecho que carrega a ideia de esperar com vontade.",
-        "question": "Qual trecho da mensagem mostra que a pessoa espera algo com vontade?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+        "context": "Seu time passou para a final. O jogo é no sábado e você mal consegue dormir pensando nisso.",
+        "question": "Qual palavra capta essa energia voltada para o futuro?",
+        "formula": "THRILLED / EXCITED (Empolgação com o que vem)",
         "options": [
           {
-            "text": "looking forward to this game",
+            "text": "Thrilled (Empolgado)",
             "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Esperando com vontade por este jogo."
+            "engMeaning": "Thrilled about the final.",
+            "ptMeaning": "Muito animado com algo que ainda vai acontecer."
           },
           {
-            "text": "can't sleep",
+            "text": "Disappointed (Decepcionado)",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Não consigo dormir.",
-            "diffReason": "<strong>É o efeito</strong> da ansiedade, não a expressão. Ele não dorme PORQUE está esperando o jogo.",
-            "errType": "sentido"
+            "engMeaning": "Disappointed is about a bad result.",
+            "ptMeaning": "Frustrado com um resultado.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Disappointed' olha para algo que já frustrou. 'Look forward to' mira algo bom que ainda vai vir."
           },
           {
-            "text": "for months",
+            "text": "Exhausted (Exausto)",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Há meses.",
-            "diffReason": "<strong>É a duração</strong>. Acompanha a expressão, mas sozinha não diz que ele espera com vontade.",
-            "errType": "sentido"
+            "engMeaning": "Exhausted is about tiredness.",
+            "ptMeaning": "Muito cansado agora.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Exhausted' fala de cansaço presente, não de vontade do que está por vir."
+          },
+          {
+            "text": "Embarrassed (Constrangido)",
+            "correct": false,
+            "engMeaning": "Embarrassed is about shame.",
+            "ptMeaning": "Com vergonha de algo.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Embarrassed' é vergonha. Nada a ver com expectativa positiva."
           }
         ],
         "feedback": {
-          "anchor": "\"I've been looking forward to\" mostra uma expectativa que vem de longe (\"for months\"). A insônia é só a consequência.",
-          "usageDetail": "Repare: \"I've been <b>looking forward to</b>\" (há tempos). O bloco muda de forma, mas o \"looking forward to\" continua inteiro."
+          "anchor": "Empolgação voltada ao futuro é a alma de <b>look forward to</b>: 'I'm looking forward to the final'.",
+          "usageDetail": "O sentimento vem antes do evento, e é isso que o chunk expressa."
         }
       },
       {
         "type": "choice",
-        "tag": "👁️ FASE 1: ACHE A EXPRESSÃO",
+        "tag": "👁️ FASE 1: RECONHECIMENTO EMOCIONAL",
         "showBreakdown": false,
         "showEmailMockup": false,
-        "showChat": true,
+        "showChat": false,
         "showThoughtBubble": false,
         "showTimeline": false,
         "isResponseBuilder": false,
-        "chatSender": "Sam",
-        "chatMessage": "Train gets in at 4. I haven't seen Leo in three years, so I'm looking forward to catching up.",
-        "context": "Leia a mensagem. Ela não traz tradução: procure o trecho que carrega a ideia de esperar com vontade.",
-        "question": "Qual trecho da mensagem mostra que a pessoa espera algo com vontade?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+        "context": "Você marcou um encontro com um amigo que mora longe e não vê há anos. O coração acelera só de pensar.",
+        "question": "Que sentimento está por trás de dizer 'I'm looking forward to seeing you'?",
+        "formula": "HAPPY ANTICIPATION (Expectativa Feliz)",
         "options": [
           {
-            "text": "looking forward to catching up",
+            "text": "Happy anticipation (Expectativa feliz)",
             "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Esperando com vontade para colocar o papo em dia."
+            "engMeaning": "Looking forward = happy anticipation.",
+            "ptMeaning": "Alegria de antecipar algo bom."
           },
           {
-            "text": "haven't seen Leo in three years",
+            "text": "Dread (Pavor)",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Não vejo o Leo há três anos.",
-            "diffReason": "<strong>É o motivo</strong> da vontade, não a expressão em si.",
-            "errType": "sentido"
+            "engMeaning": "Dread = fear of the future.",
+            "ptMeaning": "Medo do que vem aí.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Dread' é expectativa negativa. 'Look forward to' é sempre positiva: se for algo ruim, não usamos."
           },
           {
-            "text": "Train gets in at 4",
+            "text": "Regret (Arrependimento)",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "O trem chega às 4.",
-            "diffReason": "<strong>É uma informação</strong> de horário. Não mostra o que Sam sente.",
-            "errType": "sentido"
+            "engMeaning": "Regret = looking back.",
+            "ptMeaning": "Tristeza por algo que já passou.",
+            "diffReason": "<strong>Diferença Chave:</strong> 'Regret' olha para trás. 'Look forward to' olha para a frente."
           }
         ],
         "feedback": {
-          "anchor": "Três anos sem ver o amigo explicam a vontade. A expressão que a diz é \"looking forward to catching up\".",
-          "usageDetail": "Repare no que vem depois de <b>to</b>: aqui o <b>to</b> é preposição (como em \"to the party\"), por isso vem substantivo ou verbo com <b>-ing</b>. Aqui: looking forward to <b>catching</b> up."
+          "anchor": "<b>Look forward to</b> = antecipar algo BOM. A palavra 'forward' já aponta a direção do sentimento: para a frente.",
+          "usageDetail": "Dica: 'I'm looking forward to seeing you' é uma forma calorosa de dizer que você quer muito encontrar alguém."
         }
       }
     ],
     "1": [
       {
-        "type": "choice",
-        "tag": "🎬 FASE 2: ENTENDA PELA CENA",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Vovó",
-        "chatMessage": "Your cousins arrive Sunday and I'm baking your favorite cake. I'm <b>looking forward to</b> having everyone at the same table.",
-        "context": "Você não precisa traduzir a frase inteira. Use o clima da cena para decidir o que a expressão quer dizer.",
-        "question": "Pelo contexto, o que a expressão em destaque quer dizer aqui?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
-        "options": [
-          {
-            "text": "Está feliz esperando ter todos juntos",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Expectativa positiva."
-          },
-          {
-            "text": "Está olhando para a mesa à frente",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Ela não olha para nada: fala do que sente por um momento que vem aí.",
-            "errType": "literal"
-          },
-          {
-            "text": "Está preocupada em ter todos à mesa",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Preocupação.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> Ela está fazendo o bolo favorito: ninguém faz isso preocupado.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "O bolo favorito é a pista: ela se prepara com carinho. <strong>Looking forward to</strong> = esperar com vontade.",
-          "usageDetail": "O foco é o futuro próximo (domingo) com um sentimento positivo."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🎬 FASE 2: ENTENDA PELA CENA",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Coach Lima",
-        "chatMessage": "Practice starts at 7 AM sharp. I'm <b>looking forward to</b> seeing what you've got.",
-        "context": "Você não precisa traduzir a frase inteira. Use o clima da cena para decidir o que a expressão quer dizer.",
-        "question": "Pelo contexto, o que a expressão em destaque quer dizer aqui?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
-        "options": [
-          {
-            "text": "Está curioso e animado para ver",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Expectativa positiva, com curiosidade."
-          },
-          {
-            "text": "Está olhando para a frente do campo",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> O bloco não fala de direção do olhar.",
-            "errType": "literal"
-          },
-          {
-            "text": "Duvida que vocês vão aparecer",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Dúvida.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Ele marca o horário e diz que quer ver o desempenho: há expectativa, não dúvida.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Aqui a expectativa tem um toque de curiosidade: o técnico quer ver o desempenho. É o mesmo bloco, <strong>looking forward to</strong>.",
-          "usageDetail": "Em mensagens de quem lidera, soa como incentivo."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🎬 FASE 2: ENTENDA PELA CENA",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "guest@mail.com",
-        "emailSubject": "Your booking at Hotel Aurora",
-        "emailBody": "Dear Mr. Silva,<br>Thank you for booking with us.<br>We <b>look forward to</b> welcoming you on May 3.<br>Best regards,<br>Hotel Aurora",
-        "context": "Este é um e-mail de confirmação. Use o tom da mensagem para decidir o que a expressão quer dizer.",
-        "question": "Pelo contexto, o que a expressão em destaque quer dizer aqui?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
-        "options": [
-          {
-            "text": "Aguardamos com prazer",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Educado e acolhedor."
-          },
-          {
-            "text": "Estamos olhando para o futuro com você",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Em e-mail de hotel o bloco significa que o hotel aguarda você com prazer.",
-            "errType": "literal"
-          },
-          {
-            "text": "Estamos avisando que a reserva pode ser cancelada",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Aviso de cancelamento.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> A mensagem agradece a reserva: o tom é acolhedor, não de aviso.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "\"We look forward to welcoming you\" é o fecho clássico de e-mail de serviço: <strong>aguardamos com prazer</strong>.",
-          "usageDetail": "No e-mail formal, o \"we\" e o \"look forward to\" quase sempre andam juntos."
-        }
-      }
-    ],
-    "2": [
-      {
         "type": "blocks",
-        "tag": "🧱 FASE 3: ABRA O CHUNK",
+        "tag": "🧱 FASE 2: MONTAGEM DA EXPRESSÃO DE EXPECTATIVA",
         "showBreakdown": true,
         "showEmailMockup": false,
         "showChat": false,
@@ -314,7 +177,7 @@ const CC_VARIANTS = {
       },
       {
         "type": "blocks",
-        "tag": "🧱 FASE 3: ABRA O CHUNK",
+        "tag": "🧱 FASE 2: MONTAGEM DA EXPRESSÃO DE EXPECTATIVA",
         "showBreakdown": true,
         "showEmailMockup": false,
         "showChat": false,
@@ -350,7 +213,7 @@ const CC_VARIANTS = {
       },
       {
         "type": "blocks",
-        "tag": "🧱 FASE 3: ABRA O CHUNK",
+        "tag": "🧱 FASE 2: MONTAGEM DA EXPRESSÃO DE EXPECTATIVA",
         "showBreakdown": true,
         "showEmailMockup": false,
         "showChat": false,
@@ -387,233 +250,10 @@ const CC_VARIANTS = {
         }
       }
     ],
-    "3": [
+    "2": [
       {
         "type": "choice",
-        "tag": "🪤 FASE 4: ARMADILHA DO SENTIDO",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": true,
-        "timelineBadge": "PENSAMENTO PT-BR ➔ REAÇÃO ENG",
-        "timelineText": "No Brasil dizemos 'Não vejo a hora de...'. Em inglês, traduzir isso ao pé da letra é um erro comum.",
-        "isResponseBuilder": false,
-        "context": "Você quer dizer a um amigo em inglês: 'Não vejo a hora de viajar nas férias!'.",
-        "question": "Qual é a tradução NATIVA do modelo mental da frase?",
-        "formula": "'NÃO VEJO A HORA' ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
-        "options": [
-          {
-            "text": "I'm looking forward to traveling on vacation!",
-            "correct": true,
-            "engMeaning": "I'm looking forward to traveling...",
-            "ptMeaning": "Não vejo a hora de viajar / Estou super ansioso para viajar nas férias!"
-          },
-          {
-            "text": "I don't see the hour to travel on vacation.",
-            "correct": false,
-            "engMeaning": "Literal word-for-word translation.",
-            "ptMeaning": "[Tradução Literal Inexistente] 'Não vejo a hora'.",
-            "diffReason": "<strong>ERRO GRAVE DE TRADUÇÃO LITERAL:</strong> 'I don't see the hour' não existe em inglês e causa confusão total no interlocutor."
-          },
-          {
-            "text": "I'm not seeing the time to travel.",
-            "correct": false,
-            "engMeaning": "Incorrect literal attempt.",
-            "ptMeaning": "[Tradução Literal] Tentativa de traduzir o gerúndio.",
-            "diffReason": "<strong>INCORRETO:</strong> Expressar expectativa positiva em inglês exige o uso da estrutura cultural nativa <strong>look forward to</strong>."
-          }
-        ],
-        "feedback": {
-          "anchor": "🎯 <strong>PERFEITO!</strong> Você substituiu a tradução literal da sua mente pelo modelo mental nativo do inglês.",
-          "usageDetail": "Nunca traduza \"não vejo a hora\" como \"don't see the hour\". A equivalência natural é sempre <strong>I'm looking forward to...</strong>"
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🪤 FASE 4: ARMADILHA DO SENTIDO",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "context": "Você escreve para um cliente e quer dizer: \"Aguardo seu retorno com expectativa.\"",
-        "question": "Qual frase soa natural e educada em inglês?",
-        "formula": "LOOK FORWARD TO + HEARING FROM YOU",
-        "options": [
-          {
-            "text": "I look forward to hearing from you.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Aguardo seu retorno."
-          },
-          {
-            "text": "I expect your answer.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Eu espero (exijo) a sua resposta.",
-            "diffReason": "<strong>TOM:</strong> \"expect\" soa como cobrança, não como expectativa simpática.",
-            "errType": "tom"
-          },
-          {
-            "text": "I'm waiting anxiously for your answer.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Estou esperando preocupado.",
-            "diffReason": "<strong>SENTIDO:</strong> \"anxiously\" passa preocupação, como se você temesse a resposta.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "<strong>I look forward to hearing from you</strong> é o fecho padrão de e-mail profissional: expectativa positiva e educada.",
-          "usageDetail": "Em português \"esperar\" tem várias traduções: hope, wait, expect e look forward to. Cada uma carrega um sentimento."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🪤 FASE 4: ARMADILHA DO SENTIDO",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "context": "Você quer dizer ao seu amigo: \"Espero que você goste do presente.\"",
-        "question": "Qual frase diz isso em inglês?",
-        "formula": "ESPERAR = HOPE / WAIT / EXPECT / LOOK FORWARD TO",
-        "options": [
-          {
-            "text": "I hope you like the gift.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Espero (tenho esperança) que você goste."
-          },
-          {
-            "text": "I expect you like the gift.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Eu conto com o fato de que você gosta.",
-            "diffReason": "<strong>SENTIDO:</strong> \"expect\" é contar com algo, quase como certeza. Não é torcer para que goste.",
-            "errType": "sentido"
-          },
-          {
-            "text": "I wait you like the gift.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Eu aguardo que você goste.",
-            "diffReason": "<strong>FALSO AMIGO:</strong> \"wait\" é aguardar, não ter esperança. A frase nem fecha em inglês.",
-            "errType": "literal"
-          }
-        ],
-        "feedback": {
-          "anchor": "Em português \"esperar\" é uma palavra só, mas em inglês são quatro: <b>hope</b> (ter esperança), <b>wait</b> (aguardar), <b>expect</b> (contar com) e <b>look forward to</b> (aguardar com vontade).",
-          "usageDetail": "Look forward to só entra quando você espera algo com vontade, e o foco é no evento que vem."
-        }
-      }
-    ],
-    "4": [
-      {
-        "type": "choice",
-        "tag": "✍️ FASE 5: SOA NATIVO?",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "manager@company.com",
-        "emailSubject": "New Team Member Update",
-        "emailBody": "Dear Manager,<br>Carlos is eager to begin working with us on Monday.<br><br><span class=\"email-blank\">[ Escolha a frase com flexão gramatical correta ]</span><br><br>Regards,<br>HR Team",
-        "context": "Você está reportando a expectativa de um colega (Carlos - 3ª pessoa do singular) ao seu gerente.",
-        "question": "Qual frase aplica a flexão de 3ª pessoa do singular (He/Carlos) de forma 100% precisa?",
-        "formula": "CARLOS (HE) LOOKS FORWARD TO + VERBO(-ING)",
-        "options": [
-          {
-            "text": "Carlos looks forward to meeting the team.",
-            "correct": true,
-            "engMeaning": "Carlos looks forward to meeting...",
-            "ptMeaning": "Carlos está com expectativa encontrar a equipe. (Flexão correta do 's' + meeting)"
-          },
-          {
-            "text": "Carlos look forward to meeting the team.",
-            "correct": false,
-            "engMeaning": "Carlos look forward to...",
-            "ptMeaning": "[Erro Gramatical] Omite o '-s' na 3ª pessoa do singular.",
-            "diffReason": "<strong>INCORRETO:</strong> Com 3ª pessoa do singular (He/She/Carlos), a terminação '-s' é inegociável: o correto é <strong>looks forward to...</strong>."
-          },
-          {
-            "text": "Carlos looks forward to meet the team.",
-            "correct": false,
-            "engMeaning": "Carlos looks forward to meet...",
-            "ptMeaning": "[Erro de Verbo] Usa o infinitivo 'meet' sem -ING.",
-            "diffReason": "<strong>INCORRETO:</strong> A estrutura exige <strong>looks forward to meeting</strong>."
-          },
-          {
-            "text": "Carlos is seeing the hour to meet the team.",
-            "correct": false,
-            "engMeaning": "Carlos is seeing the hour...",
-            "ptMeaning": "[Tradução Literal] Erro de 'não vê a hora'.",
-            "diffReason": "<strong>INCORRETO:</strong> Não existe 'seeing the hour' em inglês."
-          }
-        ],
-        "feedback": {
-          "anchor": "<strong>CORRETO:</strong> Flexão de 3ª pessoa mantida (<em>\"looks\"</em>) e regência verbal correta com o gerúndio (<em>\"meeting\"</em>).",
-          "usageDetail": "Manter a concordância no singular (He/She/It + <strong>looks</strong>) garante a correção gramatical em qualquer frase."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "✍️ FASE 5: SOA NATIVO?",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "mentor@community.org",
-        "emailSubject": "Mentorship Session Preparation",
-        "emailBody": "Hi Mentor,<br>I have prepared my questions for our 1:1 session tomorrow.<br><br><span class=\"email-blank\">[ Escolha a frase individual correta ]</span><br><br>Best,<br>Student",
-        "context": "Você está escrevendo para seu mentor individual para confirmar a reunião sobre suas metas pessoais.",
-        "question": "Qual opção transmite seu entusiasmo pessoal de forma direta e gramaticalmente impecável?",
-        "formula": "I LOOK FORWARD TO + VERBO(-ING)",
-        "options": [
-          {
-            "text": "I look forward to discussing my goals.",
-            "correct": true,
-            "engMeaning": "I look forward to discussing my goals.",
-            "ptMeaning": "Estou no aguardo / ansioso para discutir minhas metas."
-          },
-          {
-            "text": "We look forward to discussing my goals.",
-            "correct": false,
-            "engMeaning": "We look forward to discussing...",
-            "ptMeaning": "[Conflito de Pronome] Uso de 'We' em reunião individual.",
-            "diffReason": "<strong>INCORRETO:</strong> Em uma conversa individual (1:1) sobre suas metas, use o pronome <strong>I</strong>."
-          },
-          {
-            "text": "I look forward to discuss my goals.",
-            "correct": false,
-            "engMeaning": "I look forward to discuss...",
-            "ptMeaning": "[Erro de Regência] Infinitivo 'discuss' sem -ING.",
-            "diffReason": "<strong>INCORRETO:</strong> Falha de regência. A estrutura exige o gerúndio: <strong>discussing</strong>."
-          },
-          {
-            "text": "I look forward for discussing my goals.",
-            "correct": false,
-            "engMeaning": "I look forward for...",
-            "ptMeaning": "[Erro de Preposição] Troca de TO por FOR.",
-            "diffReason": "<strong>INCORRETO:</strong> A preposição correta é sempre <strong>TO</strong>."
-          }
-        ],
-        "feedback": {
-          "anchor": "<strong>CORRETO:</strong> Uso preciso da 1ª pessoa do singular (<em>\"I\"</em>) para transmitir seu interesse direto e pessoal sobre suas metas.",
-          "usageDetail": "Usar <strong>I</strong> em conversas individuais deixa sua intenção clara e direta."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "✍️ FASE 5: SOA NATIVO?",
+        "tag": "✉️ FASE 3 (1/3): PROPOSTA EM GRUPO (COLETIVO VS PESSOAL)",
         "showBreakdown": false,
         "showEmailMockup": true,
         "showChat": false,
@@ -652,224 +292,352 @@ const CC_VARIANTS = {
           "anchor": "Em comunicação de equipe, <b>We look forward to + -ING</b> soa profissional e acolhedor.",
           "usageDetail": "Pense: 'to' preposição = verbo com -ING."
         }
-      }
-    ],
-    "5": [
-      {
-        "type": "choice",
-        "tag": "💬 FASE 6: COMPLETE A CONVERSA",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Carla · trabalho",
-        "chatMessage": "Dr. Lee joins our team next week.<br><b>Você:</b> Great! [ ... ]",
-        "context": "Leia a conversa inteira antes de escolher. A resposta precisa combinar com o clima e com a gramática.",
-        "question": "Qual resposta completa a conversa do jeito mais natural?",
-        "formula": "LOOKING FORWARD TO + WORKING",
-        "options": [
-          {
-            "text": "I'm looking forward to working with her.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Estou animado para trabalhar com ela."
-          },
-          {
-            "text": "I look forward to work with her.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Faltou o -ing.",
-            "diffReason": "<strong>FALTOU O -ING.</strong> Depois de \"to\" (preposição) o verbo vai com -ing: working.",
-            "errType": "regencia"
-          },
-          {
-            "text": "I'm afraid of working with her.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tenho medo de trabalhar com ela.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> Você começou com \"Great!\": a resposta tem que seguir esse clima.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "O \"Great!\" já dá o tom positivo. <strong>I'm looking forward to working with her.</strong> fecha a conversa.",
-          "usageDetail": "Repare no que vem depois de <b>to</b>: aqui o <b>to</b> é preposição (como em \"to the party\"), por isso vem substantivo ou verbo com <b>-ing</b>."
-        }
       },
       {
         "type": "choice",
-        "tag": "💬 FASE 6: COMPLETE A CONVERSA",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Lia · viagem",
-        "chatMessage": "Two more days and we're in Lisbon!<br><b>Você:</b> I can't wait! [ ... ]",
-        "context": "Leia a conversa inteira antes de escolher. A resposta precisa combinar com o clima e com a gramática.",
-        "question": "Qual resposta completa a conversa do jeito mais natural?",
-        "formula": "LOOKING FORWARD TO + SUBSTANTIVO",
-        "options": [
-          {
-            "text": "I'm looking forward to the pastel de nata.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Estou ansioso pelo pastel de nata."
-          },
-          {
-            "text": "I'm looking forward to eat the pastel de nata.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Faltou o -ing.",
-            "diffReason": "<strong>FALTOU O -ING.</strong> Se vier verbo depois do \"to\", ele leva -ing: eating.",
-            "errType": "regencia"
-          },
-          {
-            "text": "I'm looking forward for the pastel de nata.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Usou \"for\" no lugar de \"to\".",
-            "diffReason": "<strong>PREPOSIÇÃO ERRADA.</strong> O bloco fixo é \"look forward TO\", nunca \"for\".",
-            "errType": "regencia"
-          }
-        ],
-        "feedback": {
-          "anchor": "Depois do <b>to</b> pode vir um substantivo direto: looking forward to <strong>the pastel de nata</strong>.",
-          "usageDetail": "Se quiser usar verbo, ele vai com -ing: looking forward to <b>eating</b>."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "💬 FASE 6: COMPLETE A CONVERSA",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Teo · série",
-        "chatMessage": "The finale airs tonight.<br><b>Você:</b> I know. [ ... ]",
-        "context": "Leia a conversa inteira antes de escolher. A resposta precisa combinar com o clima e com a gramática.",
-        "question": "Qual resposta completa a conversa do jeito mais natural?",
-        "formula": "I'VE BEEN LOOKING FORWARD TO IT",
-        "options": [
-          {
-            "text": "I've been looking forward to it since episode 1.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Estou esperando por isso desde o episódio 1."
-          },
-          {
-            "text": "I've been looking forward it since episode 1.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Faltou o \"to\".",
-            "diffReason": "<strong>FALTOU O \"TO\".</strong> O bloco fixo é \"looking forward to\".",
-            "errType": "regencia"
-          },
-          {
-            "text": "I've been looked forward to it since episode 1.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Usou \"looked\" depois de \"been\".",
-            "diffReason": "<strong>FORMA DO VERBO.</strong> Depois de \"I've been\" vem o -ing: looking.",
-            "errType": "forma"
-          }
-        ],
-        "feedback": {
-          "anchor": "\"Since episode 1\" pede o presente perfeito contínuo: <strong>I've been looking forward to it</strong>.",
-          "usageDetail": "É o mesmo bloco, só muda a forma do primeiro verbo."
-        }
-      }
-    ],
-    "6": [
-      {
-        "type": "choice",
-        "tag": "⚡ FASE 7: RESPOSTA RÁPIDA",
+        "tag": "✉️ FASE 3 (1/3): PROPOSTA EM GRUPO (COLETIVO VS PESSOAL)",
         "showBreakdown": false,
         "showEmailMockup": true,
         "showChat": false,
         "showThoughtBubble": false,
         "showTimeline": false,
-        "isResponseBuilder": true,
-        "emailTo": "hiring@techcompany.com",
-        "emailSubject": "Interview Confirmation",
-        "emailBody": "Dear Hiring Team,<br>Thank you for the opportunity to interview for the position.<br><br><span class=\"email-blank\">[ Selecione a resposta profissional instantânea ]</span><br><br>Sincerely,<br>Candidate",
-        "context": "Você precisa responder rapidamente ao convite de entrevista confirmando sua presença e entusiasmo.",
-        "question": "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
-        "formula": "I LOOK FORWARD TO MEETING YOU / SPEAKING WITH YOU",
+        "isResponseBuilder": false,
+        "emailTo": "partners@northwind.com",
+        "emailSubject": "Joint Launch",
+        "emailBody": "Hello partners,<br>The whole department is ready for the launch.<br><br><span class='email-blank'>[ Escolha a melhor declaração ]</span><br><br>Best,<br>Northwind Product Team",
+        "context": "Você fala em nome de todo o departamento para os parceiros de um lançamento.",
+        "question": "Qual frase combina o sujeito coletivo com a estrutura certa?",
+        "formula": "WE LOOK FORWARD TO + VERBO(-ING)",
         "options": [
           {
-            "text": "I look forward to meeting you all tomorrow.",
+            "text": "We look forward to launching together.",
             "correct": true,
-            "engMeaning": "I look forward to meeting...",
-            "ptMeaning": "Fico no aguardo de conhecer todos vocês amanhã."
+            "engMeaning": "We look forward to launching...",
+            "ptMeaning": "Aguardamos lançar juntos. (Coletivo + regência correta)"
           },
           {
-            "text": "I look forward to meet you all tomorrow.",
+            "text": "I look forward to launching together.",
             "correct": false,
-            "engMeaning": "I look forward to meet...",
-            "ptMeaning": "[Erro Gramatical] Infinitivo 'meet' sem -ING.",
-            "diffReason": "<strong>Erro Gramatical:</strong> Faltou a terminação -ING em 'meeting'."
+            "engMeaning": "I look forward to launching...",
+            "ptMeaning": "Pronome singular em mensagem coletiva.",
+            "diffReason": "<strong>SUBÓTIMO:</strong> Quem escreve é o departamento inteiro. Use <strong>We</strong>."
           },
           {
-            "text": "I'm seeing the hour to meet you all.",
+            "text": "We look forward to launch together.",
             "correct": false,
-            "engMeaning": "I'm seeing the hour...",
-            "ptMeaning": "[Tradução Literal] Calque de 'estou vendo a hora'.",
-            "diffReason": "<strong>Tradução Literal:</strong> Não utilize 'seeing the hour' em inglês."
+            "engMeaning": "We look forward to launch...",
+            "ptMeaning": "[Erro de Regência] Faltou -ING.",
+            "diffReason": "<strong>INCORRETO:</strong> Depois de 'look forward to', o verbo vai no gerúndio: <strong>launching</strong>."
           }
         ],
         "feedback": {
-          "anchor": "🎯 <strong>EXCELENTE!</strong> Sua mente ativou instantaneamente a estrutura correta para e-mails profissionais."
+          "anchor": "<b>We look forward to launching</b>: sujeito coletivo + 'to' + verbo -ING.",
+          "usageDetail": "Mesmo padrão do dia a dia: 'We look forward to seeing you'."
         }
       },
       {
         "type": "choice",
-        "tag": "⚡ FASE 7: RESPOSTA RÁPIDA",
+        "tag": "✉️ FASE 3 (1/3): PROPOSTA EM GRUPO (COLETIVO VS PESSOAL)",
         "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
+        "showEmailMockup": true,
+        "showChat": false,
         "showThoughtBubble": false,
         "showTimeline": false,
-        "isResponseBuilder": true,
-        "chatSender": "💬 Emma (Amiga)",
-        "chatMessage": "Hey! Are you coming to the beach trip this weekend?",
-        "context": "Sua amiga Emma te chamou no WhatsApp para saber se você vai para a viagem da praia.",
-        "question": "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
-        "formula": "INFORMAL EMPOLGADO ➔ I'M LOOKING FORWARD TO GOING!",
+        "isResponseBuilder": false,
+        "emailTo": "volunteers@riverclean.org",
+        "emailSubject": "Saturday Cleanup",
+        "emailBody": "Hi volunteers,<br>Thank you for signing up for the river cleanup.<br><br><span class='email-blank'>[ Escolha a melhor declaração ]</span><br><br>Thanks,<br>The Organizers",
+        "context": "A organização do evento agradece e se despede dos voluntários.",
+        "question": "Qual encerramento é correto e natural para um grupo?",
+        "formula": "WE LOOK FORWARD TO + VERBO(-ING)",
         "options": [
           {
-            "text": "Yes! I'm really looking forward to going!",
+            "text": "We look forward to seeing you on Saturday.",
             "correct": true,
-            "engMeaning": "I'm really looking forward to going!",
-            "ptMeaning": "Sim! Estou muito ansioso / empolgado para ir!"
+            "engMeaning": "We look forward to seeing you...",
+            "ptMeaning": "Aguardamos ver vocês no sábado."
           },
           {
-            "text": "Yes! I look forward to go!",
+            "text": "We look forward to see you on Saturday.",
             "correct": false,
-            "engMeaning": "I look forward to go!",
-            "ptMeaning": "[Tom Formal + Erro de Verbo] Erro de regência.",
-            "diffReason": "<strong>Incorreto:</strong> Falta o sufixo -ING no verbo 'go' (going) e o tom 'I look forward' soa formal demais para uma conversa de praia."
+            "engMeaning": "We look forward to see...",
+            "ptMeaning": "[Erro de Regência] Faltou -ING.",
+            "diffReason": "<strong>INCORRETO:</strong> Depois de 'to' (preposição), use <strong>seeing</strong>, não 'see'."
           },
           {
-            "text": "Yes! I am anxious for go!",
+            "text": "We look forward seeing you on Saturday.",
             "correct": false,
-            "engMeaning": "I am anxious for go!",
-            "ptMeaning": "[Erro de Regência e Sentido] Uso de anxious + for.",
-            "diffReason": "<strong>Incorreto:</strong> 'Anxious for go' é gramaticalmente incorreto em inglês."
+            "engMeaning": "We look forward seeing...",
+            "ptMeaning": "[Erro de Preposição] Faltou o 'to'.",
+            "diffReason": "<strong>INCORRETO:</strong> O chunk completo é <strong>look forward TO</strong>. Sem o 'to' a frase quebra."
           }
         ],
         "feedback": {
-          "anchor": "🔥 <strong>PERFEITO!</strong> Uso do gerúndio com tom informal dinâmico (<em>\"I'm really looking forward to going!\"</em>)."
+          "anchor": "Chunk completo e fixo: <b>look forward to + -ING</b>. Sem 'to', não funciona.",
+          "usageDetail": "Em despedidas de e-mail, 'We look forward to seeing you' é padrão."
+        }
+      }
+    ],
+    "3": [
+      {
+        "type": "choice",
+        "tag": "✉️ FASE 3 (2/3): RECORRÊNCIA E TERCEIRA PESSOA (CARLOS)",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "director@school.edu",
+        "emailSubject": "Teacher Update",
+        "emailBody": "Dear Director,<br>Ms. Alves has finished preparing the new curriculum.<br><br><span class='email-blank'>[ Escolha a frase com flexão correta ]</span><br><br>Sincerely,<br>Admin Office",
+        "context": "Você informa ao diretor o entusiasmo de uma professora (3ª pessoa do singular).",
+        "question": "Qual frase aplica a flexão de 3ª pessoa corretamente?",
+        "formula": "SHE LOOKS FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "She looks forward to presenting it to the students.",
+            "correct": true,
+            "engMeaning": "She looks forward to presenting...",
+            "ptMeaning": "Ela está ansiosa para apresentar aos alunos. (-s + -ing corretos)"
+          },
+          {
+            "text": "She look forward to presenting it to the students.",
+            "correct": false,
+            "engMeaning": "She look forward...",
+            "ptMeaning": "[Erro Gramatical] Faltou o -s da 3ª pessoa.",
+            "diffReason": "<strong>INCORRETO:</strong> Com She/He/It, o verbo recebe <strong>-s</strong>: 'looks forward to'."
+          },
+          {
+            "text": "She looks forward to present it to the students.",
+            "correct": false,
+            "engMeaning": "She looks forward to present...",
+            "ptMeaning": "[Erro de Verbo] Faltou -ING depois de 'to'.",
+            "diffReason": "<strong>INCORRETO:</strong> 'To' é preposição aqui. O verbo seguinte vai em <strong>-ING</strong>: 'presenting'."
+          }
+        ],
+        "feedback": {
+          "anchor": "Na 3ª pessoa: <b>looks</b> forward to + -ING. O '-s' fica no <b>look</b>, não no final da frase.",
+          "usageDetail": "She looks / He looks / My boss looks: sempre com -s."
         }
       },
       {
         "type": "choice",
-        "tag": "⚡ FASE 7: RESPOSTA RÁPIDA",
+        "tag": "✉️ FASE 3 (2/3): RECORRÊNCIA E TERCEIRA PESSOA (CARLOS)",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "sales@market.com",
+        "emailSubject": "Client Visit",
+        "emailBody": "Hi team,<br>Our client from Lisbon arrives next week.<br><br><span class='email-blank'>[ Escolha a frase com flexão correta ]</span><br><br>Thanks,<br>Reception",
+        "context": "Você avisa o time sobre o entusiasmo do cliente que vai visitar a empresa.",
+        "question": "Qual frase está gramaticalmente impecável para 'He'?",
+        "formula": "HE LOOKS FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "He looks forward to touring our office.",
+            "correct": true,
+            "engMeaning": "He looks forward to touring...",
+            "ptMeaning": "Ele está ansioso para conhecer nosso escritório."
+          },
+          {
+            "text": "He look forward to touring our office.",
+            "correct": false,
+            "engMeaning": "He look forward...",
+            "ptMeaning": "[Erro Gramatical] Faltou o -s.",
+            "diffReason": "<strong>INCORRETO:</strong> 3ª pessoa do singular pede <strong>looks</strong>."
+          },
+          {
+            "text": "He looks forward touring our office.",
+            "correct": false,
+            "engMeaning": "He looks forward touring...",
+            "ptMeaning": "[Erro de Preposição] Faltou o 'to'.",
+            "diffReason": "<strong>INCORRETO:</strong> O chunk é <strong>looks forward TO</strong> + -ING."
+          }
+        ],
+        "feedback": {
+          "anchor": "Três peças: <b>looks</b> (-s) + <b>forward</b> + <b>to</b> + verbo -ING.",
+          "usageDetail": "Se uma peça falta, o chunk perde o sentido."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "✉️ FASE 3 (2/3): RECORRÊNCIA E TERCEIRA PESSOA (CARLOS)",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "anna@mail.com",
+        "emailSubject": "Re: Weekend",
+        "emailBody": "Hi Anna,<br>My sister will visit us this weekend.<br><br><span class='email-blank'>[ Escolha a frase com flexão correta ]</span><br><br>Talk soon,<br>Paula",
+        "context": "Você conta a uma amiga que sua irmã está ansiosa para conhecê-la.",
+        "question": "Qual frase usa 'look forward to' corretamente para 'She'?",
+        "formula": "SHE LOOKS FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "She looks forward to meeting you.",
+            "correct": true,
+            "engMeaning": "She looks forward to meeting you.",
+            "ptMeaning": "Ela está ansiosa para conhecer você."
+          },
+          {
+            "text": "She looking forward to meeting you.",
+            "correct": false,
+            "engMeaning": "She looking forward...",
+            "ptMeaning": "[Erro] Falta o verbo 'be' (is) ou a forma simples.",
+            "diffReason": "<strong>INCORRETO:</strong> 'Looking' sozinho exige <strong>is</strong>: 'She is looking forward...'. Na forma simples: 'She looks forward...'."
+          },
+          {
+            "text": "She looks forward to meet you.",
+            "correct": false,
+            "engMeaning": "She looks forward to meet...",
+            "ptMeaning": "[Erro de Verbo] Faltou -ING.",
+            "diffReason": "<strong>INCORRETO:</strong> Depois de 'to' use <strong>meeting</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "Duas formas corretas: <b>She looks forward to meeting you</b> ou <b>She is looking forward to meeting you</b>.",
+          "usageDetail": "Não misture: 'looking' sem 'is' fica incompleto."
+        }
+      }
+    ],
+    "4": [
+      {
+        "type": "choice",
+        "tag": "✉️ FASE 3 (3/3): METAS PESSOAIS & MENTORIA (1:1 COM MENTOR)",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "coach@fitlife.com",
+        "emailSubject": "First Session",
+        "emailBody": "Hello Coach,<br>I confirmed my first training session for Monday.<br><br><span class='email-blank'>[ Escolha a frase individual correta ]</span><br><br>Best,<br>Rafael",
+        "context": "Você escreve ao seu treinador pessoal sobre sua primeira sessão.",
+        "question": "Qual opção mostra seu entusiasmo pessoal com a gramática certa?",
+        "formula": "I LOOK FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I look forward to starting my training.",
+            "correct": true,
+            "engMeaning": "I look forward to starting...",
+            "ptMeaning": "Estou ansioso para começar meu treino."
+          },
+          {
+            "text": "We look forward to starting my training.",
+            "correct": false,
+            "engMeaning": "We look forward...",
+            "ptMeaning": "[Conflito de Pronome] 'We' em assunto individual.",
+            "diffReason": "<strong>INCORRETO:</strong> O treino é seu. Em assunto pessoal use <strong>I</strong>."
+          },
+          {
+            "text": "I look forward to start my training.",
+            "correct": false,
+            "engMeaning": "I look forward to start...",
+            "ptMeaning": "[Erro de Regência] Faltou -ING.",
+            "diffReason": "<strong>INCORRETO:</strong> 'To' preposição pede <strong>starting</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "Assunto pessoal = <b>I look forward to + -ING</b>.",
+          "usageDetail": "O pronome acompanha quem sente a expectativa."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "✉️ FASE 3 (3/3): METAS PESSOAIS & MENTORIA (1:1 COM MENTOR)",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "professor@university.edu",
+        "emailSubject": "Thesis Meeting",
+        "emailBody": "Dear Professor,<br>Thank you for agreeing to review my thesis draft.<br><br><span class='email-blank'>[ Escolha a frase individual correta ]</span><br><br>Respectfully,<br>Julia",
+        "context": "Você escreve ao seu orientador, de forma educada e individual.",
+        "question": "Qual frase fecha o e-mail de forma natural e correta?",
+        "formula": "I LOOK FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I look forward to hearing your feedback.",
+            "correct": true,
+            "engMeaning": "I look forward to hearing...",
+            "ptMeaning": "Aguardo ouvir seu retorno."
+          },
+          {
+            "text": "I look forward to hear your feedback.",
+            "correct": false,
+            "engMeaning": "I look forward to hear...",
+            "ptMeaning": "[Erro de Regência] Faltou -ING.",
+            "diffReason": "<strong>INCORRETO:</strong> Escreva <strong>hearing</strong> depois de 'to'."
+          },
+          {
+            "text": "We look forward to hearing your feedback.",
+            "correct": false,
+            "engMeaning": "We look forward...",
+            "ptMeaning": "[Conflito de Pronome] 'We' em assunto individual.",
+            "diffReason": "<strong>INCORRETO:</strong> Você escreve sobre a sua tese. Use <strong>I</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "Fórmula de e-mail formal: <b>I look forward to hearing from you / your feedback</b>.",
+          "usageDetail": "É uma das aberturas mais comuns da escrita profissional."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "✉️ FASE 3 (3/3): METAS PESSOAIS & MENTORIA (1:1 COM MENTOR)",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "hr@company.com",
+        "emailSubject": "Job Interview",
+        "emailBody": "Dear HR team,<br>I received your invitation for the interview on Thursday.<br><br><span class='email-blank'>[ Escolha a frase individual correta ]</span><br><br>Sincerely,<br>Thiago",
+        "context": "Você confirma presença em uma entrevista e quer demonstrar interesse.",
+        "question": "Qual frase transmite interesse pessoal e está correta?",
+        "formula": "I LOOK FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I look forward to meeting the team.",
+            "correct": true,
+            "engMeaning": "I look forward to meeting...",
+            "ptMeaning": "Estou ansioso para conhecer a equipe."
+          },
+          {
+            "text": "I look forward to meet the team.",
+            "correct": false,
+            "engMeaning": "I look forward to meet...",
+            "ptMeaning": "[Erro de Regência] Faltou -ING.",
+            "diffReason": "<strong>INCORRETO:</strong> O verbo depois de 'to' preposição leva <strong>-ING</strong>."
+          },
+          {
+            "text": "I am look forward to meeting the team.",
+            "correct": false,
+            "engMeaning": "I am look forward...",
+            "ptMeaning": "[Erro] 'Am' misturado com 'look'.",
+            "diffReason": "<strong>INCORRETO:</strong> Ou 'I look forward' ou 'I am looking forward'. Não existe 'am look'."
+          }
+        ],
+        "feedback": {
+          "anchor": "Duas formas: <b>I look forward to meeting</b> / <b>I'm looking forward to meeting</b>.",
+          "usageDetail": "Nunca misture o 'am' com o verbo na forma simples."
+        }
+      }
+    ],
+    "5": [
+      {
+        "type": "choice",
+        "tag": "⚡ FASE 4: RESPONSE BUILDER (REAÇÃO EM TEMPO REAL)",
         "showBreakdown": false,
         "showEmailMockup": false,
         "showChat": true,
@@ -879,7 +647,7 @@ const CC_VARIANTS = {
         "chatSender": "💬 hr@globalbank.com",
         "chatMessage": "Hello! Your first day is confirmed for Monday at 9 AM.",
         "context": "O RH confirmou seu primeiro dia. Responda em menos de 5 segundos para mostrar prontidão.",
-        "question": "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
+        "question": "Clique no botão abaixo para liberar as opções e escolha a resposta correta em menos de 5 segundos!",
         "formula": "I LOOK FORWARD TO + JOINING",
         "options": [
           {
@@ -907,395 +675,1910 @@ const CC_VARIANTS = {
           "anchor": "⚡ <strong>REAÇÃO RÁPIDA!</strong> Resposta pronta e automática.",
           "usageDetail": "Sob pressão, repita o molde: <em>look forward to + -ING</em>."
         }
-      }
-    ],
-    "7": [
+      },
       {
         "type": "choice",
-        "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+        "tag": "⚡ FASE 4: RESPONSE BUILDER (REAÇÃO EM TEMPO REAL)",
         "showBreakdown": false,
         "showEmailMockup": false,
-        "showChat": false,
+        "showChat": true,
         "showThoughtBubble": false,
         "showTimeline": false,
-        "isResponseBuilder": false,
-        "isFlash": true,
-        "flashSeconds": 4,
-        "flashText": "\"We're all <b>looking forward to</b> the weekend!\"",
-        "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa sente.",
-        "question": "O que o grupo sente?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+        "isResponseBuilder": true,
+        "chatSender": "💬 Ana (Colega)",
+        "chatMessage": "Hey! The team dinner is on Friday night. Are you coming?",
+        "context": "Sua colega convidou você para o jantar do time. Responda rápido e com entusiasmo.",
+        "question": "Clique para liberar as opções e escolha a melhor resposta em menos de 5 segundos!",
+        "formula": "I'M LOOKING FORWARD TO + SEEING",
         "options": [
           {
-            "text": "Está animado esperando o fim de semana",
+            "text": "Yes! I'm looking forward to seeing everyone.",
             "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Expectativa positiva."
+            "engMeaning": "I'm looking forward to seeing...",
+            "ptMeaning": "Sim! Estou ansioso para ver todo mundo."
           },
           {
-            "text": "Está com medo do fim de semana",
+            "text": "Yes! I'm looking forward to see everyone.",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Receio.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> Sem \"not\", o bloco é positivo.",
-            "errType": "sentido"
+            "engMeaning": "to see...",
+            "ptMeaning": "Faltou -ING no verbo see.",
+            "diffReason": "<strong>Erro de Regência:</strong> Depois de 'to' preposição: <strong>seeing</strong>."
           },
           {
-            "text": "Está olhando para frente na estrada",
+            "text": "Yes! I look forward seeing everyone.",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Não há estrada na frase: é um sentimento sobre o fim de semana.",
-            "errType": "literal"
+            "engMeaning": "forward seeing...",
+            "ptMeaning": "Faltou o 'to'.",
+            "diffReason": "<strong>Incompleto:</strong> 'look forward <strong>to</strong> seeing'."
           }
         ],
         "feedback": {
-          "anchor": "\"We're all looking forward to the weekend\" é puro clima de sexta-feira: expectativa de todo mundo.",
-          "usageDetail": "O \"all\" reforça que o sentimento é do grupo inteiro."
+          "anchor": "⚡ <strong>MUITO BEM!</strong> Resposta natural sob pressão.",
+          "usageDetail": "Duas formas válidas: 'I look forward to seeing' e 'I'm looking forward to seeing'."
         }
       },
       {
         "type": "choice",
-        "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+        "tag": "⚡ FASE 4: RESPONSE BUILDER (REAÇÃO EM TEMPO REAL)",
         "showBreakdown": false,
         "showEmailMockup": false,
-        "showChat": false,
+        "showChat": true,
         "showThoughtBubble": false,
         "showTimeline": false,
-        "isResponseBuilder": false,
-        "isFlash": true,
-        "flashSeconds": 4,
-        "flashText": "\"<b>Are you looking forward to</b> the trip?\"",
-        "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa sente.",
-        "question": "O que a pessoa está fazendo?",
-        "formula": "ARE YOU LOOKING FORWARD TO...? = ESTÁ ANIMADO COM...?",
+        "isResponseBuilder": true,
+        "chatSender": "💬 support@cloudapp.com",
+        "chatMessage": "We'll call you tomorrow at 3 PM to explain the new plan.",
+        "context": "O suporte avisou que vai ligar. Responda com cordialidade em menos de 5 segundos.",
+        "question": "Clique para liberar as opções e escolha a resposta correta em menos de 5 segundos!",
+        "formula": "I LOOK FORWARD TO + HEARING",
         "options": [
           {
-            "text": "Perguntando se você está animado com a viagem",
+            "text": "I look forward to hearing about it.",
             "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Pergunta sobre a expectativa."
+            "engMeaning": "I look forward to hearing...",
+            "ptMeaning": "Aguardo ouvir sobre isso."
           },
           {
-            "text": "Convidando você para a viagem",
+            "text": "I look forward to hear about it.",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Convite.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Convite seria \"Do you want to come on the trip?\".",
-            "errType": "sentido"
+            "engMeaning": "to hear...",
+            "ptMeaning": "Faltou -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> <strong>hearing</strong>, não 'hear'."
           },
           {
-            "text": "Reclamando da viagem",
+            "text": "I'm look forward to hearing about it.",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Queixa.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> É uma pergunta, e perguntas com \"looking forward to\" querem saber se há animação.",
-            "errType": "sentido"
+            "engMeaning": "I'm look forward...",
+            "ptMeaning": "Mistura de 'am' e 'look'.",
+            "diffReason": "<strong>Erro de Forma:</strong> Ou 'I look forward' ou 'I'm looking forward'."
           }
         ],
         "feedback": {
-          "anchor": "Na pergunta o \"are\" vem antes do \"you\": <b>Are you looking forward to...?</b> pergunta se há expectativa.",
-          "usageDetail": "Resposta curta natural: \"Yes, I can't wait!\" ou \"Not really.\""
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "isFlash": true,
-        "flashSeconds": 4,
-        "flashText": "\"I <b>looked forward to</b> this for years, and it was worth it.\"",
-        "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa sente.",
-        "question": "O que a pessoa quer dizer?",
-        "formula": "LOOKED FORWARD TO = ESPEROU COM VONTADE (PASSADO)",
-        "options": [
-          {
-            "text": "Esperou animada por anos e valeu a pena",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Já aconteceu; valeu a pena."
-          },
-          {
-            "text": "Vai esperar por anos",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Futuro.",
-            "diffReason": "<strong>TEMPO.</strong> \"Looked\" e \"was worth it\" são passado: já aconteceu.",
-            "errType": "tempo"
-          },
-          {
-            "text": "Desistiu depois de anos",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Desistência.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"It was worth it\" diz que valeu a pena, o contrário de desistir.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "O \"-ed\" em <b>looked</b> e o \"was\" em \"was worth it\" mostram que a história já terminou bem.",
-          "usageDetail": "O bloco continua o mesmo: só o primeiro verbo vai para o passado."
+          "anchor": "⚡ <strong>EXCELENTE!</strong> Você respondeu no automático.",
+          "usageDetail": "A resposta pronta ajuda em ligações, e-mails e chats."
         }
       }
     ],
-    "8": [
+    "6": [
       {
         "type": "choice",
-        "tag": "🔀 FASE 9: OUTRAS FORMAS",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "context": "O bloco muda de forma: passado, negativa, pergunta, formal. Aqui você precisa reconhecer cada uma.",
-        "question": "Em qual frase a pessoa NÃO está animada?",
-        "formula": "NOT LOOKING FORWARD TO = SEM VONTADE",
-        "options": [
-          {
-            "text": "I'm not looking forward to the meeting.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Não estou ansioso pela reunião."
-          },
-          {
-            "text": "I'm looking forward to the meeting.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Estou ansioso pela reunião.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> Sem \"not\", é expectativa positiva.",
-            "errType": "sentido"
-          },
-          {
-            "text": "We're all looking forward to the meeting.",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Estamos todos ansiosos pela reunião.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> Também positiva, só que em grupo.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Um único <b>not</b> inverte o sentido do bloco inteiro.",
-          "usageDetail": "Para reclamar de algo de forma leve, \"I'm not looking forward to...\" é bem comum."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🔀 FASE 9: OUTRAS FORMAS",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "context": "O bloco muda de forma: passado, negativa, pergunta, formal. Aqui você precisa reconhecer cada uma.",
-        "question": "Qual frase é uma pergunta sobre expectativa?",
-        "formula": "ARE YOU LOOKING FORWARD TO...?",
-        "options": [
-          {
-            "text": "Are you looking forward to the finale?",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Você está ansioso pelo final?"
-          },
-          {
-            "text": "You are looking forward the finale?",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Faltou o \"to\".",
-            "diffReason": "<strong>FALTOU O \"TO\".</strong> O bloco é \"looking forward to\".",
-            "errType": "regencia"
-          },
-          {
-            "text": "Do you forward look to the finale?",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Ordem das palavras errada.",
-            "diffReason": "<strong>ORDEM TROCADA.</strong> O bloco é \"look forward to\", nessa ordem.",
-            "errType": "ordem"
-          }
-        ],
-        "feedback": {
-          "anchor": "A pergunta inverte o auxiliar: <b>Are you</b> looking forward to...?",
-          "usageDetail": "Respostas: \"Yes, I am!\" / \"Not really.\""
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🔀 FASE 9: OUTRAS FORMAS",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "context": "O bloco muda de forma: passado, negativa, pergunta, formal. Aqui você precisa reconhecer cada uma.",
-        "question": "Qual é a versão mais FORMAL de \"Mal posso esperar para receber você\"?",
-        "formula": "WE LOOK FORWARD TO WELCOMING YOU = FORMAL",
-        "options": [
-          {
-            "text": "We look forward to welcoming you.",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Aguardamos com prazer a sua visita."
-          },
-          {
-            "text": "Can't wait to see ya!",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Mal posso esperar para ver você!",
-            "diffReason": "<strong>TOM.</strong> Muito informal para um convite de empresa.",
-            "errType": "tom"
-          },
-          {
-            "text": "I'm super hyped to see you!",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Estou super empolgado para ver você!",
-            "diffReason": "<strong>TOM.</strong> Gíria de amigos; não combina com formalidade.",
-            "errType": "tom"
-          }
-        ],
-        "feedback": {
-          "anchor": "<b>We look forward to...</b> é a versão formal clássica: e-mail, convite, atendimento.",
-          "usageDetail": "Entre amigos: \"Can't wait!\". Em empresas: \"We look forward to...\"."
-        }
-      }
-    ],
-    "9": [
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "candidate@mail.com",
-        "emailSubject": "Your application",
-        "emailBody": "Dear Ms. Reed,<br>Thank you for your interest in the position.<br>We <b>look forward to</b> receiving your application.<br>Sincerely,<br>Northwind HR",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
-        "options": [
-          {
-            "text": "Aguardam o envio da candidatura",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Tom educado e positivo."
-          },
-          {
-            "text": "Estão desconfiando da candidatura",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Desconfiança.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> O e-mail agradece o interesse; não há desconfiança.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Estão olhando para a frente da empresa",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Em e-mail, o bloco é só uma fórmula de cortesia.",
-            "errType": "literal"
-          }
-        ],
-        "feedback": {
-          "anchor": "Você reconheceu a fórmula de e-mail de empresa: <b>We look forward to</b> + algo = aguardamos com prazer.",
-          "usageDetail": "Repare no que vem depois de <b>to</b>: aqui o <b>to</b> é preposição (como em \"to the party\"), por isso vem substantivo ou verbo com <b>-ing</b>."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": true,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "thoughtText": "Ten more minutes and the boss fight starts. Honestly? <b>Not looking forward to</b> this one.",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "NOT LOOKING FORWARD TO = SEM VONTADE",
-        "options": [
-          {
-            "text": "Está com receio da luta",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Sem vontade de enfrentar."
-          },
-          {
-            "text": "Está animado para a luta",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Expectativa positiva.",
-            "diffReason": "<strong>O \"NOT\" INVERTE.</strong> \"Not looking forward to\" é o oposto da vontade.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Está distraído e nem notou",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Distração.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Ele conta os minutos e diz \"Honestly?\": é uma opinião sincera, não distração.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "O <b>not</b> inverteu tudo: você reconheceu mesmo dentro de um pensamento rápido.",
-          "usageDetail": "Leitura relâmpago na vida real: é exatamente assim que a expressão aparece em legendas e posts."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
+        "tag": "🔄 FASE 5 (1/2): BLOCO DE EQUIVALÊNCIA PT-BR (CORDIALIDADE)",
         "showBreakdown": false,
         "showEmailMockup": false,
         "showChat": true,
         "showThoughtBubble": false,
         "showTimeline": false,
         "isResponseBuilder": false,
-        "chatSender": "Tom",
-        "chatMessage": "<b>Are you looking forward to</b> the move?",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que Tom perguntou?",
-        "formula": "ARE YOU LOOKING FORWARD TO...?",
+        "chatSender": "💬 Marta (Colega)",
+        "chatMessage": "I look forward to seeing your presentation on Friday!",
+        "context": "Ao se despedir, sua colega usa 'look forward to' para mostrar interesse e carinho.",
+        "question": "Qual bloco de equivalência em português expressa a intenção dessa frase?",
+        "formula": "LOOK FORWARD TO SEEING ➔ BLOCO DE EXPECTATIVA CALOROSA",
         "options": [
           {
-            "text": "Se você está animado com a mudança",
+            "text": "• Estou ansiosa para ver\n• Mal posso esperar para\n• Fico na expectativa de",
             "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Pergunta sobre a expectativa."
+            "engMeaning": "Look forward to seeing",
+            "ptMeaning": "Bloco A: expectativa positiva e calorosa."
           },
           {
-            "text": "Se você vai se mudar para a frente",
+            "text": "• Já vi e gostei de\n• Foi bom ter visto\n• Adorei a que vi",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> O bloco não fala de direção.",
-            "errType": "literal"
+            "engMeaning": "Past opinion",
+            "ptMeaning": "Bloco B: opinião sobre algo que já aconteceu.",
+            "diffReason": "<strong>Diferença de Tempo:</strong> Esses blocos falam do passado. 'Look forward to' aponta para o futuro."
           },
           {
-            "text": "Se você quer ajuda com a mudança",
+            "text": "• Preciso que você entregue\n• Quero ver logo\n• Não se atrase para",
             "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Oferta de ajuda.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Oferta de ajuda seria \"Do you need help with the move?\".",
-            "errType": "sentido"
+            "engMeaning": "Pressure",
+            "ptMeaning": "Bloco C: cobrança.",
+            "diffReason": "<strong>Diferença de Tom:</strong> 'Look forward to' é acolhedor, sem pressão."
           }
         ],
         "feedback": {
-          "anchor": "Você reconheceu a pergunta <b>Are you looking forward to...?</b> em um texto curto.",
-          "usageDetail": "Respostas naturais: \"Yes, I can't wait!\" / \"Honestly, not really.\""
+          "anchor": "<strong>Ótimo!</strong> A intenção é uma expectativa positiva e gentil, não a tradução palavra por palavra."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🔄 FASE 5 (1/2): BLOCO DE EQUIVALÊNCIA PT-BR (CORDIALIDADE)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "chatSender": "💬 Tom (Amigo)",
+        "chatMessage": "We look forward to having you at our wedding!",
+        "context": "Um amigo convida você para o casamento e usa 'look forward to' para dizer que quer muito sua presença.",
+        "question": "Qual bloco em português transmite a mesma intenção?",
+        "formula": "LOOK FORWARD TO HAVING ➔ BLOCO DE ACOLHIMENTO",
+        "options": [
+          {
+            "text": "• Será uma alegria receber você\n• Estamos ansiosos para ter você\n• Mal podemos esperar para te receber",
+            "correct": true,
+            "engMeaning": "Look forward to having you",
+            "ptMeaning": "Bloco A: acolhimento e expectativa."
+          },
+          {
+            "text": "• Foi uma alegria receber você\n• Ficamos felizes que você veio\n• Obrigado por ter vindo",
+            "correct": false,
+            "engMeaning": "Past thanks",
+            "ptMeaning": "Bloco B: agradecimento por algo que já passou.",
+            "diffReason": "<strong>Diferença de Tempo:</strong> O casamento ainda não aconteceu. Os blocos B falam de passado."
+          },
+          {
+            "text": "• Você tem que vir\n• Confirme logo\n• Sem você não rola",
+            "correct": false,
+            "engMeaning": "Pressure",
+            "ptMeaning": "Bloco C: pressão e cobrança.",
+            "diffReason": "<strong>Diferença de Tom:</strong> O convite é carinhoso, não uma ordem."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Certo!</strong> 'We look forward to having you' = vontade de receber alguém, com carinho."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🔄 FASE 5 (1/2): BLOCO DE EQUIVALÊNCIA PT-BR (CORDIALIDADE)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "chatSender": "💬 Prof. Lima",
+        "chatMessage": "I look forward to reading your essay next week.",
+        "context": "Seu professor encerra o recado com uma expressão cordial.",
+        "question": "Qual bloco em português expressa essa cortesia?",
+        "formula": "LOOK FORWARD TO READING ➔ BLOCO DE AGUARDO CORDIAL",
+        "options": [
+          {
+            "text": "• Aguardo com interesse\n• Fico no aguardo de ler\n• Tenho expectativa de ler",
+            "correct": true,
+            "engMeaning": "Look forward to reading",
+            "ptMeaning": "Bloco A: aguardo cordial e profissional."
+          },
+          {
+            "text": "• Li seu texto e gostei\n• Seu texto estava ótimo\n• Parabéns pelo texto",
+            "correct": false,
+            "engMeaning": "Past praise",
+            "ptMeaning": "Bloco B: elogio sobre algo já lido.",
+            "diffReason": "<strong>Diferença de Tempo:</strong> O texto ainda não foi entregue. Blocos B falam de passado."
+          },
+          {
+            "text": "• Entregue sem falta\n• Quero o texto agora\n• Não aceito atraso",
+            "correct": false,
+            "engMeaning": "Demand",
+            "ptMeaning": "Bloco C: cobrança.",
+            "diffReason": "<strong>Diferença de Tom:</strong> 'Look forward to' é cordial, não uma ordem."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Muito bem!</strong> O tom é cordial: expectativa, não cobrança."
+        }
+      }
+    ],
+    "7": [
+      {
+        "type": "choice",
+        "tag": "🔄 FASE 5 (2/2): DISSOCIAÇÃO DE TRADUÇÃO ROBÓTICA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": true,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "thoughtText": "I look forward to hearing from you soon.",
+        "context": "Você lê esta frase no final de um e-mail de um cliente.",
+        "question": "Qual tradução em português soa natural, sem ser robótica?",
+        "formula": "LOOK FORWARD TO HEARING FROM YOU ➔ INTENÇÃO CORDIAL",
+        "options": [
+          {
+            "text": "Aguardo seu retorno em breve.",
+            "correct": true,
+            "engMeaning": "I look forward to hearing from you.",
+            "ptMeaning": "Tradução natural e profissional em PT-BR."
+          },
+          {
+            "text": "Eu olho para a frente para ouvir de você em breve.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "Tradução palavra por palavra.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL ROBÓTICA:</strong> 'Olhar para a frente' não faz sentido aqui. A intenção é 'ficar no aguardo'."
+          },
+          {
+            "text": "Eu estou olhando adiante para escutar de você.",
+            "correct": false,
+            "engMeaning": "Overly literal.",
+            "ptMeaning": "Construção artificial.",
+            "diffReason": "<strong>Construção Artificial:</strong> Ninguém escreve assim em português."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Excelente!</strong> Você captou a intenção em vez de traduzir palavra por palavra."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🔄 FASE 5 (2/2): DISSOCIAÇÃO DE TRADUÇÃO ROBÓTICA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": true,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "thoughtText": "We look forward to working with you.",
+        "context": "Uma empresa parceira encerra a proposta com esta frase.",
+        "question": "Qual tradução em português mantém a intenção sem soar robótica?",
+        "formula": "LOOK FORWARD TO WORKING ➔ INTENÇÃO PROFISSIONAL",
+        "options": [
+          {
+            "text": "Estamos ansiosos para trabalhar com você.",
+            "correct": true,
+            "engMeaning": "We look forward to working...",
+            "ptMeaning": "Tradução natural e calorosa."
+          },
+          {
+            "text": "Nós olhamos para a frente para trabalhar com você.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "Tradução literal.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL ROBÓTICA:</strong> Em português, a ideia é 'estar ansioso/animado'."
+          },
+          {
+            "text": "Nós vemos adiante trabalhando com você.",
+            "correct": false,
+            "engMeaning": "Nonsense.",
+            "ptMeaning": "Construção sem sentido.",
+            "diffReason": "<strong>Construção Artificial:</strong> Não existe em português."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Certo!</strong> Traduza a intenção: expectativa positiva em relação a trabalhar juntos."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🔄 FASE 5 (2/2): DISSOCIAÇÃO DE TRADUÇÃO ROBÓTICA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": true,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "thoughtText": "I'm looking forward to the weekend!",
+        "context": "Um colega solta essa frase na sexta de manhã.",
+        "question": "Qual tradução soa como um brasileiro falaria?",
+        "formula": "LOOK FORWARD TO THE WEEKEND ➔ INTENÇÃO INFORMAL",
+        "options": [
+          {
+            "text": "Mal vejo a hora de chegar o fim de semana!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to the weekend.",
+            "ptMeaning": "Tradução natural e informal."
+          },
+          {
+            "text": "Estou olhando para a frente para o fim de semana!",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "Tradução literal.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL ROBÓTICA:</strong> Soa estranho em português. Use uma expressão de expectativa."
+          },
+          {
+            "text": "Eu observo adiante o fim de semana.",
+            "correct": false,
+            "engMeaning": "Nonsense.",
+            "ptMeaning": "Sem sentido em PT-BR.",
+            "diffReason": "<strong>Construção Artificial:</strong> Ninguém fala assim."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Muito bom!</strong> No informal, 'mal vejo a hora' captura bem 'look forward to'."
+        }
+      }
+    ],
+    "8": [
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (1/3): PRESENTE POLIDO & CORPORATIVO",
+        "timelineBadge": "PRESENTE POLIDO",
+        "timelineText": "Usado em e-mails formais, propostas e correspondências de negócios para demonstrar profissionalismo e sobriedade.",
+        "emailTo": "hiring@northwind.com",
+        "emailSubject": "Thank you for the interview",
+        "emailBody": "Dear Ms. Carter,<br>Thank you for meeting with me yesterday to discuss the marketing analyst position.<br><br><span class=\"email-blank\">[ Insira o encerramento profissional correto ]</span><br><br>Best regards,<br>Rafael Souza",
+        "context": "Você acabou de fazer uma entrevista de emprego e quer encerrar o e-mail de agradecimento dizendo, com formalidade: 'Aguardo o seu retorno'.",
+        "question": "Qual opção fecha o e-mail com o tom corporativo correto?",
+        "formula": "FORMAL ➔ I LOOK FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I look forward to hearing from you.",
+            "correct": true,
+            "engMeaning": "I look forward to hearing from you.",
+            "ptMeaning": "Aguardo o seu retorno / Fico no aguardo de uma resposta."
+          },
+          {
+            "text": "I look forward to hear from you.",
+            "correct": false,
+            "engMeaning": "I look forward to hear...",
+            "ptMeaning": "[Erro de Regência] 'hear' sem -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> o 'to' aqui é preposição, não parte de um infinitivo. Depois dele o verbo precisa do sufixo -ING: <strong>hearing</strong>."
+          },
+          {
+            "text": "I look forward hearing from you.",
+            "correct": false,
+            "engMeaning": "I look forward hearing...",
+            "ptMeaning": "[Erro de Regência] Faltou o 'to'.",
+            "diffReason": "<strong>Faltou o 'to':</strong> o chunk completo é <strong>look forward to</strong>. Sem a preposição, a frase fica incompleta e soa errada."
+          },
+          {
+            "text": "I stay waiting for hearing from you.",
+            "correct": false,
+            "engMeaning": "I stay waiting for hearing...",
+            "ptMeaning": "[Tradução Literal] Calque de 'fico aguardando'.",
+            "diffReason": "<strong>Tradução Literal:</strong> 'stay waiting for hearing' não é construção natural. O fechamento padrão em e-mails formais é <strong>I look forward to hearing from you</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Correto!</strong> <em>look forward to</em> + <strong>hearing</strong>: o 'to' é preposição, então o verbo seguinte ganha -ING. É o fecho clássico de e-mails de candidatura."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (1/3): PRESENTE POLIDO & CORPORATIVO",
+        "timelineBadge": "PRESENTE POLIDO",
+        "timelineText": "Usado em e-mails formais, propostas e correspondências de negócios para demonstrar profissionalismo e sobriedade.",
+        "emailTo": "events@summitgroup.org",
+        "emailSubject": "Conference Registration Confirmed",
+        "emailBody": "Dear Dr. Almeida,<br>We are pleased to confirm your registration for the Annual Logistics Summit in Lisbon.<br><br><span class=\"email-blank\">[ Insira o encerramento profissional correto ]</span><br><br>Sincerely,<br>Helena Duarte",
+        "context": "Você é palestrante e quer encerrar a resposta ao organizador de um congresso dizendo, de modo formal: 'Será um prazer encontrá-los em Lisboa'.",
+        "question": "Qual opção fecha o e-mail com o tom corporativo correto?",
+        "formula": "FORMAL ➔ I LOOK FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I look forward to meeting you all in Lisbon.",
+            "correct": true,
+            "engMeaning": "I look forward to meeting you all...",
+            "ptMeaning": "Será um prazer / Aguardo com expectativa encontrá-los em Lisboa."
+          },
+          {
+            "text": "I look forward to meet you all in Lisbon.",
+            "correct": false,
+            "engMeaning": "I look forward to meet...",
+            "ptMeaning": "[Erro de Regência] Infinitivo sem -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> depois de 'look forward to' use gerúndio: <strong>meeting</strong>, nunca o infinitivo 'meet'."
+          },
+          {
+            "text": "I look forward for meeting you all in Lisbon.",
+            "correct": false,
+            "engMeaning": "I look forward for meeting...",
+            "ptMeaning": "[Preposição errada] 'for' no lugar de 'to'.",
+            "diffReason": "<strong>Preposição errada:</strong> o português 'aguardo por' induz o 'for', mas o chunk fixo é <strong>look forward TO</strong>."
+          },
+          {
+            "text": "I wait forward to meeting you all in Lisbon.",
+            "correct": false,
+            "engMeaning": "I wait forward to meeting...",
+            "ptMeaning": "[Verbo errado] Mistura 'wait' com 'look forward'.",
+            "diffReason": "<strong>Verbo errado:</strong> 'wait forward' não existe. O verbo do chunk é <strong>look</strong> (look forward to)."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Perfeito!</strong> A forma polida <em>I look forward to meeting...</em> mantém o tom sóbrio e usa <strong>-ING</strong> após a preposição 'to'."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (1/3): PRESENTE POLIDO & CORPORATIVO",
+        "timelineBadge": "PRESENTE POLIDO",
+        "timelineText": "Usado em e-mails formais, propostas e correspondências de negócios para demonstrar profissionalismo e sobriedade.",
+        "emailTo": "procurement@vistatech.com",
+        "emailSubject": "Signed Agreement",
+        "emailBody": "Dear Mr. Lopez,<br>Please find attached the revised service agreement. Kindly sign and return it by Friday.<br><br><span class=\"email-blank\">[ Insira o encerramento profissional correto ]</span><br><br>Yours sincerely,<br>Paula Mendes",
+        "context": "Você enviou um contrato e quer fechar o e-mail dizendo, formalmente: 'Aguardo o recebimento do contrato assinado'.",
+        "question": "Qual opção fecha o e-mail com o tom corporativo correto?",
+        "formula": "FORMAL ➔ I LOOK FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I look forward to receiving the signed copy.",
+            "correct": true,
+            "engMeaning": "I look forward to receiving...",
+            "ptMeaning": "Aguardo o recebimento da via assinada."
+          },
+          {
+            "text": "I look forward to receive the signed copy.",
+            "correct": false,
+            "engMeaning": "I look forward to receive...",
+            "ptMeaning": "[Erro de Regência] 'receive' sem -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> 'to' é preposição, então o verbo precisa de -ING: <strong>receiving</strong>."
+          },
+          {
+            "text": "I am looking forward to the receiving signed copy.",
+            "correct": false,
+            "engMeaning": "to the receiving signed copy",
+            "ptMeaning": "[Estrutura estranha] Artigo antes do gerúndio.",
+            "diffReason": "<strong>Estrutura incorreta:</strong> o artigo 'the' antes do gerúndio quebra a frase. Use <strong>to receiving the signed copy</strong> ou <strong>to the signed copy</strong>."
+          },
+          {
+            "text": "I expect forward to receiving the signed copy.",
+            "correct": false,
+            "engMeaning": "I expect forward to...",
+            "ptMeaning": "[Mistura de verbos] 'expect' + 'forward to'.",
+            "diffReason": "<strong>Mistura de verbos:</strong> 'expect' não se combina com 'forward to'. Ou é <strong>expect to receive</strong> ou <strong>look forward to receiving</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Isso mesmo!</strong> <em>I look forward to receiving</em> é o presente simples polido, ideal para cobrar educadamente uma ação em e-mail formal."
+        }
+      }
+    ],
+    "9": [
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (2/3): PRESENTE ENTUSIASTA & DINÂMICO",
+        "timelineBadge": "PRESENTE ENTUSIASTA (-ING)",
+        "timelineText": "Usado em conversas do dia a dia, reuniões informais e mensagens no WhatsApp/Slack para transmitir alto entusiasmo e energia no presente.",
+        "chatSender": "💬 Marina (Amiga)",
+        "chatMessage": "We got tickets for the concert on Saturday! Are you pumped?",
+        "context": "Sua amiga acabou de comprar ingressos para um show no sábado e pergunta se você está animado.",
+        "question": "Qual resposta soa empolgada e natural num chat, com a gramática certa?",
+        "formula": "ENTUSIASMO ATIVO ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I'm looking forward to seeing them live!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to seeing...",
+            "ptMeaning": "Estou ansioso pra vê-los ao vivo!"
+          },
+          {
+            "text": "I look forward to see them live!",
+            "correct": false,
+            "engMeaning": "I look forward to see...",
+            "ptMeaning": "Tom formal + falta de -ING.",
+            "diffReason": "<strong>Tom e regência:</strong> 'I look forward to' é mais formal, e ainda por cima falta o -ING em <strong>seeing</strong>."
+          },
+          {
+            "text": "I'm looking forward to see them live!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to see...",
+            "ptMeaning": "[Erro de Regência] Falta -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> o tom está certo, mas após o 'to' o verbo precisa de -ING: <strong>seeing</strong>."
+          },
+          {
+            "text": "I looking forward to seeing them live!",
+            "correct": false,
+            "engMeaning": "I looking forward...",
+            "ptMeaning": "[Erro Gramatical] Falta o auxiliar 'am'.",
+            "diffReason": "<strong>Falta o auxiliar:</strong> a forma contínua exige <strong>I'm</strong> (I am) antes de looking."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Isso aí!</strong> <em>I'm looking forward to seeing...</em> soma o calor da forma contínua ao verbo com -ING."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (2/3): PRESENTE ENTUSIASTA & DINÂMICO",
+        "timelineBadge": "PRESENTE ENTUSIASTA (-ING)",
+        "timelineText": "Usado em conversas do dia a dia, reuniões informais e mensagens no WhatsApp/Slack para transmitir alto entusiasmo e energia no presente.",
+        "chatSender": "💬 Diego (Colega de trabalho)",
+        "chatMessage": "Pizza and board games after work on Friday. You in?",
+        "context": "Um colega convida a equipe para uma noite informal depois do expediente.",
+        "question": "Qual resposta soa empolgada e natural num chat, com a gramática certa?",
+        "formula": "ENTUSIASMO ATIVO ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I'm looking forward to playing!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to playing!",
+            "ptMeaning": "Mal posso esperar para jogar!"
+          },
+          {
+            "text": "I'm looking forward to play!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to play...",
+            "ptMeaning": "[Erro de Regência] Sem -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> falta o sufixo: depois de 'to' preposição, o correto é <strong>playing</strong>."
+          },
+          {
+            "text": "I'm look forward to playing!",
+            "correct": false,
+            "engMeaning": "I'm look forward...",
+            "ptMeaning": "[Erro Gramatical] 'look' sem -ING.",
+            "diffReason": "<strong>Forma do verbo:</strong> com <strong>I'm</strong> o verbo precisa estar no gerúndio: <strong>looking</strong> forward to."
+          },
+          {
+            "text": "I look forward to playing, thank you.",
+            "correct": false,
+            "engMeaning": "I look forward to playing, thank you.",
+            "ptMeaning": "Gramática ok, mas tom formal demais.",
+            "diffReason": "<strong>Tom formal:</strong> gramaticalmente certa, mas 'I look forward to... thank you' soa de e-mail. Num convite de amigo, a forma contínua com exclamação é mais calorosa."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Exato!</strong> No informal, <em>I'm looking forward to playing</em> transmite empolgação genuína."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (2/3): PRESENTE ENTUSIASTA & DINÂMICO",
+        "timelineBadge": "PRESENTE ENTUSIASTA (-ING)",
+        "timelineText": "Usado em conversas do dia a dia, reuniões informais e mensagens no WhatsApp/Slack para transmitir alto entusiasmo e energia no presente.",
+        "chatSender": "💬 Tia Rosa (Família)",
+        "chatMessage": "Your cousins are arriving next week. Excited?",
+        "context": "Sua tia pergunta, numa mensagem de família, se você está animado com a visita dos primos.",
+        "question": "Qual resposta soa empolgada e natural num chat, com a gramática certa?",
+        "formula": "ENTUSIASMO ATIVO ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I'm looking forward to catching up with them!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to catching up...",
+            "ptMeaning": "Estou ansiosa pra colocar o papo em dia com eles!"
+          },
+          {
+            "text": "I'm looking forward to catch up with them!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to catch up...",
+            "ptMeaning": "[Erro de Regência] Falta -ING em catch.",
+            "diffReason": "<strong>Erro de Regência:</strong> depois de 'to' use <strong>catching up</strong>, com -ING no verbo principal do phrasal verb."
+          },
+          {
+            "text": "I'm looking forward catching up with them!",
+            "correct": false,
+            "engMeaning": "I'm looking forward catching...",
+            "ptMeaning": "[Erro de Regência] Falta o 'to'.",
+            "diffReason": "<strong>Faltou o 'to':</strong> o chunk é <strong>looking forward to</strong>, e o 'to' não pode sumir."
+          },
+          {
+            "text": "I'm looking forward for catching up with them!",
+            "correct": false,
+            "engMeaning": "looking forward for...",
+            "ptMeaning": "[Preposição errada] 'for' no lugar de 'to'.",
+            "diffReason": "<strong>Preposição errada:</strong> o português 'ansiosa por' leva ao 'for', mas o inglês fixa <strong>to</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Certo!</strong> <em>I'm looking forward to catching up</em> une o tom afetuoso do contínuo ao -ING obrigatório."
+        }
+      }
+    ],
+    "10": [
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (3/3): PASSADO RETROSPECTIVO (EXPECTATIVA CONCLUÍDA)",
+        "timelineBadge": "PASSADO RETROSPECTIVO",
+        "timelineText": "Usado ao encontrar alguém ou iniciar uma reunião para declarar que você esteve esperando por aquele momento no passado recente.",
+        "chatSender": "💬 Recepção da Conferência",
+        "chatMessage": "Welcome, Dr. Reyes! Thank you for joining us this morning.",
+        "context": "Ao ser recebido no evento onde vai palestrar, você diz: 'Eu esperei muito por este dia durante todo o mês'.",
+        "question": "Qual frase mostra que a expectativa já existia antes deste momento?",
+        "formula": "EXPECTATIVA PASSADA ➔ I LOOKED FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I looked forward to this day all month.",
+            "correct": true,
+            "engMeaning": "I looked forward to this day...",
+            "ptMeaning": "Eu esperei ansiosamente por este dia o mês inteiro."
+          },
+          {
+            "text": "I look forward to this day all month.",
+            "correct": false,
+            "engMeaning": "I look forward...",
+            "ptMeaning": "Presente para uma expectativa que já passou.",
+            "diffReason": "<strong>Tempo errado:</strong> 'all month' descreve uma espera que durou até agora. Isso pede o passado: <strong>looked</strong> forward to."
+          },
+          {
+            "text": "I looking forward to this day all month.",
+            "correct": false,
+            "engMeaning": "I looking forward...",
+            "ptMeaning": "[Erro Gramatical] Sem auxiliar.",
+            "diffReason": "<strong>Falta o auxiliar:</strong> 'looking' sozinho não forma tempo verbal. Seria <strong>I was looking</strong> ou simplesmente <strong>I looked</strong>."
+          },
+          {
+            "text": "I did looked forward to this day all month.",
+            "correct": false,
+            "engMeaning": "I did looked...",
+            "ptMeaning": "[Erro Gramatical] 'did' + passado.",
+            "diffReason": "<strong>Duplo passado:</strong> depois de 'did' o verbo volta à forma base. Aqui o simples é <strong>looked</strong>, sem 'did'."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Perfeito!</strong> <em>I looked forward to...</em> marca expectativa que durou até agora, no passado recente."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (3/3): PASSADO RETROSPECTIVO (EXPECTATIVA CONCLUÍDA)",
+        "timelineBadge": "PASSADO RETROSPECTIVO",
+        "timelineText": "Usado ao encontrar alguém ou iniciar uma reunião para declarar que você esteve esperando por aquele momento no passado recente.",
+        "chatSender": "💬 Sofia (Amiga de longa data)",
+        "chatMessage": "Finally! You made it to the wedding!",
+        "context": "Você chega ao casamento de uma amiga e diz: 'Eu esperei muito por esse momento, esperando te ver de noiva'.",
+        "question": "Qual frase mostra que a expectativa já existia antes deste momento?",
+        "formula": "EXPECTATIVA PASSADA ➔ I LOOKED FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I looked forward to seeing you in that dress.",
+            "correct": true,
+            "engMeaning": "I looked forward to seeing...",
+            "ptMeaning": "Eu esperei ansiosamente pra te ver nesse vestido."
+          },
+          {
+            "text": "I look forward to seeing you in that dress.",
+            "correct": false,
+            "engMeaning": "I look forward...",
+            "ptMeaning": "Presente para algo que já esperei.",
+            "diffReason": "<strong>Tempo errado:</strong> você já está ali vendo a amiga. A expectativa pertence ao passado: <strong>looked</strong> forward to."
+          },
+          {
+            "text": "I looked forward to see you in that dress.",
+            "correct": false,
+            "engMeaning": "I looked forward to see...",
+            "ptMeaning": "[Erro de Regência] Falta -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> o passado está certo, mas depois de 'to' o verbo precisa de -ING: <strong>seeing</strong>."
+          },
+          {
+            "text": "I looked forward seeing you in that dress.",
+            "correct": false,
+            "engMeaning": "I looked forward seeing...",
+            "ptMeaning": "[Erro de Regência] Falta o 'to'.",
+            "diffReason": "<strong>Faltou o 'to':</strong> o chunk <strong>looked forward to</strong> é inseparável da preposição."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Isso!</strong> Em <em>I looked forward to seeing...</em>, o passado indica que a espera já terminou e o momento chegou."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "⏳ FASE 6 (3/3): PASSADO RETROSPECTIVO (EXPECTATIVA CONCLUÍDA)",
+        "timelineBadge": "PASSADO RETROSPECTIVO",
+        "timelineText": "Usado ao encontrar alguém ou iniciar uma reunião para declarar que você esteve esperando por aquele momento no passado recente.",
+        "chatSender": "💬 Professor Lima (primeira aula)",
+        "chatMessage": "Good morning, everyone! Welcome to Advanced Statistics.",
+        "context": "No primeiro dia de aula, você diz ao professor que passou as férias esperando ansiosamente por essa matéria.",
+        "question": "Qual frase mostra que a expectativa já existia antes deste momento?",
+        "formula": "EXPECTATIVA PASSADA ➔ I LOOKED FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I looked forward to taking your class during the break.",
+            "correct": true,
+            "engMeaning": "I looked forward to taking...",
+            "ptMeaning": "Eu esperei ansioso para fazer sua aula durante as férias."
+          },
+          {
+            "text": "I look forward to taking your class during the break.",
+            "correct": false,
+            "engMeaning": "I look forward...",
+            "ptMeaning": "Presente para algo de antes.",
+            "diffReason": "<strong>Tempo errado:</strong> 'during the break' é um período já encerrado, então o verbo deve estar no passado: <strong>looked</strong>."
+          },
+          {
+            "text": "I looked forward to take your class during the break.",
+            "correct": false,
+            "engMeaning": "I looked forward to take...",
+            "ptMeaning": "[Erro de Regência] Falta -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> 'to' é preposição, e o verbo exige <strong>taking</strong>."
+          },
+          {
+            "text": "I have looked forward to taking your class during the break.",
+            "correct": false,
+            "engMeaning": "I have looked forward...",
+            "ptMeaning": "Present perfect incompatível com período encerrado.",
+            "diffReason": "<strong>Tempo composto inadequado:</strong> 'during the break' é um período terminado, o que pede passado simples e não o present perfect."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Correto!</strong> O passado simples <em>looked forward to</em> + <strong>taking</strong> fecha a ideia: a expectativa existiu antes e a aula chegou."
+        }
+      }
+    ],
+    "11": [
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "🌐 FASE 7 (1/2): MODELO MENTAL - VIDA REAL VS. TRADUÇÃO LITERAL",
+        "timelineBadge": "PENSAMENTO PT-BR ➔ REAÇÃO ENG",
+        "timelineText": "No Brasil dizemos 'Não vejo a hora de...'. Em inglês, traduzir isso ao pé da letra é um erro comum.",
+        "context": "Você quer dizer a uma colega em inglês: 'Não vejo a hora de te encontrar!'.",
+        "question": "Qual é a tradução NATIVA do modelo mental da frase?",
+        "formula": "'NÃO VEJO A HORA' ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I'm looking forward to meeting you!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to meeting...",
+            "ptMeaning": "Não vejo a hora de te encontrar!"
+          },
+          {
+            "text": "I don't see the hour of meeting you!",
+            "correct": false,
+            "engMeaning": "Literal: 'não vejo a hora'.",
+            "ptMeaning": "[Tradução Literal] Palavra por palavra.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> 'don't see the hour' não tem sentido em inglês. A ideia de impaciência feliz é dita com <strong>looking forward to</strong>."
+          },
+          {
+            "text": "I can't see the time to meet you!",
+            "correct": false,
+            "engMeaning": "Literal attempt with 'time'.",
+            "ptMeaning": "[Tradução Literal] 'Time' no lugar de 'hora'.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> 'can't see the time' lembra alguém que não consegue ver o relógio. Nenhum nativo entende como empolgação."
+          },
+          {
+            "text": "I'm looking forward to meet you!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to meet...",
+            "ptMeaning": "[Erro de Regência] Falta -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> a expressão certa, mas 'to' é preposição, então: <strong>meeting</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "🎯 <strong>Certo!</strong> Você trocou a tradução literal por <em>I'm looking forward to meeting...</em>, o equivalente nativo de 'não vejo a hora'.",
+          "usageDetail": "Sempre que pensar em 'não vejo a hora de + verbo', pense em <strong>looking forward to + verbo-ING</strong>."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "🌐 FASE 7 (1/2): MODELO MENTAL - VIDA REAL VS. TRADUÇÃO LITERAL",
+        "timelineBadge": "PENSAMENTO PT-BR ➔ REAÇÃO ENG",
+        "timelineText": "No Brasil dizemos 'Não vejo a hora de...'. Em inglês, traduzir isso ao pé da letra é um erro comum.",
+        "context": "Você acabou de passar no vestibular e quer dizer a um amigo gringo: 'Não vejo a hora de começar a faculdade!'.",
+        "question": "Qual é a tradução NATIVA do modelo mental da frase?",
+        "formula": "'NÃO VEJO A HORA' ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I'm looking forward to starting college!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to starting...",
+            "ptMeaning": "Não vejo a hora de começar a faculdade!"
+          },
+          {
+            "text": "I don't see the hour to start college!",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Tradução Literal] 'Não vejo a hora'.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> 'see the hour' não é expressão do inglês. O amigo ficaria sem entender a empolgação."
+          },
+          {
+            "text": "I'm not seeing the moment to start college!",
+            "correct": false,
+            "engMeaning": "Literal attempt with 'moment'.",
+            "ptMeaning": "[Tradução Literal] Troca 'hora' por 'moment'.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> 'not seeing the moment' soa como falta de oportunidade. Muda totalmente o sentido."
+          },
+          {
+            "text": "I'm looking forward start college!",
+            "correct": false,
+            "engMeaning": "looking forward start...",
+            "ptMeaning": "[Erro de Regência] Falta 'to' e -ING.",
+            "diffReason": "<strong>Chunk incompleto:</strong> faltam o <strong>to</strong> e o -ING: <strong>looking forward to starting</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "🎯 <strong>Muito bem!</strong> Você usou <em>I'm looking forward to starting...</em>, o modelo mental nativo.",
+          "usageDetail": "'Não vejo a hora' nunca vira 'don't see the hour'. A equivalência natural é <strong>looking forward to</strong>."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "🌐 FASE 7 (1/2): MODELO MENTAL - VIDA REAL VS. TRADUÇÃO LITERAL",
+        "timelineBadge": "PENSAMENTO PT-BR ➔ REAÇÃO ENG",
+        "timelineText": "No Brasil dizemos 'Não vejo a hora de...'. Em inglês, traduzir isso ao pé da letra é um erro comum.",
+        "context": "Você está contando a um colega estrangeiro: 'Não vejo a hora de provar a comida da sua mãe!'.",
+        "question": "Qual é a tradução NATIVA do modelo mental da frase?",
+        "formula": "'NÃO VEJO A HORA' ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
+        "options": [
+          {
+            "text": "I'm looking forward to trying your mom's cooking!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to trying...",
+            "ptMeaning": "Não vejo a hora de provar a comida da sua mãe!"
+          },
+          {
+            "text": "I don't see the hour to taste your mom's food!",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Tradução Literal] 'Não vejo a hora' palavra por palavra.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> o inglês não usa 'see the hour' para dizer que está ansioso. A estrutura nativa é <strong>looking forward to + -ING</strong>."
+          },
+          {
+            "text": "I'm seeing the time to try your mom's cooking!",
+            "correct": false,
+            "engMeaning": "Literal attempt.",
+            "ptMeaning": "[Tradução Literal] Gerúndio de 'ver'.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> 'seeing the time' sugere que você está olhando o relógio. Não transmite expectativa."
+          },
+          {
+            "text": "I'm looking forward to try your mom's cooking!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to try...",
+            "ptMeaning": "[Erro de Regência] Falta -ING.",
+            "diffReason": "<strong>Erro de Regência:</strong> o 'to' é preposição, então o verbo precisa de -ING: <strong>trying</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "🎯 <strong>Excelente!</strong> <em>I'm looking forward to trying...</em> é como um nativo diria 'não vejo a hora'.",
+          "usageDetail": "Traduza a emoção, não as palavras: 'não vejo a hora' é <strong>looking forward to + -ING</strong>."
+        }
+      }
+    ],
+    "12": [
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "🌐 FASE 7 (2/2): MODELO MENTAL - 'ESTOU ANSIOSO' (POSITIVO VS. NEGATIVO)",
+        "timelineBadge": "DIFERENÇA CULTURAL DE ANSIEDADE",
+        "timelineText": "Em português, 'Estou ansioso' pode ser algo muito bom. Em inglês, 'I am anxious' geralmente significa patologia, pânico ou preocupação.",
+        "context": "Numa conversa casual, você quer dizer que está 'ansiosa (no bom sentido)' pelo show da sua banda favorita no sábado.",
+        "question": "Qual frase expressa essa ansiedade positiva sem transmitir pânico ou estresse mental?",
+        "formula": "ANSIEDADE POSITIVA ➔ I'M LOOKING FORWARD TO (NUNCA 'I AM ANXIOUS')",
+        "options": [
+          {
+            "text": "I'm looking forward to the concert on Saturday!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to the concert!",
+            "ptMeaning": "Estou ansiosa / animadíssima para o show de sábado!"
+          },
+          {
+            "text": "I'm anxious about the concert on Saturday.",
+            "correct": false,
+            "engMeaning": "I'm anxious about...",
+            "ptMeaning": "Transmite preocupação ou medo.",
+            "diffReason": "<strong>ALERTA DE SENTIDO:</strong> 'anxious about' indica que o show te deixa nervosa ou preocupada, o oposto da empolgação."
+          },
+          {
+            "text": "I feel anxiety for the concert on Saturday.",
+            "correct": false,
+            "engMeaning": "I feel anxiety...",
+            "ptMeaning": "Soa como condição de saúde.",
+            "diffReason": "<strong>INCORRETO:</strong> 'feel anxiety' soa clínico, como um sintoma. Não é o jeito de expressar animação."
+          },
+          {
+            "text": "I'm nervous with the concert on Saturday.",
+            "correct": false,
+            "engMeaning": "I'm nervous with...",
+            "ptMeaning": "Preocupação + preposição errada.",
+            "diffReason": "<strong>SENTIDO E REGÊNCIA:</strong> 'nervous' é tensão, não animação, e a preposição 'with' não se aplica aqui."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Distinção cultural certa!</strong> <em>I'm looking forward to the concert</em> deixa claro que a expectativa é boa.",
+          "usageDetail": "Em inglês, reserve \"anxious\" para preocupação ou estresse real. Para coisas boas, use <strong>looking forward to</strong>."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "🌐 FASE 7 (2/2): MODELO MENTAL - 'ESTOU ANSIOSO' (POSITIVO VS. NEGATIVO)",
+        "timelineBadge": "DIFERENÇA CULTURAL DE ANSIEDADE",
+        "timelineText": "Em português, 'Estou ansioso' pode ser algo muito bom. Em inglês, 'I am anxious' geralmente significa patologia, pânico ou preocupação.",
+        "context": "Você quer contar a um colega que está 'ansioso (no bom sentido)' para sua viagem de lua de mel.",
+        "question": "Qual frase expressa essa ansiedade positiva sem transmitir pânico ou estresse mental?",
+        "formula": "ANSIEDADE POSITIVA ➔ I'M LOOKING FORWARD TO (NUNCA 'I AM ANXIOUS')",
+        "options": [
+          {
+            "text": "I'm looking forward to our honeymoon in Italy!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to our honeymoon...",
+            "ptMeaning": "Estou ansioso pela nossa lua de mel na Itália!"
+          },
+          {
+            "text": "I'm anxious about our honeymoon in Italy.",
+            "correct": false,
+            "engMeaning": "I'm anxious about...",
+            "ptMeaning": "Transmite medo ou apreensão.",
+            "diffReason": "<strong>ALERTA DE SENTIDO:</strong> 'anxious about' faz parecer que você teme a viagem, não que você a deseja."
+          },
+          {
+            "text": "I have anxiety about our honeymoon in Italy.",
+            "correct": false,
+            "engMeaning": "I have anxiety...",
+            "ptMeaning": "Condição de saúde mental.",
+            "diffReason": "<strong>INCORRETO:</strong> 'I have anxiety' é declaração clínica. O colega vai se preocupar com você."
+          },
+          {
+            "text": "I'm stressed for our honeymoon in Italy.",
+            "correct": false,
+            "engMeaning": "I'm stressed for...",
+            "ptMeaning": "Estresse, o contrário de animação.",
+            "diffReason": "<strong>SENTIDO ERRADO:</strong> 'stressed' é sobrecarga e tensão. Ninguém entende como entusiasmo."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Excelente!</strong> <em>I'm looking forward to our honeymoon</em> comunica anseio positivo, sem lado médico.",
+          "usageDetail": "Em inglês, reserve \"anxious\" para preocupação ou estresse real. Para coisas boas, use <strong>looking forward to</strong>."
+        }
+      },
+      {
+        "type": "choice",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "tag": "🌐 FASE 7 (2/2): MODELO MENTAL - 'ESTOU ANSIOSO' (POSITIVO VS. NEGATIVO)",
+        "timelineBadge": "DIFERENÇA CULTURAL DE ANSIEDADE",
+        "timelineText": "Em português, 'Estou ansioso' pode ser algo muito bom. Em inglês, 'I am anxious' geralmente significa patologia, pânico ou preocupação.",
+        "context": "Seu chefe pergunta como você se sente sobre assumir o novo projeto e você quer dizer que está 'ansioso (no bom sentido)'.",
+        "question": "Qual frase expressa essa ansiedade positiva sem transmitir pânico ou estresse mental?",
+        "formula": "ANSIEDADE POSITIVA ➔ I'M LOOKING FORWARD TO (NUNCA 'I AM ANXIOUS')",
+        "options": [
+          {
+            "text": "I'm looking forward to leading the new project.",
+            "correct": true,
+            "engMeaning": "I'm looking forward to leading...",
+            "ptMeaning": "Estou ansioso para liderar o novo projeto."
+          },
+          {
+            "text": "I'm anxious to the new project.",
+            "correct": false,
+            "engMeaning": "I'm anxious to...",
+            "ptMeaning": "Preposição errada e tom duvidoso.",
+            "diffReason": "<strong>ALERTA DE SENTIDO:</strong> 'anxious' sugere preocupação, e a preposição 'to' ainda soma um erro de regência."
+          },
+          {
+            "text": "I'm worried for leading the new project.",
+            "correct": false,
+            "engMeaning": "I'm worried for...",
+            "ptMeaning": "Preocupação explícita.",
+            "diffReason": "<strong>SENTIDO ERRADO:</strong> 'worried' diz que você tem medo. O chefe entenderia que você não quer o projeto."
+          },
+          {
+            "text": "I'm in anxiety about the new project.",
+            "correct": false,
+            "engMeaning": "I'm in anxiety...",
+            "ptMeaning": "Soa como crise de ansiedade.",
+            "diffReason": "<strong>INCORRETO:</strong> 'in anxiety' soa dramático e clínico. Num ambiente profissional, passa mensagem de pânico."
+          }
+        ],
+        "feedback": {
+          "anchor": "<strong>Ótima escolha!</strong> Com <em>I'm looking forward to leading</em>, o chefe entende que você está motivado.",
+          "usageDetail": "Em inglês, reserve \"anxious\" para preocupação ou estresse real. Para coisas boas, use <strong>looking forward to</strong>."
+        }
+      }
+    ],
+    "13": [
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (1/3): REAÇÃO A MENSAGEM INFORMAL (EMPOLGAÇÃO)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+        "timelineText": "Sua colega de intercâmbio mandou um áudio-texto empolgado sobre o show. Responda em PT-BR na mesma vibração.",
+        "chatSender": "💬 Megan (Amiga de Intercâmbio)",
+        "chatMessage": "OMG, I'm so looking forward to the concert on Friday! I can't wait!",
+        "context": "A Megan mal consegue conter a ansiedade pelo show de sexta. Você quer responder em português com a mesma energia.",
+        "question": "Qual resposta em PT-BR acompanha a empolgação dela com naturalidade?",
+        "formula": "MENSAGEM EM ENG (ALTA EMPOLGAÇÃO) ➔ RESPOSTA PT-BR (SINTONIA NATURAL)",
+        "options": [
+          {
+            "text": "Aaah, eu também! Já tô contando os dias, vai ser incrível!",
+            "correct": true,
+            "engMeaning": "Me too! I'm counting down the days, it'll be amazing!",
+            "ptMeaning": "Resposta animada, com gíria leve e energia igual à da amiga."
+          },
+          {
+            "text": "Eu olho para frente para o show de sexta-feira.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque de 'look forward'.",
+            "diffReason": "<strong>ROBÓTICO:</strong> 'Olhar para frente' em português é literal (olhar na direção da frente), não significa estar ansioso por algo. Falta emoção e naturalidade."
+          },
+          {
+            "text": "Agradeço o convite e confirmo minha presença no evento.",
+            "correct": false,
+            "engMeaning": "Overly formal.",
+            "ptMeaning": "[Tom Inadequado] Parece e-mail corporativo.",
+            "diffReason": "<strong>DISSONÂNCIA DE TOM:</strong> A Megan escreveu 'OMG' e 'can't wait'; responder em tom burocrático esfria a conversa entre amigas."
+          }
+        ],
+        "feedback": {
+          "anchor": "🔥 <strong>NA MESMA VIBRAÇÃO!</strong> 'I'm so looking forward to' pede resposta com energia e gírias leves, nunca tradução palavra por palavra."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (1/3): REAÇÃO A MENSAGEM INFORMAL (EMPOLGAÇÃO)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+        "timelineText": "Seu colega de trabalho gringo está animado com as férias. Responda em PT-BR com o mesmo astral.",
+        "chatSender": "💬 Tyler (Colega Americano)",
+        "chatMessage": "Dude, I'm really looking forward to my vacation next week. I need a break!",
+        "context": "O Tyler está exausto e contando as horas para as férias. O clima é de papo descontraído entre colegas.",
+        "question": "Qual resposta em português combina com o clima descontraído e empolgado dele?",
+        "formula": "MENSAGEM EM ENG (ALTA EMPOLGAÇÃO) ➔ RESPOSTA PT-BR (SINTONIA NATURAL)",
+        "options": [
+          {
+            "text": "Cara, você merece! Tá na hora mesmo, aproveita bastante!",
+            "correct": true,
+            "engMeaning": "Dude, you deserve it! About time, enjoy it a lot!",
+            "ptMeaning": "Resposta calorosa, informal e solidária."
+          },
+          {
+            "text": "Eu estou olhando para frente para as suas férias.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque sem sentido.",
+            "diffReason": "<strong>TRADUÇÃO LITERAL:</strong> O Tyler não pediu que você olhasse nada; 'looking forward to' aqui é <em>estar ansioso/empolgado</em>, não direção do olhar."
+          },
+          {
+            "text": "Informo que suas férias foram devidamente registradas no sistema.",
+            "correct": false,
+            "engMeaning": "Misread intent.",
+            "ptMeaning": "[Interpretação Errada] Tratou papo de amigo como assunto de RH.",
+            "diffReason": "<strong>ERRO DE INTERPRETAÇÃO:</strong> Ele estava desabafando com empolgação, não pedindo confirmação administrativa."
+          }
+        ],
+        "feedback": {
+          "anchor": "🔥 <strong>SINTONIA PERFEITA!</strong> Você entendeu que a frase expressa expectativa feliz e respondeu como um colega de verdade responderia."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (1/3): REAÇÃO A MENSAGEM INFORMAL (EMPOLGAÇÃO)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+        "timelineText": "Uma amiga de outro país escreveu sobre a festa de aniversário dela. Responda em PT-BR na mesma energia.",
+        "chatSender": "💬 Chloe (Amiga Inglesa)",
+        "chatMessage": "I'm so looking forward to my birthday party tonight! Please come early!",
+        "context": "A Chloe vai fazer festa hoje e pediu que você chegue cedo. O clima é de pura animação entre amigas.",
+        "question": "Qual resposta em PT-BR espelha a animação e confirma que você vai?",
+        "formula": "MENSAGEM EM ENG (ALTA EMPOLGAÇÃO) ➔ RESPOSTA PT-BR (SINTONIA NATURAL)",
+        "options": [
+          {
+            "text": "Eba! Pode deixar, chego cedinho! Tô ansiosa pra essa festa também!",
+            "correct": true,
+            "engMeaning": "Yay! Sure, I'll be early! I'm excited for this party too!",
+            "ptMeaning": "Resposta animada que confirma presença e devolve a empolgação."
+          },
+          {
+            "text": "Eu também olho para frente para a sua festa.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque.",
+            "diffReason": "<strong>ROBÓTICO:</strong> 'Olho para frente para a sua festa' não faz sentido em português; o natural é 'tô ansiosa' ou 'mal posso esperar'."
+          },
+          {
+            "text": "Informo que, infelizmente, talvez eu não consiga comparecer.",
+            "correct": false,
+            "engMeaning": "Wrong intent.",
+            "ptMeaning": "[Interpretação Errada] Responde de forma fria e negativa.",
+            "diffReason": "<strong>SINTONIA QUEBRADA:</strong> Ela demonstrou alegria e fez um pedido simpático; uma resposta evasiva e fria destoa totalmente do tom da mensagem."
+          }
+        ],
+        "feedback": {
+          "anchor": "🔥 <strong>FESTA GARANTIDA!</strong> Você captou a empolgação do 'so looking forward to' e respondeu com calor humano em português."
+        }
+      }
+    ],
+    "14": [
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (2/3): REAÇÃO A MENSAGEM POLIDA / INTERMEDIÁRIA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+        "timelineText": "Uma vizinha estrangeira escreveu de forma gentil sobre o jantar do condomínio. Dê uma resposta com a cortesia certa.",
+        "chatSender": "💬 Mrs. Parker (Vizinha)",
+        "chatMessage": "Good afternoon! We look forward to having you at the neighbourhood dinner on Sunday.",
+        "context": "A Sra. Parker organizou um jantar com os vizinhos e enviou um convite educado. Você responde em PT-BR.",
+        "question": "Qual resposta em português mantém a cortesia na medida certa?",
+        "formula": "MENSAGEM EM ENG (CORDIAL/POLIDA) ➔ RESPOSTA PT-BR (CORDIALIDADE EQUILIBRADA)",
+        "options": [
+          {
+            "text": "Boa tarde! Muito obrigado pelo convite, será um prazer participar no domingo.",
+            "correct": true,
+            "engMeaning": "Good afternoon! Thank you for the invitation, it will be a pleasure to join on Sunday.",
+            "ptMeaning": "Educada, calorosa e adequada a uma vizinha."
+          },
+          {
+            "text": "Nós olhamos para a frente para ter você no jantar.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Inversão do sentido da frase.",
+            "diffReason": "<strong>ROBÓTICO:</strong> Além de ser calque, você inverteu quem convida: quem 'aguarda' é a Sra. Parker, não você."
+          },
+          {
+            "text": "E aí, tia, beleza? Fechou, tô nessa!",
+            "correct": false,
+            "engMeaning": "Very informal slang.",
+            "ptMeaning": "[Gíria Excessiva] Informal demais.",
+            "diffReason": "<strong>TOM DESALINHADO:</strong> A mensagem foi gentil e formal ('Good afternoon'); chamar de 'tia' com gírias pesadas pode soar desrespeitoso a quem você mal conhece."
+          }
+        ],
+        "feedback": {
+          "anchor": "✨ <strong>CORTESIA NA MEDIDA!</strong> 'We look forward to having you' é um convite polido; a resposta ideal agradece e confirma com educação."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (2/3): REAÇÃO A MENSAGEM POLIDA / INTERMEDIÁRIA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+        "timelineText": "O professor do curso de idiomas avisou sobre a aula especial. Escolha a resposta com o grau certo de educação.",
+        "chatSender": "💬 Mr. Collins (Professor)",
+        "chatMessage": "Hello everyone! I look forward to seeing you all in the special class on Thursday.",
+        "context": "O professor mandou um aviso simpático para a turma toda. Você responde em PT-BR de forma respeitosa, sem exagerar.",
+        "question": "Qual resposta em PT-BR retribui o tom do professor de forma equilibrada?",
+        "formula": "MENSAGEM EM ENG (CORDIAL/POLIDA) ➔ RESPOSTA PT-BR (CORDIALIDADE EQUILIBRADA)",
+        "options": [
+          {
+            "text": "Olá, professor! Obrigado pelo aviso, também estou animado para a aula de quinta.",
+            "correct": true,
+            "engMeaning": "Hello, teacher! Thanks for the notice, I'm also excited for Thursday's class.",
+            "ptMeaning": "Respeitosa e simpática, sem ficar rígida."
+          },
+          {
+            "text": "Eu olho para frente para ver todos vocês na classe.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque.",
+            "diffReason": "<strong>CALQUE:</strong> 'Olhar para frente' não expressa ansiedade positiva em português e, além disso, você trocou o sujeito da frase."
+          },
+          {
+            "text": "Beleza, prof! Tamo junto, mano!",
+            "correct": false,
+            "engMeaning": "Very informal slang.",
+            "ptMeaning": "[Gíria Excessiva] Informal demais para o professor.",
+            "diffReason": "<strong>REGISTRO BAIXO:</strong> Gírias como 'mano' funcionam entre amigos; com um professor, o ideal é manter cortesia."
+          }
+        ],
+        "feedback": {
+          "anchor": "✨ <strong>EQUILÍBRIO IMPECÁVEL!</strong> Você respondeu com respeito e entusiasmo na medida certa."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (2/3): REAÇÃO A MENSAGEM POLIDA / INTERMEDIÁRIA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+        "timelineText": "A coordenadora do clube de leitura enviou um lembrete educado. Escolha a resposta em PT-BR com a cortesia ideal.",
+        "chatSender": "💬 Helen (Coordenadora do Clube de Leitura)",
+        "chatMessage": "Hi all! We look forward to discussing the book with you on Saturday morning.",
+        "context": "Helen lembrou o grupo da reunião de sábado com um tom gentil e organizado.",
+        "question": "Qual opção em português responde com naturalidade e boa convivência?",
+        "formula": "MENSAGEM EM ENG (CORDIAL/POLIDA) ➔ RESPOSTA PT-BR (CORDIALIDADE EQUILIBRADA)",
+        "options": [
+          {
+            "text": "Oi, Helen! Combinado, já terminei o livro e estou ansiosa para a conversa no sábado.",
+            "correct": true,
+            "engMeaning": "Hi, Helen! Deal, I've finished the book and I'm excited for the chat on Saturday.",
+            "ptMeaning": "Cordial, natural e ainda traz informação útil."
+          },
+          {
+            "text": "Nós olhamos para a frente para discutir o livro.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Tradução ao pé da letra.",
+            "diffReason": "<strong>ROBÓTICO:</strong> A estrutura inglesa não funciona palavra por palavra; em português se diz 'estamos ansiosos para' ou 'mal posso esperar'."
+          },
+          {
+            "text": "Ok.",
+            "correct": false,
+            "engMeaning": "Too curt.",
+            "ptMeaning": "[Seco Demais] Resposta fria.",
+            "diffReason": "<strong>TOM SECO:</strong> A mensagem foi calorosa e convidativa; um 'Ok' seco parece desinteresse e quebra a cordialidade do grupo."
+          }
+        ],
+        "feedback": {
+          "anchor": "✨ <strong>CORDIALIDADE EQUILIBRADA!</strong> Você percebeu o tom gentil da mensagem e devolveu educação com entusiasmo moderado."
+        }
+      }
+    ],
+    "15": [
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (3/3): O DESAFIO DA REAÇÃO RÁPIDA (DECODIFICADOR MENTAL)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "DESAFIO FINAL DA FASE 8",
+        "timelineText": "Ajuste fino de interpretação cultural: descubra o que a pessoa REALMENTE quis dizer e escolha o melhor retorno em PT-BR.",
+        "chatSender": "💬 Daniel (Gerente do Projeto)",
+        "chatMessage": "We look forward to receiving your report by Friday.",
+        "context": "Daniel, gerente do projeto, mandou um recado cordial sobre o relatório. Por trás da gentileza, há um prazo.",
+        "question": "Qual é a reação mais adequada em português, entendendo que a mensagem é um pedido educado com prazo?",
+        "formula": "INTENÇÃO DE AGUARDO CORDIAL ➔ REAÇÃO NATURAL PT-BR",
+        "options": [
+          {
+            "text": "Pode deixar, Daniel! Entrego o relatório até sexta sem falta.",
+            "correct": true,
+            "engMeaning": "Sure, Daniel! I'll deliver the report by Friday for sure.",
+            "ptMeaning": "Confirma o prazo de forma clara e profissional."
+          },
+          {
+            "text": "Nós olhamos para a frente para receber seu relatório.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque e inversão de papéis.",
+            "diffReason": "<strong>INCORRETO:</strong> Além de calque, você trocou quem recebe: quem vai receber é o Daniel, não você."
+          },
+          {
+            "text": "Que bom que você está ansioso! Eu também estou, vou esperar sentado.",
+            "correct": false,
+            "engMeaning": "Misinterpretation of intent.",
+            "ptMeaning": "[Interpretação Errada] Entendeu que é só um comentário de emoção.",
+            "diffReason": "<strong>ERRO DE INTERPRETAÇÃO:</strong> 'We look forward to receiving' é pedido educado com prazo; ele espera algo de você, não está apenas compartilhando animação."
+          }
+        ],
+        "feedback": {
+          "anchor": "🏆 <strong>DECODIFICADO!</strong> 'We look forward to receiving' é uma cobrança educada: você confirmou o prazo e mostrou comprometimento."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (3/3): O DESAFIO DA REAÇÃO RÁPIDA (DECODIFICADOR MENTAL)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "DESAFIO FINAL DA FASE 8",
+        "timelineText": "Ajuste fino de interpretação cultural: descubra o que a pessoa REALMENTE quis dizer e escolha o melhor retorno em PT-BR.",
+        "chatSender": "💬 Nina (Organizadora da Festa)",
+        "chatMessage": "We look forward to hearing your ideas for the party menu!",
+        "context": "Nina está planejando uma festa e pediu sugestões de cardápio de modo animado e amigável.",
+        "question": "Qual é a melhor reação em português, entendendo que ela convida você a contribuir?",
+        "formula": "INTENÇÃO DE AGUARDO CORDIAL ➔ REAÇÃO NATURAL PT-BR",
+        "options": [
+          {
+            "text": "Opa, tenho várias ideias! Já já te mando uma lista com as melhores.",
+            "correct": true,
+            "engMeaning": "Oh, I have lots of ideas! I'll send you a list soon.",
+            "ptMeaning": "Entra no convite, mostra proatividade e usa tom amigável."
+          },
+          {
+            "text": "Nós olhamos para a frente para escutar suas ideias.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque.",
+            "diffReason": "<strong>INCORRETO:</strong> Tradução palavra por palavra que não existe em português e ainda inverte quem fala e quem ouve."
+          },
+          {
+            "text": "Que susto, achei que você estava brava comigo.",
+            "correct": false,
+            "engMeaning": "Misinterpretation of intent.",
+            "ptMeaning": "[Interpretação Errada] Viu ameaça onde há convite.",
+            "diffReason": "<strong>ERRO DE INTERPRETAÇÃO:</strong> A frase tem tom positivo; interpretá-la como bronca ignora o ponto de exclamação e a empolgação da Nina."
+          }
+        ],
+        "feedback": {
+          "anchor": "🏆 <strong>CONEXÃO MENTAL CONCLUÍDA!</strong> Você entendeu que 'look forward to hearing' é um convite animado para participar."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🇧🇷 FASE 8 (3/3): O DESAFIO DA REAÇÃO RÁPIDA (DECODIFICADOR MENTAL)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": true,
+        "isResponseBuilder": false,
+        "timelineBadge": "DESAFIO FINAL DA FASE 8",
+        "timelineText": "Ajuste fino de interpretação cultural: descubra o que a pessoa REALMENTE quis dizer e escolha o melhor retorno em PT-BR.",
+        "chatSender": "💬 Prof. Walsh (Orientador)",
+        "chatMessage": "I look forward to reading your final draft next week.",
+        "context": "O orientador do seu trabalho mandou um recado curto sobre o rascunho final.",
+        "question": "Qual reação em PT-BR demonstra que você entendeu o prazo e o tom do recado?",
+        "formula": "INTENÇÃO DE AGUARDO CORDIAL ➔ REAÇÃO NATURAL PT-BR",
+        "options": [
+          {
+            "text": "Obrigado, professor! Vou revisar com cuidado e envio o rascunho final na semana que vem.",
+            "correct": true,
+            "engMeaning": "Thank you, professor! I'll review it carefully and send the final draft next week.",
+            "ptMeaning": "Confirma o prazo com respeito."
+          },
+          {
+            "text": "Eu olho para frente para ler seu rascunho final.",
+            "correct": false,
+            "engMeaning": "Literal translation.",
+            "ptMeaning": "[Português Robótico] Calque e troca de sujeito.",
+            "diffReason": "<strong>CALQUE:</strong> Quem vai ler é o professor, e a estrutura 'olhar para frente' não funciona em português."
+          },
+          {
+            "text": "Fico com medo, o senhor deve estar bravo.",
+            "correct": false,
+            "engMeaning": "Misinterpretation of intent.",
+            "ptMeaning": "[Interpretação Errada] Confundiu expectativa com bronca.",
+            "diffReason": "<strong>ERRO DE INTERPRETAÇÃO:</strong> 'I look forward to' é neutro-positivo e polido; não há bronca nem ameaça, apenas expectativa pelo trabalho."
+          }
+        ],
+        "feedback": {
+          "anchor": "🏆 <strong>DECODIFICADO!</strong> Você leu o recado como expectativa educada e respondeu com compromisso."
+        }
+      }
+    ],
+    "16": [
+      {
+        "type": "choice",
+        "tag": "🚀 FASE 9 (1/2): MODO FAST DECODING - EMAIL DE ENTREVISTA",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "events@grandhotel.com",
+        "emailSubject": "Conference Registration",
+        "emailBody": "Dear Events Team,<br>Thank you for confirming my registration for the annual conference.<br><br><span class=\"email-blank\">[ Selecione a resposta profissional instantânea ]</span><br><br>Sincerely,<br>Marcus Hale",
+        "context": "Você precisa fechar o e-mail de confirmação de inscrição com entusiasmo profissional.",
+        "question": "Qual opção fecha o e-mail com gramática perfeita e tom corporativo?",
+        "formula": "I LOOK FORWARD TO ATTENDING / TAKING PART",
+        "options": [
+          {
+            "text": "I look forward to attending the conference in June.",
+            "correct": true,
+            "engMeaning": "I look forward to attending...",
+            "ptMeaning": "Fico no aguardo de participar da conferência em junho."
+          },
+          {
+            "text": "I look forward to attend the conference in June.",
+            "correct": false,
+            "engMeaning": "I look forward to attend...",
+            "ptMeaning": "[Erro Gramatical] Faltou -ING.",
+            "diffReason": "<strong>Erro Gramatical:</strong> Depois de 'look forward to', o 'to' é preposição, então 'attend' precisa virar <strong>attending</strong>."
+          },
+          {
+            "text": "I am looking forward the conference in June.",
+            "correct": false,
+            "engMeaning": "I am looking forward the...",
+            "ptMeaning": "[Erro de Regência] Faltou a preposição 'to'.",
+            "diffReason": "<strong>Erro de Regência:</strong> O phrasal é 'look forward <strong>to</strong>'. Sem 'to', a frase fica incompleta e não é inglês natural."
+          }
+        ],
+        "feedback": {
+          "anchor": "🎯 <strong>PRECISÃO!</strong> 'I look forward to attending' é fórmula padrão de fechamento de e-mail profissional.",
+          "usageDetail": "Fórmula: look forward to + verbo-ING."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🚀 FASE 9 (1/2): MODO FAST DECODING - EMAIL DE ENTREVISTA",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "j.rivera@supplyco.com",
+        "emailSubject": "Contract Review",
+        "emailBody": "Dear Ms. Rivera,<br>I have attached the revised contract for your review.<br><br><span class=\"email-blank\">[ Selecione a resposta profissional instantânea ]</span><br><br>Best regards,<br>Paul Whitmore",
+        "context": "Você enviou um contrato revisado a uma parceira e quer encerrar o e-mail pedindo retorno de maneira educada.",
+        "question": "Qual frase encerra o e-mail com formalidade e gramática corretas?",
+        "formula": "I LOOK FORWARD TO HEARING / RECEIVING",
+        "options": [
+          {
+            "text": "I look forward to hearing your thoughts on the contract.",
+            "correct": true,
+            "engMeaning": "I look forward to hearing...",
+            "ptMeaning": "Aguardo seu retorno sobre o contrato."
+          },
+          {
+            "text": "I look forward to hear your thoughts on the contract.",
+            "correct": false,
+            "engMeaning": "I look forward to hear...",
+            "ptMeaning": "[Erro Gramatical] Faltou -ING.",
+            "diffReason": "<strong>Erro Gramatical:</strong> 'to' é preposição, logo o verbo seguinte exige <strong>-ING</strong>: 'hearing'."
+          },
+          {
+            "text": "I am waiting for hearing your thoughts on the contract.",
+            "correct": false,
+            "engMeaning": "I am waiting for hearing...",
+            "ptMeaning": "[Mistura de Estruturas] 'wait for' + hearing.",
+            "diffReason": "<strong>Estrutura Errada:</strong> 'Wait for' seguido de verbo-ING não é natural e perde o tom cordial; o chunk fixo é <strong>look forward to hearing</strong>."
+          }
+        ],
+        "feedback": {
+          "anchor": "🎯 <strong>EXCELENTE!</strong> 'I look forward to hearing' é o fecho clássico para pedir resposta com educação.",
+          "usageDetail": "Fórmula: look forward to + verbo-ING."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🚀 FASE 9 (1/2): MODO FAST DECODING - EMAIL DE ENTREVISTA",
+        "showBreakdown": false,
+        "showEmailMockup": true,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "emailTo": "admissions@westbridge.edu",
+        "emailSubject": "Open Day Visit",
+        "emailBody": "Dear Admissions Office,<br>I would like to confirm my visit to the campus next Wednesday.<br><br><span class=\"email-blank\">[ Selecione a resposta profissional instantânea ]</span><br><br>Yours faithfully,<br>Ana Souza",
+        "context": "Você é estudante estrangeira confirmando uma visita ao campus e quer terminar o e-mail com cordialidade.",
+        "question": "Qual opção demonstra expectativa de forma correta e formal?",
+        "formula": "I LOOK FORWARD TO VISITING / MEETING",
+        "options": [
+          {
+            "text": "I look forward to visiting your campus on Wednesday.",
+            "correct": true,
+            "engMeaning": "I look forward to visiting...",
+            "ptMeaning": "Aguardo com expectativa visitar o campus na quarta."
+          },
+          {
+            "text": "I look forward to visit your campus on Wednesday.",
+            "correct": false,
+            "engMeaning": "I look forward to visit...",
+            "ptMeaning": "[Erro Gramatical] Faltou -ING.",
+            "diffReason": "<strong>Erro Gramatical:</strong> Após a preposição 'to', use <strong>visiting</strong>, não o infinitivo 'visit'."
+          },
+          {
+            "text": "I'm anxious to visit forward your campus on Wednesday.",
+            "correct": false,
+            "engMeaning": "I'm anxious to visit forward...",
+            "ptMeaning": "[Tradução Literal/Palavras trocadas] Misturou anxious e forward.",
+            "diffReason": "<strong>Frase Montada Errada:</strong> 'Anxious' e 'forward' não se combinam assim; além disso 'anxious' em inglês tem conotação de preocupação."
+          }
+        ],
+        "feedback": {
+          "anchor": "🎯 <strong>PERFEITO!</strong> 'I look forward to visiting' une formalidade e gramática corretas.",
+          "usageDetail": "Fórmula: look forward to + verbo-ING."
+        }
+      }
+    ],
+    "17": [
+      {
+        "type": "choice",
+        "tag": "🚀 FASE 9 (2/2): MODO FAST DECODING - MENSAGEM DE FIM DE SEMANA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "chatSender": "💬 Jake (Amigo)",
+        "chatMessage": "Hey! Movie night at my place on Friday. Are you in?",
+        "context": "O Jake te chamou para uma noite de filmes na casa dele. Você quer aceitar com animação.",
+        "question": "Qual resposta em inglês mostra empolgação informal com precisão nativa?",
+        "formula": "INFORMAL EMPOLGADO ➔ I'M LOOKING FORWARD TO IT!",
+        "options": [
+          {
+            "text": "Definitely! I'm really looking forward to it!",
+            "correct": true,
+            "engMeaning": "I'm really looking forward to it!",
+            "ptMeaning": "Com certeza! Estou muito empolgado para essa noite!"
+          },
+          {
+            "text": "Definitely! I really look forward it!",
+            "correct": false,
+            "engMeaning": "I really look forward it!",
+            "ptMeaning": "[Erro de Regência] Faltou 'to'.",
+            "diffReason": "<strong>Incorreto:</strong> Falta a preposição <strong>to</strong> depois de 'forward'; é 'look forward <strong>to</strong> it'."
+          },
+          {
+            "text": "Definitely! I'm really looking forward to be there!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to be...",
+            "ptMeaning": "[Erro de Verbo] Faltou -ING.",
+            "diffReason": "<strong>Incorreto:</strong> Depois de 'to' preposição, use <strong>being</strong>, não 'be'."
+          }
+        ],
+        "feedback": {
+          "anchor": "🔥 <strong>PERFEITO!</strong> 'I'm looking forward to it' é natural, informal e funciona com pronome (it) ou verbo-ING."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🚀 FASE 9 (2/2): MODO FAST DECODING - MENSAGEM DE FIM DE SEMANA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "chatSender": "💬 Sophie (Colega de Curso)",
+        "chatMessage": "Are you excited about the field trip tomorrow?",
+        "context": "A Sophie perguntou se você está animado com o passeio da turma amanhã.",
+        "question": "Qual resposta em inglês expressa empolgação de forma natural?",
+        "formula": "INFORMAL EMPOLGADO ➔ I'M LOOKING FORWARD TO IT!",
+        "options": [
+          {
+            "text": "Totally! I'm looking forward to seeing the museum!",
+            "correct": true,
+            "engMeaning": "I'm looking forward to seeing...",
+            "ptMeaning": "Total! Mal posso esperar para ver o museu!"
+          },
+          {
+            "text": "Totally! I looking forward to seeing the museum!",
+            "correct": false,
+            "engMeaning": "I looking forward...",
+            "ptMeaning": "[Erro de Auxiliar] Faltou o 'am'.",
+            "diffReason": "<strong>Incorreto:</strong> Com o gerúndio 'looking' você precisa do verbo to be: <strong>I'm</strong> looking."
+          },
+          {
+            "text": "Totally! I'm looking forward to see the museum!",
+            "correct": false,
+            "engMeaning": "I'm looking forward to see...",
+            "ptMeaning": "[Erro de Verbo] Faltou -ING.",
+            "diffReason": "<strong>Incorreto:</strong> 'to' aqui é preposição; o verbo seguinte precisa de <strong>-ING</strong> (seeing)."
+          }
+        ],
+        "feedback": {
+          "anchor": "🔥 <strong>BOA!</strong> Auxiliar 'am' + looking + forward to + verbo-ING, no tom descontraído."
+        }
+      },
+      {
+        "type": "choice",
+        "tag": "🚀 FASE 9 (2/2): MODO FAST DECODING - MENSAGEM DE FIM DE SEMANA",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": true,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "chatSender": "💬 Ben (Amigo)",
+        "chatMessage": "So... the football game is tonight. You coming?",
+        "context": "O Ben chamou você para assistir ao jogo à noite e está esperando sua animação.",
+        "question": "Qual resposta em inglês soa empolgada e natural?",
+        "formula": "INFORMAL EMPOLGADO ➔ I'M LOOKING FORWARD TO IT!",
+        "options": [
+          {
+            "text": "Of course! I'm so looking forward to watching it with you guys!",
+            "correct": true,
+            "engMeaning": "I'm so looking forward to watching...",
+            "ptMeaning": "Claro! Mal posso esperar para assistir com vocês!"
+          },
+          {
+            "text": "Of course! I'm so looking forward for watching it with you guys!",
+            "correct": false,
+            "engMeaning": "looking forward for...",
+            "ptMeaning": "[Erro de Preposição] 'for' no lugar de 'to'.",
+            "diffReason": "<strong>Incorreto:</strong> A preposição obrigatória é <strong>to</strong>, não 'for'. 'Look forward for' não existe nesse sentido."
+          },
+          {
+            "text": "Of course! I'm so looking forward to watched it with you guys!",
+            "correct": false,
+            "engMeaning": "looking forward to watched...",
+            "ptMeaning": "[Erro de Forma Verbal] Passado no lugar de -ING.",
+            "diffReason": "<strong>Incorreto:</strong> Depois de 'to' preposição vem a forma <strong>-ING</strong> (watching), nunca o passado 'watched'."
+          }
+        ],
+        "feedback": {
+          "anchor": "🔥 <strong>ISSO AÍ!</strong> Informal e correto: 'I'm so looking forward to + verbo-ING'."
+        }
+      }
+    ],
+    "18": [
+      {
+        "type": "matching",
+        "tag": "🏆 FASE 10: MATCHING ENGINE DE DOMÍNIO COMPLETO (10 PARES)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "context": "Para concluir seu treinamento, associe cada expressão em inglês (à esquerda) à sua tradução e intenção correta em português (à direita). Clique em um item da esquerda e depois na sua correspondência à direita.",
+        "question": "Faça a ligação das 10 combinações:",
+        "formula": "DOMÍNIO COMPLETO: LOOK FORWARD TO (10/10 CONEXÕES)",
+        "pairs": [
+          {
+            "id": 1,
+            "eng": "1. I'm looking forward to seeing the new exhibit.",
+            "pt": "Estou ansioso para ver a nova exposição."
+          },
+          {
+            "id": 2,
+            "eng": "2. We look forward to welcoming you to our home.",
+            "pt": "Ficamos felizes em receber vocês em nossa casa."
+          },
+          {
+            "id": 3,
+            "eng": "3. She is looking forward to graduating next spring.",
+            "pt": "Ela mal pode esperar para se formar na primavera."
+          },
+          {
+            "id": 4,
+            "eng": "4. They looked forward to the final match for months.",
+            "pt": "Eles esperaram a final do campeonato por meses, empolgados."
+          },
+          {
+            "id": 5,
+            "eng": "5. Are you looking forward to meeting my family?",
+            "pt": "Você está animado para conhecer minha família?"
+          },
+          {
+            "id": 6,
+            "eng": "6. I look forward to your reply.",
+            "pt": "Aguardo a sua resposta."
+          },
+          {
+            "id": 7,
+            "eng": "7. He isn't looking forward to the long flight.",
+            "pt": "Ele não está nada animado com o voo longo."
+          },
+          {
+            "id": 8,
+            "eng": "8. We're really looking forward to cooking dinner together.",
+            "pt": "Estamos muito empolgados para preparar o jantar juntos."
+          },
+          {
+            "id": 9,
+            "eng": "9. Look forward to hearing the good news!",
+            "pt": "Fico no aguardo das boas notícias!"
+          },
+          {
+            "id": 10,
+            "eng": "10. My kids are looking forward to the summer camp.",
+            "pt": "Meus filhos mal veem a hora de ir para o acampamento de verão."
+          }
+        ],
+        "feedback": {
+          "anchor": "🏆 <strong>JORNADA CONCLUÍDA!</strong> Você ligou os 10 pares e provou que domina o uso de look forward to + -ING em vários contextos."
+        }
+      },
+      {
+        "type": "matching",
+        "tag": "🏆 FASE 10: MATCHING ENGINE DE DOMÍNIO COMPLETO (10 PARES)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "context": "Para concluir seu treinamento, associe cada expressão em inglês (à esquerda) à sua tradução e intenção correta em português (à direita). Clique em um item da esquerda e depois na sua correspondência à direita.",
+        "question": "Faça a ligação das 10 combinações:",
+        "formula": "DOMÍNIO COMPLETO: LOOK FORWARD TO (10/10 CONEXÕES)",
+        "pairs": [
+          {
+            "id": 1,
+            "eng": "1. I'm looking forward to starting my internship.",
+            "pt": "Estou animado para começar o estágio."
+          },
+          {
+            "id": 2,
+            "eng": "2. We look forward to seeing you at the ceremony.",
+            "pt": "Aguardamos sua presença na cerimônia."
+          },
+          {
+            "id": 3,
+            "eng": "3. She looks forward to her weekly yoga class.",
+            "pt": "Ela espera com prazer sua aula semanal de ioga."
+          },
+          {
+            "id": 4,
+            "eng": "4. They are looking forward to buying their first car.",
+            "pt": "Eles estão ansiosos para comprar o primeiro carro."
+          },
+          {
+            "id": 5,
+            "eng": "5. I looked forward to the call all morning.",
+            "pt": "Passei a manhã toda esperando a ligação, ansioso."
+          },
+          {
+            "id": 6,
+            "eng": "6. Are you looking forward to the long weekend?",
+            "pt": "Você está empolgado para o feriadão?"
+          },
+          {
+            "id": 7,
+            "eng": "7. He wasn't looking forward to giving the speech.",
+            "pt": "Ele não estava nada animado para fazer o discurso."
+          },
+          {
+            "id": 8,
+            "eng": "8. We look forward to discussing the details with you.",
+            "pt": "Esperamos conversar sobre os detalhes com você."
+          },
+          {
+            "id": 9,
+            "eng": "9. I'm really looking forward to trying the local food.",
+            "pt": "Mal posso esperar para experimentar a comida local."
+          },
+          {
+            "id": 10,
+            "eng": "10. Looking forward to catching up with you soon!",
+            "pt": "Mal posso esperar para colocar o papo em dia com você!"
+          }
+        ],
+        "feedback": {
+          "anchor": "🏆 <strong>DOMÍNIO COMPLETO!</strong> Todas as 10 conexões feitas: você reconhece a estrutura em diferentes tempos, pessoas e registros."
+        }
+      },
+      {
+        "type": "matching",
+        "tag": "🏆 FASE 10: MATCHING ENGINE DE DOMÍNIO COMPLETO (10 PARES)",
+        "showBreakdown": false,
+        "showEmailMockup": false,
+        "showChat": false,
+        "showThoughtBubble": false,
+        "showTimeline": false,
+        "isResponseBuilder": false,
+        "context": "Para concluir seu treinamento, associe cada expressão em inglês (à esquerda) à sua tradução e intenção correta em português (à direita). Clique em um item da esquerda e depois na sua correspondência à direita.",
+        "question": "Faça a ligação das 10 combinações:",
+        "formula": "DOMÍNIO COMPLETO: LOOK FORWARD TO (10/10 CONEXÕES)",
+        "pairs": [
+          {
+            "id": 1,
+            "eng": "1. I'm looking forward to learning how to surf.",
+            "pt": "Estou empolgado para aprender a surfar."
+          },
+          {
+            "id": 2,
+            "eng": "2. We look forward to working with your team.",
+            "pt": "Esperamos trabalhar com a sua equipe."
+          },
+          {
+            "id": 3,
+            "eng": "3. She's looking forward to reading the new novel.",
+            "pt": "Ela está ansiosa para ler o novo romance."
+          },
+          {
+            "id": 4,
+            "eng": "4. They look forward to the holidays every year.",
+            "pt": "Eles esperam ansiosamente pelas festas de fim de ano."
+          },
+          {
+            "id": 5,
+            "eng": "5. I was looking forward to resting after the exam.",
+            "pt": "Eu estava ansioso para descansar depois da prova."
+          },
+          {
+            "id": 6,
+            "eng": "6. Is he looking forward to becoming a dad?",
+            "pt": "Ele está animado para virar pai?"
+          },
+          {
+            "id": 7,
+            "eng": "7. We weren't looking forward to waiting in line.",
+            "pt": "Não estávamos nada animados para ficar na fila."
+          },
+          {
+            "id": 8,
+            "eng": "8. I look forward to receiving your invoice.",
+            "pt": "Fico no aguardo do recebimento da sua fatura."
+          },
+          {
+            "id": 9,
+            "eng": "9. My sister is looking forward to the wedding.",
+            "pt": "Minha irmã está contando os dias para o casamento."
+          },
+          {
+            "id": 10,
+            "eng": "10. Can't wait? I'm looking forward to it too!",
+            "pt": "Não vê a hora? Eu também estou ansioso por isso!"
+          }
+        ],
+        "feedback": {
+          "anchor": "🏆 <strong>MISSÃO CUMPRIDA!</strong> Você domina a expressão do informal ao formal, do presente ao passado."
         }
       }
     ]
