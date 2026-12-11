@@ -192,784 +192,957 @@
             { icon: '⏩', word: 'FORWARD', meaning: 'Para a frente (rumo ao futuro)' },
             { icon: '🎯', word: 'TO', meaning: 'Em direção a algo/alguém' },
           ],
+          beforeAfter: [0, 9], // Fase 1 (início) × Fase 10 (fim): o resumo compara as duas
           phases: [
-{
-            type: 'choice',
-            tag: "👁️ FASE 1: RECONHECIMENTO EMOCIONAL",
-            imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
-            showBreakdown: false,
-            showEmailMockup: false,
-            showChat: false,
-            showThoughtBubble: false,
-            showTimeline: false,
-            isResponseBuilder: false,
-            context: "Às vezes, quando aguardamos um resultado iminente, o coração palpita mais forte e o corpo entra em alerta positivo. Não é medo, mas a expectativa eletrizante do que está por vir.",
-            question: "Qual estado mental traduz com precisão essa expectativa misturada com ansiedade positiva?",
-            formula: "ANXIOUSLY / ANXIOUS (Expectativa Eletrizante)",
-            options: [
-                { 
-                    text: "Anxiously (Ansioso / Com expectativa)", 
-                    correct: true,
-                    engMeaning: "To wait anxiously for an upcoming opportunity.",
-                    ptMeaning: "Esperar com ansiedade positiva e forte expectativa por algo desejado."
-                },
-                { 
-                    text: "Angry (Irritado / Raiva)", 
-                    correct: false,
-                    engMeaning: "Angry implies hostility.",
-                    ptMeaning: "Expressa raiva ou irritação, o que bloqueia o foco no futuro.",
-                    diffReason: "<strong>Diferença Chave:</strong> 'Angry' é raiva. 'Anxiously' projeta sua energia para frente, aguardando um evento futuro."
-                },
-                { 
-                    text: "Confused (Confuso / Indeciso)", 
-                    correct: false,
-                    engMeaning: "Confused implies lack of understanding.",
-                    ptMeaning: "Falta de clareza mental sobre o presente.",
-                    diffReason: "<strong>Diferença Chave:</strong> 'Confused' é dúvida. 'Anxiously' é o corpo em prontidão total aguardando o futuro."
+            {
+              "type": "investigate",
+              "tag": "🔎 FASE 1: CONTEXT INVESTIGATION",
+              "pickCount": 2,
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Dani",
+              "chatMessage": "Okay, the results come out at 6 and I keep checking my phone. Sam, please forward me the link when it's up. Honestly, I'm looking forward to finding out, even if I'm a little nervous. I've been counting down the days since March.",
+              "context": "Leia a cena em inglês, sem traduzir tudo. Há 5 pistas, mas só 2 se conectam: uma mostra a expressão e a outra confirma o que ela quer dizer. Cuidado: palavras parecidas podem enganar.",
+              "question": "Marque as 2 pistas que se conectam e provam que a pessoa espera algo com vontade.",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "options": [
+                {
+                  "text": "looking forward to finding out",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Esperar com vontade para descobrir."
                 },
                 {
-                    text: "Bored (Entediado / Desinteressado)",
-                    correct: false,
-                    engMeaning: "Bored implies lack of interest.",
-                    ptMeaning: "Sensação de tédio ou desinteresse completo.",
-                    diffReason: "<strong>Diferença Chave:</strong> 'Bored' indica falta de interesse, o oposto absoluto da energia de expectativa."
-                }
-            ],
-            feedback: {
-                anchor: 'Perfeita percepção! <strong>"To wait anxiously" means to await something with eager anticipation</strong>. Descreve o estado de prontidão eletrizante em direção ao futuro.'
-            }
-        },
-{
-            type: 'blocks',
-            tag: "🧱 FASE 2: MONTAGEM DA EXPRESSÃO DE EXPECTATIVA",
-            showBreakdown: true,
-            showEmailMockup: false,
-            showChat: false,
-            showThoughtBubble: false,
-            showTimeline: false,
-            isResponseBuilder: false,
-            context: "Em inglês, transformamos essa energia na estrutura 'Look forward to' — olhar para a frente em direção ao futuro positivo.",
-            question: "Utilizando os 3 pilares conceituais exibidos acima, monte os blocos na ordem exata:",
-            targetBlocks: ["Look", "forward", "to"],
-            availableBlocks: ["forward", "Look", "backward", "to", "for", "out", "at"],
-            formula: "LOOK (Olhar) + FORWARD (Em frente) + TO (Para)",
-            feedback: {
-                anchor: 'Excelente! Você conectou a intenção visual à estrutura real: <strong>LOOK FORWARD TO</strong>.'
-            }
-        },
-{
-                type: 'choice',
-                tag: "✉️ FASE 3 (1/3): PROPOSTA EM GRUPO (COLETIVO VS PESSOAL)",
-                showBreakdown: false,
-                showEmailMockup: true,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: false,
-                isResponseBuilder: false,
-                emailTo: "team@globalcommunity.com",
-                emailSubject: "Upcoming Collaborative Project",
-                emailBody: "Hi everyone,<br>We have reviewed all the ideas for our upcoming group project.<br><br><span class=\"email-blank\">[ Escolha a melhor declaração ]</span><br><br>Best,<br>Project Team",
-                context: "Você está combinando um projeto em grupo em nome de toda a sua equipe para alinhar os próximos passos.",
-                question: "Qual opção alinha perfeitamente a representação de grupo (We) e a regência correta (to + -ing)?",
-                formula: "WE LOOK FORWARD TO + VERBO(-ING)",
-                options: [
-                    {
-                        text: "We look forward to finalizing the project.",
-                        correct: true,
-                        engMeaning: "We look forward to finalizing...",
-                        ptMeaning: "Aguardamos / Ficamos no aguardo de finalizar o projeto. (Grupo + regência correta)"
-                    },
-                    {
-                        text: "I look forward to finalizing the project.",
-                        correct: false,
-                        engMeaning: "I look forward to finalizing...",
-                        ptMeaning: "Uso do pronome singular 'I' em mensagem do grupo.",
-                        diffReason: "<strong>SUBÓTIMO:</strong> Usar 'I' em mensagens de equipe individualiza algo do grupo. O tom natural de equipe é usar <strong>'We'</strong>."
-                    },
-                    {
-                        text: "We look forward to finalize the project.",
-                        correct: false,
-                        engMeaning: "We look forward to finalize...",
-                        ptMeaning: "[Erro de Regência] Infinitivo 'finalize' sem -ING.",
-                        diffReason: "<strong>INCORRETO:</strong> Erro de regência. A preposição 'to' nesta estrutura exige obrigatoriamente o verbo no gerúndio: <strong>finalizing</strong>."
-                    },
-                    {
-                        text: "We look forward for finalizing the project.",
-                        correct: false,
-                        engMeaning: "We look forward for finalizing...",
-                        ptMeaning: "[Erro de Preposição] Troca de TO por FOR.",
-                        diffReason: "<strong>INCORRETO:</strong> A regência fixa da expressão é <strong>LOOK FORWARD TO</strong>, e nunca 'for'."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>CORRETO:</strong> Uso preciso do pronome <em>"We"</em> para falar pelo grupo combinado com a regência perfeita (to + -ing).'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "✉️ FASE 3 (2/3): RECORRÊNCIA E TERCEIRA PESSOA (CARLOS)",
-                showBreakdown: false,
-                showEmailMockup: true,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: false,
-                isResponseBuilder: false,
-                emailTo: "manager@company.com",
-                emailSubject: "New Team Member Update",
-                emailBody: "Dear Manager,<br>Carlos is eager to begin working with us on Monday.<br><br><span class=\"email-blank\">[ Escolha a frase com flexão gramatical correta ]</span><br><br>Regards,<br>HR Team",
-                context: "Você está reportando a expectativa de um colega (Carlos - 3ª pessoa do singular) ao seu gerente.",
-                question: "Qual frase aplica a flexão de 3ª pessoa do singular (He/Carlos) de forma 100% precisa?",
-                formula: "CARLOS (HE) LOOKS FORWARD TO + VERBO(-ING)",
-                options: [
-                    {
-                        text: "Carlos looks forward to meeting the team.",
-                        correct: true,
-                        engMeaning: "Carlos looks forward to meeting...",
-                        ptMeaning: "Carlos está com expectativa encontrar a equipe. (Flexão correta do 's' + meeting)"
-                    },
-                    {
-                        text: "Carlos look forward to meeting the team.",
-                        correct: false,
-                        engMeaning: "Carlos look forward to...",
-                        ptMeaning: "[Erro Gramatical] Omite o '-s' na 3ª pessoa do singular.",
-                        diffReason: "<strong>INCORRETO:</strong> Com 3ª pessoa do singular (He/She/Carlos), a terminação '-s' é inegociável: o correto é <strong>looks forward to...</strong>."
-                    },
-                    {
-                        text: "Carlos looks forward to meet the team.",
-                        correct: false,
-                        engMeaning: "Carlos looks forward to meet...",
-                        ptMeaning: "[Erro de Verbo] Usa o infinitivo 'meet' sem -ING.",
-                        diffReason: "<strong>INCORRETO:</strong> A estrutura exige <strong>looks forward to meeting</strong>."
-                    },
-                    {
-                        text: "Carlos is seeing the hour to meet the team.",
-                        correct: false,
-                        engMeaning: "Carlos is seeing the hour...",
-                        ptMeaning: "[Tradução Literal] Erro de 'não vê a hora'.",
-                        diffReason: "<strong>INCORRETO:</strong> Não existe 'seeing the hour' em inglês."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>CORRETO:</strong> Flexão de 3ª pessoa mantida (<em>"looks"</em>) e regência verbal correta com o gerúndio (<em>"meeting"</em>).',
-                    usageDetail: 'Manter a concordância no singular (He/She/It + <strong>looks</strong>) garante a correção gramatical em qualquer frase.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "✉️ FASE 3 (3/3): METAS PESSOAIS & MENTORIA (1:1 COM MENTOR)",
-                showBreakdown: false,
-                showEmailMockup: true,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: false,
-                isResponseBuilder: false,
-                emailTo: "mentor@community.org",
-                emailSubject: "Mentorship Session Preparation",
-                emailBody: "Hi Mentor,<br>I have prepared my questions for our 1:1 session tomorrow.<br><br><span class=\"email-blank\">[ Escolha a frase individual correta ]</span><br><br>Best,<br>Student",
-                context: "Você está escrevendo para seu mentor individual para confirmar a reunião sobre suas metas pessoais.",
-                question: "Qual opção transmite seu entusiasmo pessoal de forma direta e gramaticalmente impecável?",
-                formula: "I LOOK FORWARD TO + VERBO(-ING)",
-                options: [
-                    {
-                        text: "I look forward to discussing my goals.",
-                        correct: true,
-                        engMeaning: "I look forward to discussing my goals.",
-                        ptMeaning: "Estou no aguardo / ansioso para discutir minhas metas."
-                    },
-                    {
-                        text: "We look forward to discussing my goals.",
-                        correct: false,
-                        engMeaning: "We look forward to discussing...",
-                        ptMeaning: "[Conflito de Pronome] Uso de 'We' em reunião individual.",
-                        diffReason: "<strong>INCORRETO:</strong> Em uma conversa individual (1:1) sobre suas metas, use o pronome <strong>I</strong>."
-                    },
-                    {
-                        text: "I look forward to discuss my goals.",
-                        correct: false,
-                        engMeaning: "I look forward to discuss...",
-                        ptMeaning: "[Erro de Regência] Infinitivo 'discuss' sem -ING.",
-                        diffReason: "<strong>INCORRETO:</strong> Falha de regência. A estrutura exige o gerúndio: <strong>discussing</strong>."
-                    },
-                    {
-                        text: "I look forward for discussing my goals.",
-                        correct: false,
-                        engMeaning: "I look forward for...",
-                        ptMeaning: "[Erro de Preposição] Troca de TO por FOR.",
-                        diffReason: "<strong>INCORRETO:</strong> A preposição correta é sempre <strong>TO</strong>."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>CORRETO:</strong> Uso preciso da 1ª pessoa do singular (<em>"I"</em>) para transmitir seu interesse direto e pessoal sobre suas metas.',
-                    usageDetail: 'Usar <strong>I</strong> em conversas individuais deixa sua intenção clara e direta.'
-                }
-            },
-{
-            type: 'choice',
-            tag: "⚡ FASE 4: RESPONSE BUILDER (REAÇÃO EM TEMPO REAL)",
-            showBreakdown: false,
-            showEmailMockup: false,
-            showChat: true,
-            showThoughtBubble: false,
-            showTimeline: false,
-            isResponseBuilder: true,
-            chatSender: "💬 recruiter@techcorp.com",
-            chatMessage: "Hi! We've scheduled your interview for tomorrow at 10 AM.",
-            context: "O recrutador enviou o horário da entrevista. Você precisa responder em menos de 5 segundos para demonstrar prontidão profissional.",
-            question: "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
-            formula: "I LOOK FORWARD TO + MEETING / SPEAKING",
-            options: [
-                {
-                    text: "I look forward to speaking with you tomorrow.",
-                    correct: true,
-                    engMeaning: "I look forward to speaking...",
-                    ptMeaning: "Fico no aguardo de falar com você amanhã."
+                  "text": "counting down the days since March",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Contando os dias desde março."
                 },
                 {
-                    text: "I look forward to speak with you tomorrow.",
-                    correct: false,
-                    engMeaning: "I look forward to speak...",
-                    ptMeaning: "Faltou -ING no verbo speak.",
-                    diffReason: "<strong>Erro de Velocidade e Regência:</strong> Lembre-se: 'to' + verbo com <strong>-ING</strong>!"
+                  "text": "forward me the link",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Me encaminhe o link.",
+                  "diffReason": "<strong>PEGADINHA DA PALAVRA.</strong> Aqui <i>forward</i> é verbo (encaminhar). Repete a palavra, mas não tem relação com esperar algo.",
+                  "errType": "pegadinha"
                 },
                 {
-                    text: "I'm looking forward to speak with you.",
-                    correct: false,
-                    engMeaning: "I'm looking forward to speak...",
-                    ptMeaning: "Faltou -ING no verbo speak.",
-                    diffReason: "<strong>Incompleto:</strong> Faltou aplicar o gerúndio (speaking)."
+                  "text": "I keep checking my phone",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Continuo olhando o celular.",
+                  "diffReason": "<strong>É só um comportamento.</strong> Quem está com medo também fica olhando o celular; sozinho, isso não prova que ela espera com vontade.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "a little nervous",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Um pouco nervosa.",
+                  "diffReason": "<strong>É outro sentimento.</strong> O nervosismo convive com a expectativa, mas não é a expressão nem prova que ela quer saber.",
+                  "errType": "sentido"
                 }
-            ],
-            feedback: {
-                anchor: '⚡ <strong>EXCELENTE VELOCIDADE DE REAÇÃO!</strong> Resposta pronta e automática sem hesitação.',
-                usageDetail: 'Sob pressão de tempo, automatizar <em>"look forward to + -ING"</em> evita erros comuns de hesitação em e-mails e chats corporativos.'
+              ],
+              "feedback": {
+                "anchor": "As duas pistas se conectam: <strong>looking forward to finding out</strong> é a expressão e <strong>counting down the days</strong> confirma o sentido, porque quem conta os dias espera com vontade. Em \"forward me the link\", <i>forward</i> é outro verbo (encaminhar).",
+                "usageDetail": "Depois de <b>to</b> vem substantivo ou verbo com <b>-ing</b>: looking forward to <b>finding</b> out. Se vier verbo sem -ing, a frase fica errada."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🎯 FASE 2: SÓ UMA ENCAIXA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Hana · equipe",
+              "chatMessage": "Are you coming to the team dinner on Friday?",
+              "context": "Intenção: dizer que sim, com entusiasmo sincero e tom caloroso. Várias respostas parecem corretas, mas só uma combina com essa intenção.",
+              "question": "Qual resposta combina com a intenção?",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "options": [
+                {
+                  "text": "Definitely! I'm looking forward to it.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Com certeza! Estou esperando com vontade."
+                },
+                {
+                  "text": "Yes. I'm waiting for it.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Sim. Estou aguardando.",
+                  "diffReason": "<strong>FUNCIONA, MAS NÃO É A MELHOR.</strong> <i>Wait for</i> é só aguardar, sem emoção. Soa seco para quem quer mostrar entusiasmo.",
+                  "errType": "quase"
+                },
+                {
+                  "text": "Yes. I'm expecting it.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Sim. Estou prevendo isso.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> <i>Expect</i> é achar que algo vai acontecer, sem vontade nem animação.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "Yes. I'm anxious about it.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Sim. Estou ansiosa com isso.",
+                  "diffReason": "<strong>ARMADILHA DA ANSIEDADE.</strong> Em inglês, <i>anxious about</i> é preocupação, o oposto de entusiasmo.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "A intenção era <strong>entusiasmo sincero</strong>: só <strong>looking forward to</strong> carrega vontade. Wait for = aguardar, expect = prever, anxious about = preocupação.",
+                "usageDetail": "Depois de <b>to</b> vem substantivo ou verbo com <b>-ing</b>: looking forward to <b>finding</b> out. Se vier verbo sem -ing, a frase fica errada."
+              }
+            },
+            {
+              "type": "transfer",
+              "tag": "🌍 FASE 3: MESMA EXPRESSÃO, OUTRO LUGAR",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Veja a expressão na situação 1. Depois ela reaparece em ambientes bem diferentes: a forma pode mudar um pouco, mas a expressão continua a mesma.",
+              "question": "Para cada nova situação, escolha o que a expressão quer dizer ali.",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "learn": {
+                "env": "🤝 Pessoal · amigos",
+                "sentence": "I'm looking forward to seeing you.",
+                "expr": "looking forward to",
+                "situation": "Uma pessoa está ansiosa, no bom sentido, para encontrar um amigo."
+              },
+              "steps": [
+                {
+                  "env": "🏢 Profissional",
+                  "sentence": "We look forward to working with your company.",
+                  "expr": "look forward to",
+                  "situation": "Uma empresa escreve a um possível parceiro de negócios.",
+                  "options": [
+                    {
+                      "text": "Espera com vontade a parceria, em tom educado e profissional",
+                      "correct": true,
+                      "engMeaning": "",
+                      "ptMeaning": ""
+                    },
+                    {
+                      "text": "Olha para a frente, na direção da empresa",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Ninguém olha para a frente de verdade: o bloco inteiro virou \"esperar com vontade\".",
+                      "errType": "literal"
+                    },
+                    {
+                      "text": "Tem receio de trabalhar com a empresa",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO OPOSTO.</strong> O clima da situação é positivo; receio seria <i>dreading</i> ou <i>worried about</i>.",
+                      "errType": "sentido"
+                    },
+                    {
+                      "text": "Só prevê que vai trabalhar com a empresa",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Isso seria <i>expect</i> ou <i>wait for</i>, sem a vontade que a expressão carrega.",
+                      "errType": "sentido"
+                    }
+                  ]
+                },
+                {
+                  "env": "🎓 Pessoal · conquista",
+                  "sentence": "She's looking forward to her graduation.",
+                  "expr": "looking forward to",
+                  "situation": "Uma família comenta a formatura da filha.",
+                  "options": [
+                    {
+                      "text": "Espera com vontade pela formatura, algo pessoal e importante",
+                      "correct": true,
+                      "engMeaning": "",
+                      "ptMeaning": ""
+                    },
+                    {
+                      "text": "Olha para a frente da sala durante a formatura",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Ninguém olha para a frente de verdade: o bloco inteiro virou \"esperar com vontade\".",
+                      "errType": "literal"
+                    },
+                    {
+                      "text": "Tem medo de se formar",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO OPOSTO.</strong> O clima da situação é positivo; receio seria <i>dreading</i> ou <i>worried about</i>.",
+                      "errType": "sentido"
+                    },
+                    {
+                      "text": "Só acha que a formatura vai acontecer",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Isso seria <i>expect</i> ou <i>wait for</i>, sem a vontade que a expressão carrega.",
+                      "errType": "sentido"
+                    }
+                  ]
+                }
+              ],
+              "feedback": {
+                "anchor": "Mesma expressão em 3 lugares: entre amigos, num e-mail de empresa e numa conquista pessoal. A forma mudou (<b>looking</b>, <b>look</b>, <b>'s looking</b>), o sentido de esperar com vontade ficou.",
+                "usageDetail": "O núcleo é sempre <b>look forward to</b>; muda só a forma (look / looks / 's looking). Depois de <b>to</b>, substantivo ou verbo com <b>-ing</b>."
+              }
+            },
+            {
+              "type": "detective",
+              "tag": "🕵️ FASE 4: DETETIVE DO SIGNIFICADO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios.",
+              "question": "Resolva um desafio por vez. Cada resposta traz o raciocínio e o porquê das outras opções.",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE (EXPECTATIVA POSITIVA)",
+              "passRate": 0.8,
+              "blocks": [
+                {
+                  "id": "b1",
+                  "title": "IDENTIFIQUE O SENTIMENTO",
+                  "goal": "Identifique o sentimento ou a atitude da fala."
+                },
+                {
+                  "id": "b2",
+                  "title": "INVESTIGUE O CONTEXTO",
+                  "goal": "Use as pistas da situação para interpretar a expressão."
+                },
+                {
+                  "id": "b3",
+                  "title": "DIFERENCIE OS SIGNIFICADOS",
+                  "goal": "Compare a expressão com ideias parecidas, mas diferentes."
+                },
+                {
+                  "id": "b4",
+                  "title": "ENCONTRE A PISTA",
+                  "goal": "Escolha o trecho que justifica a interpretação."
+                },
+                {
+                  "id": "b5",
+                  "title": "DESAFIO DE INTERPRETAÇÃO",
+                  "goal": "Interprete uma situação mais longa, sem dica explícita."
+                }
+              ],
+              "challenges": [
+                {
+                  "block": "b1",
+                  "id": "lf-01",
+                  "title": "AS FÉRIAS DE ALICE",
+                  "level": 1,
+                  "tags": [
+                    "viagem"
+                  ],
+                  "situation": "Alice está conversando com uma amiga sobre suas próximas férias.",
+                  "lines": [
+                    {
+                      "who": "Alice",
+                      "text": "I can't wait for my vacation. I'm really looking forward to it!"
+                    }
+                  ],
+                  "question": "O que Alice está expressando?",
+                  "options": [
+                    {
+                      "text": "Ela está preocupada com as férias.",
+                      "correct": false,
+                      "why": "A frase não apresenta sinais de preocupação."
+                    },
+                    {
+                      "text": "Ela está animada e espera pelas férias com entusiasmo.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela não tem interesse nas férias.",
+                      "correct": false,
+                      "why": "\"I can't wait\" indica justamente o contrário de desinteresse."
+                    },
+                    {
+                      "text": "Ela está arrependida de ter planejado a viagem.",
+                      "correct": false,
+                      "why": "Não há nenhuma pista de arrependimento."
+                    }
+                  ],
+                  "feedback": "Muito bem! Alice demonstra expectativa positiva. A expressão \"I can't wait\" reforça que ela está empolgada, e \"I'm really looking forward to it\" mostra que ela espera pelas férias com prazer.",
+                  "skill": "Reconhecer expectativa positiva por meio de pistas contextuais."
+                },
+                {
+                  "block": "b1",
+                  "id": "lf-02",
+                  "title": "O PRIMEIRO DIA",
+                  "level": 1,
+                  "tags": [
+                    "escola",
+                    "família"
+                  ],
+                  "situation": "Marina acabou de ser aceita em um curso de desenho. Ela conta a novidade ao irmão.",
+                  "lines": [
+                    {
+                      "who": "Marina",
+                      "text": "My art classes start next Monday. I'm looking forward to learning new techniques!"
+                    }
+                  ],
+                  "question": "Qual é a melhor interpretação da fala de Marina?",
+                  "options": [
+                    {
+                      "text": "Ela está receosa de começar o curso.",
+                      "correct": false,
+                      "why": "Não há indicação de medo ou preocupação."
+                    },
+                    {
+                      "text": "Ela gostaria de cancelar as aulas.",
+                      "correct": false,
+                      "why": "Ela fala sobre o que espera aprender, não sobre cancelar."
+                    },
+                    {
+                      "text": "Ela está contente com a possibilidade de aprender coisas novas.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela já terminou o curso e está relembrando as aulas.",
+                      "correct": false,
+                      "why": "\"Start next Monday\" indica que as aulas ainda vão começar."
+                    }
+                  ],
+                  "feedback": "Correto! Marina demonstra uma expectativa positiva em relação ao aprendizado. A pista principal é \"learning new techniques\", que revela o que ela espera fazer com entusiasmo.",
+                  "skill": "Relacionar a expressão ao acontecimento esperado."
+                },
+                {
+                  "block": "b2",
+                  "id": "lf-03",
+                  "title": "A ENTREVISTA",
+                  "level": 2,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "Daniel tem uma entrevista de emprego amanhã. Ele está conversando com um amigo.",
+                  "lines": [
+                    {
+                      "who": "Daniel",
+                      "text": "I'm anxious about my job interview tomorrow. I hope everything goes well."
+                    }
+                  ],
+                  "question": "O que a palavra \"anxious\" indica principalmente nesta situação?",
+                  "options": [
+                    {
+                      "text": "Uma preocupação ou apreensão com a entrevista.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Uma certeza de que a entrevista será divertida.",
+                      "correct": false,
+                      "why": "A frase não fala de diversão."
+                    },
+                    {
+                      "text": "Uma falta completa de interesse na entrevista.",
+                      "correct": false,
+                      "why": "Daniel demonstra interesse no resultado."
+                    },
+                    {
+                      "text": "Uma expectativa positiva e tranquila, sem qualquer preocupação.",
+                      "correct": false,
+                      "why": "\"I hope everything goes well\" e o contexto da entrevista sugerem preocupação."
+                    }
+                  ],
+                  "feedback": "Isso mesmo. Neste contexto, \"anxious about\" indica preocupação ou apreensão. É importante observar que \"anxious\" pode ter nuances diferentes em outros contextos. Não significa sempre uma condição clínica nem é sinônimo automático de \"looking forward to\".",
+                  "skill": "Perceber que palavras próximas podem expressar atitudes diferentes dependendo do contexto."
+                },
+                {
+                  "block": "b2",
+                  "id": "lf-04",
+                  "title": "UMA REAÇÃO NEUTRA",
+                  "level": 2,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "Dois colegas conversam sobre uma reunião que acontecerá no dia seguinte.",
+                  "lines": [
+                    {
+                      "who": "Colega 1",
+                      "text": "Are you excited about tomorrow's meeting?"
+                    },
+                    {
+                      "who": "Colega 2",
+                      "text": "Not really. It's just another regular meeting."
+                    }
+                  ],
+                  "question": "Qual interpretação combina melhor com a resposta do segundo colega?",
+                  "options": [
+                    {
+                      "text": "Ele está extremamente empolgado.",
+                      "correct": false,
+                      "why": "A resposta nega que ele esteja empolgado."
+                    },
+                    {
+                      "text": "Ele está com medo da reunião.",
+                      "correct": false,
+                      "why": "Não há indicação de medo."
+                    },
+                    {
+                      "text": "Ele demonstra uma atitude neutra, sem expectativa especial.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele está ansioso para que a reunião comece imediatamente.",
+                      "correct": false,
+                      "why": "Não há indicação de que ele esteja esperando ansiosamente pelo início."
+                    }
+                  ],
+                  "feedback": "Correto! \"Not really\" e \"just another regular meeting\" são pistas de que a reunião não desperta entusiasmo especial nele.",
+                  "skill": "Identificar indiferença ou neutralidade sem confundi-las com expectativa positiva."
+                },
+                {
+                  "block": "b3",
+                  "id": "lf-05",
+                  "title": "QUAL FRASE MOSTRA EXPECTATIVA POSITIVA?",
+                  "level": 1,
+                  "tags": [
+                    "lazer"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Em qual alternativa a pessoa demonstra claramente que espera algo com entusiasmo?",
+                  "options": [
+                    {
+                      "text": "\"I'm worried about the test tomorrow.\"",
+                      "correct": false,
+                      "why": "Expressa preocupação."
+                    },
+                    {
+                      "text": "\"I'm looking forward to the concert this weekend.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I don't care about the concert.\"",
+                      "correct": false,
+                      "why": "Expressa falta de interesse."
+                    },
+                    {
+                      "text": "\"I'm afraid the concert will be canceled.\"",
+                      "correct": false,
+                      "why": "Expressa receio de que algo aconteça."
+                    }
+                  ],
+                  "feedback": "Muito bem! A alternativa B apresenta \"looking forward to\" em um contexto de expectativa positiva.",
+                  "skill": "Distinguir expectativa positiva, preocupação, indiferença e medo."
+                },
+                {
+                  "block": "b3",
+                  "id": "lf-06",
+                  "title": "ESCOLHA A MELHOR INTERPRETAÇÃO",
+                  "level": 2,
+                  "tags": [
+                    "lazer"
+                  ],
+                  "situation": "Sofia comprou ingressos para um espetáculo que deseja assistir há meses.",
+                  "lines": [
+                    {
+                      "who": "Sofia",
+                      "text": "I've wanted to see this show for a long time. I'm really looking forward to Saturday!"
+                    }
+                  ],
+                  "question": "Qual pista reforça a expectativa positiva de Sofia?",
+                  "options": [
+                    {
+                      "text": "Ela deseja ver o espetáculo há muito tempo.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela não sabe quando será o espetáculo.",
+                      "correct": false,
+                      "why": "Ela cita \"Saturday\": a data é conhecida."
+                    },
+                    {
+                      "text": "Ela está tentando devolver os ingressos.",
+                      "correct": false,
+                      "why": "Ela comprou os ingressos porque quer ver o espetáculo."
+                    },
+                    {
+                      "text": "Ela não gosta de apresentações.",
+                      "correct": false,
+                      "why": "Ela diz que quer ver este show há muito tempo."
+                    }
+                  ],
+                  "feedback": "Correto! O desejo antigo de assistir ao espetáculo, combinado com \"I'm really looking forward to Saturday\", mostra que Sofia espera o evento com entusiasmo.",
+                  "skill": "Usar mais de uma pista para construir uma interpretação."
+                },
+                {
+                  "block": "b4",
+                  "id": "lf-07",
+                  "title": "O TRECHO REVELADOR",
+                  "level": 2,
+                  "tags": [
+                    "viagem",
+                    "amigos"
+                  ],
+                  "situation": "Leo está falando sobre uma viagem que fará com os amigos.",
+                  "lines": [
+                    {
+                      "who": "Leo",
+                      "text": "We've planned this trip for months. I'm looking forward to exploring the city and trying its food."
+                    }
+                  ],
+                  "question": "Qual trecho é a pista mais forte de que Leo está animado com a viagem?",
+                  "options": [
+                    {
+                      "text": "\"We've planned this trip for months.\"",
+                      "correct": false,
+                      "why": "É um fato sobre o planejamento: mostra preparo, mas não diz o que ele sente."
+                    },
+                    {
+                      "text": "\"I'm looking forward to exploring the city and trying its food.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"the city\"",
+                      "correct": false,
+                      "why": "É só o lugar; sozinho, não mostra sentimento."
+                    },
+                    {
+                      "text": "\"its food\"",
+                      "correct": false,
+                      "why": "É só um detalhe do que ele vai fazer; sozinho, não mostra sentimento."
+                    }
+                  ],
+                  "feedback": "Isso mesmo! O trecho B contém diretamente a expressão que indica expectativa positiva. O restante da frase também mostra atividades que Leo espera realizar.",
+                  "skill": "Localizar evidências textuais que sustentam uma interpretação."
+                },
+                {
+                  "block": "b4",
+                  "id": "lf-08",
+                  "title": "A PISTA ESTÁ NO DIÁLOGO",
+                  "level": 2,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Nina pergunta a Pedro sobre um encontro de família.",
+                  "lines": [
+                    {
+                      "who": "Nina",
+                      "text": "Are you looking forward to seeing everyone?"
+                    },
+                    {
+                      "who": "Pedro",
+                      "text": "Yes! I haven't seen my cousins in years."
+                    }
+                  ],
+                  "question": "Qual informação ajuda a entender a resposta positiva de Pedro?",
+                  "options": [
+                    {
+                      "text": "Ele não conhece os primos.",
+                      "correct": false,
+                      "why": "Ele fala de \"my cousins\": ele os conhece, só não os vê há anos."
+                    },
+                    {
+                      "text": "Ele não quer participar do encontro.",
+                      "correct": false,
+                      "why": "Ele responde \"Yes!\", que é uma resposta positiva."
+                    },
+                    {
+                      "text": "Faz anos que ele não vê os primos.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "O encontro já aconteceu.",
+                      "correct": false,
+                      "why": "A pergunta fala de \"seeing everyone\", algo que ainda vai acontecer."
+                    }
+                  ],
+                  "feedback": "Correto! A informação sobre o tempo que passou desde o último encontro explica por que Pedro está feliz e espera rever os primos.",
+                  "skill": "Relacionar uma fala à informação anterior ou posterior no diálogo."
+                },
+                {
+                  "block": "b5",
+                  "id": "lf-09",
+                  "title": "UMA MENSAGEM",
+                  "level": 2,
+                  "tags": [
+                    "escola"
+                  ],
+                  "situation": "Uma mensagem de texto sobre uma excursão escolar.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Hi, Emma! The school trip is finally happening next week. We've been talking about it all semester, and I can't wait to visit the science museum. I'm looking forward to the experiments!"
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor o sentimento de quem escreveu a mensagem?",
+                  "options": [
+                    {
+                      "text": "A pessoa está frustrada porque a viagem foi cancelada.",
+                      "correct": false,
+                      "why": "O texto diz \"finally happening next week\": a viagem vai acontecer."
+                    },
+                    {
+                      "text": "A pessoa está animada com a excursão e com as atividades que fará.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "A pessoa está preocupada com as experiências científicas.",
+                      "correct": false,
+                      "why": "Não há preocupação: \"I can't wait\" e \"looking forward to\" são positivos."
+                    },
+                    {
+                      "text": "A pessoa não demonstra interesse pela excursão.",
+                      "correct": false,
+                      "why": "Há várias pistas de interesse, como \"all semester\" e \"I can't wait\"."
+                    }
+                  ],
+                  "feedback": "Excelente! O texto apresenta várias pistas de expectativa positiva: \"finally happening\", \"I can't wait\" e \"I'm looking forward to\". A pessoa está empolgada com a excursão e com as experiências.",
+                  "skill": "Interpretar uma mensagem completa, reunindo diferentes pistas."
+                },
+                {
+                  "block": "b5",
+                  "id": "lf-10",
+                  "title": "INTERPRETE SEM UMA PISTA ÓBVIA",
+                  "level": 3,
+                  "tags": [
+                    "trabalho",
+                    "convite"
+                  ],
+                  "situation": "Uma pessoa recebeu um convite para participar de um projeto de fotografia. Ela responde:",
+                  "lines": [
+                    {
+                      "who": "Resposta",
+                      "text": "That sounds wonderful. I've always wanted to work with a team of photographers. Count me in!"
+                    }
+                  ],
+                  "question": "Mesmo sem usar \"looking forward to\", qual atitude a pessoa demonstra?",
+                  "options": [
+                    {
+                      "text": "Aceitação entusiasmada e expectativa positiva.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Desinteresse pelo projeto.",
+                      "correct": false,
+                      "why": "\"That sounds wonderful\" e \"Count me in\" mostram o contrário."
+                    },
+                    {
+                      "text": "Medo de conhecer outras pessoas.",
+                      "correct": false,
+                      "why": "Ela diz que sempre quis trabalhar com uma equipe de fotógrafos."
+                    },
+                    {
+                      "text": "Arrependimento por ter recebido o convite.",
+                      "correct": false,
+                      "why": "Ela aceita o convite com alegria; não há arrependimento."
+                    }
+                  ],
+                  "feedback": "Correto! A pessoa aceita o convite com entusiasmo. \"That sounds wonderful\" e \"Count me in\" são pistas de uma reação positiva. Este desafio verifica se você consegue interpretar o sentido sem depender da expressão estudada.",
+                  "skill": "Transferir a compreensão do significado para uma situação em que a expressão-alvo não aparece."
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "tag": "🧩 FASE 5: CONSTRUA A FRASE",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Monte a frase tocando nas peças. Atenção: há peças a mais, nem todas entram. O objetivo não é só acertar a ordem, é entender por que cada peça fica no lugar dela.",
+              "question": "Construa a frase: “Estou ansioso para conhecer você.”",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "thinkQs": [
+                "Quem sente a expectativa? Que peça abre a frase?",
+                "Onde entra o verbo auxiliar: antes ou depois de “looking”?",
+                "As três palavras da expressão ficam juntas? Em que ordem?",
+                "Depois de “to”, entra “meeting” ou “meet”? Por quê?"
+              ],
+              "targetBlocks": [
+                "I",
+                "am",
+                "looking",
+                "forward",
+                "to",
+                "meeting",
+                "you"
+              ],
+              "availableBlocks": [
+                "I",
+                "looking",
+                "forward",
+                "to",
+                "meeting",
+                "you",
+                "meet",
+                "am"
+              ],
+              "pieceNotes": {
+                "meet": "<strong>meet</strong> não entra: nesta expressão o “to” é preposição, e depois de preposição o verbo vai para -ing (meeting)."
+              },
+              "explain": [
+                {
+                  "pieces": "I",
+                  "why": "O sujeito abre a frase: é quem está ansioso."
+                },
+                {
+                  "pieces": "am",
+                  "why": "É o verbo auxiliar. “Looking forward to” funciona no presente contínuo (am + -ing), então o “am” vem logo depois do sujeito e antes de “looking”."
+                },
+                {
+                  "pieces": "looking forward to",
+                  "why": "É um bloco fixo, sempre nessa ordem. As três peças ficam coladas: nada entra no meio."
+                },
+                {
+                  "pieces": "meeting",
+                  "why": "O “to” aqui é preposição, não o “to” do infinitivo. Depois de preposição, o verbo vai para -ing: meeting, não meet."
+                },
+                {
+                  "pieces": "you",
+                  "why": "É o objeto: quem será conhecido. Fecha a frase."
+                }
+              ],
+              "feedback": {
+                "anchor": "Montagem: <strong>I am looking forward to meeting you</strong>. Cada peça tem uma função: sujeito, auxiliar, expressão fixa, verbo em -ing e objeto.",
+                "usageDetail": "Estrutura: <b>sujeito + am/is/are + looking forward to + substantivo ou verbo com -ing</b>. Truque: se cabe um substantivo no lugar (looking forward to <b>the party</b>), o verbo depois do <b>to</b> precisa de <b>-ing</b>."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "💬 FASE 6: COMPLETE A CONVERSA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Bruno · grupo de games",
+              "chatMessage": "Friday is the day!<br>You've been talking about it for months.<br><b>Você:</b> [ ... ]",
+              "context": "Leia a conversa inteira antes de escolher. A resposta precisa combinar com o clima e com a gramática.",
+              "question": "Qual resposta completa a conversa do jeito mais natural?",
+              "formula": "I'M LOOKING FORWARD TO + IT",
+              "options": [
+                {
+                  "text": "I know! I'm really looking forward to it.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu sei! Estou mesmo ansioso por isso."
+                },
+                {
+                  "text": "I know! I'm really looking forward it.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Faltou o \"to\".",
+                  "diffReason": "<strong>FALTOU O \"TO\".</strong> O bloco é \"look forward to\", com os três pedaços.",
+                  "errType": "regencia"
+                },
+                {
+                  "text": "I know! I'm really worried about it.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Estou muito preocupado.",
+                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> Bruno diz que você fala disso há meses: o clima é de empolgação.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "A pista é \"talking about it for months\": só quem espera com vontade fala há meses. Resposta natural: <strong>I'm really looking forward to it.</strong>",
+                "usageDetail": "Em conversa informal, \"it\" substitui o evento depois do \"to\"."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "⚡ FASE 7: RESPOSTA RÁPIDA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": true,
+              "chatSender": "💬 recruiter@techcorp.com",
+              "chatMessage": "Hi! We've scheduled your interview for tomorrow at 10 AM.",
+              "context": "O recrutador enviou o horário da entrevista. Você precisa responder em menos de 5 segundos para demonstrar prontidão profissional.",
+              "question": "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
+              "formula": "I LOOK FORWARD TO + MEETING / SPEAKING",
+              "options": [
+                {
+                  "text": "I look forward to speaking with you tomorrow.",
+                  "correct": true,
+                  "engMeaning": "I look forward to speaking...",
+                  "ptMeaning": "Fico no aguardo de falar com você amanhã."
+                },
+                {
+                  "text": "I look forward to speak with you tomorrow.",
+                  "correct": false,
+                  "engMeaning": "I look forward to speak...",
+                  "ptMeaning": "Faltou -ING no verbo speak.",
+                  "diffReason": "<strong>Erro de Velocidade e Regência:</strong> Lembre-se: 'to' + verbo com <strong>-ING</strong>!"
+                },
+                {
+                  "text": "I'm looking forward to speak with you.",
+                  "correct": false,
+                  "engMeaning": "I'm looking forward to speak...",
+                  "ptMeaning": "Faltou -ING no verbo speak.",
+                  "diffReason": "<strong>Incompleto:</strong> Faltou aplicar o gerúndio (speaking)."
+                }
+              ],
+              "feedback": {
+                "anchor": "⚡ <strong>EXCELENTE VELOCIDADE DE REAÇÃO!</strong> Resposta pronta e automática sem hesitação.",
+                "usageDetail": "Sob pressão de tempo, automatizar <em>\"look forward to + -ING\"</em> evita erros comuns de hesitação em e-mails e chats corporativos."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "isFlash": true,
+              "flashSeconds": 4,
+              "flashText": "\"I'm really <b>not looking forward to</b> tomorrow's exam.\"",
+              "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa sente.",
+              "question": "O que a pessoa sente?",
+              "formula": "NOT LOOKING FORWARD TO = NÃO QUER QUE CHEGUE",
+              "options": [
+                {
+                  "text": "Não quer que o dia chegue (receio)",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Está com receio da prova."
+                },
+                {
+                  "text": "Mal pode esperar pela prova",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Está muito animado.",
+                  "diffReason": "<strong>O \"NOT\" INVERTE.</strong> \"Not looking forward to\" é o oposto: não há vontade.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "Está indiferente à prova",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Tanto faz.",
+                  "diffReason": "<strong>NÃO É INDIFERENÇA.</strong> O \"really not\" mostra um sentimento forte contra, não neutralidade.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "O <b>not</b> antes de <b>looking forward to</b> vira o oposto. Quem lê rápido precisa pegar o \"not\" de primeira.",
+                "usageDetail": "Em inglês é comum \"not looking forward to\" para eventos chatos: o dentista, a prova, a reunião."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🔀 FASE 9: OUTRAS FORMAS",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "O bloco muda de forma: passado, negativa, pergunta, formal. Aqui você precisa reconhecer cada uma.",
+              "question": "Qual frase fala de algo que JÁ aconteceu?",
+              "formula": "LOOKED FORWARD TO = PASSADO",
+              "options": [
+                {
+                  "text": "I looked forward to that concert.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu esperava ansioso por aquele show."
+                },
+                {
+                  "text": "I'm looking forward to the concert.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Estou ansioso pelo show.",
+                  "diffReason": "<strong>TEMPO.</strong> \"I'm looking\" é presente: o show ainda vem.",
+                  "errType": "tempo"
+                },
+                {
+                  "text": "I look forward to the concert.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Aguardo o show.",
+                  "diffReason": "<strong>TEMPO.</strong> \"Look\" no presente: o show ainda não aconteceu.",
+                  "errType": "tempo"
+                }
+              ],
+              "feedback": {
+                "anchor": "O <b>-ed</b> em <b>looked</b> é o sinal do passado: o bloco continua inteiro.",
+                "usageDetail": "Em presente: look(s) forward to. Em andamento: am/is/are looking forward to. Em passado: looked forward to."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🏁 FASE 10: PROVA FINAL",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Jules",
+              "chatMessage": "Mid-semester break starts Friday. I've been <b>looking forward to</b> sleeping in all week.",
+              "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
+              "question": "O que a pessoa quis dizer?",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "options": [
+                {
+                  "text": "Está animada esperando o descanso",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Expectativa positiva."
+                },
+                {
+                  "text": "Está olhando para a frente da sala de aula",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Tradução palavra por palavra.",
+                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> O bloco fala de vontade, não de direção do olhar.",
+                  "errType": "literal"
+                },
+                {
+                  "text": "Está com medo das férias",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Receio.",
+                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> Quem dorme até tarde por uma semana está feliz, não com medo.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "Você leu <b>looking forward to</b> em um texto novo e entendeu a vontade de descansar.",
+                "usageDetail": "Repare no que vem depois de <b>to</b>: aqui o <b>to</b> é preposição (como em \"to the party\"), por isso vem substantivo ou verbo com <b>-ing</b>."
+              }
             }
-        },
-{
-                type: 'choice',
-                tag: "🔄 FASE 5 (1/2): BLOCO DE EQUIVALÊNCIA PT-BR (CORDIALIDADE)",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: false,
-                isResponseBuilder: false,
-                chatSender: "💬 Sarah (Amiga / Colega)",
-                chatMessage: "I look forward to receiving your photos from the festival!",
-                context: "Ao encerrar uma troca de mensagens com um amigo ou conhecido, usamos 'Look forward to' para manter um tom acolhedor e atencioso.",
-                question: "Qual bloco de equivalência em português expressa a intenção dessa frase?",
-                formula: "LOOK FORWARD TO RECEIVING ➔ BLOCO DE AGUARDO ATENCIOSO",
-                options: [
-                    {
-                        text: "• Fico no aguardo de\n• Em expectativa para\n• Com vontade de ver",
-                        correct: true,
-                        engMeaning: "Look forward to receiving",
-                        ptMeaning: "Bloco A: Aguardo simpático, amigável e cortês."
-                    },
-                    {
-                        text: "• Fico feliz de\n• Agradável saber que\n• Sensacional pensar isso",
-                        correct: false,
-                        engMeaning: "Glad / Satisfied with feedback",
-                        ptMeaning: "Bloco B: Reação de satisfação a um fato atual.",
-                        diffReason: "<strong>Diferença de Uso:</strong> 'Fico feliz' expressa reação a algo já ocorrido. 'Look forward to' aponta para um evento que ainda vai acontecer."
-                    },
-                    {
-                        text: "• Estou precisando urgente de\n• Mande logo as\n• Não esqueça de trazer",
-                        correct: false,
-                        engMeaning: "Urgent demand / Order",
-                        ptMeaning: "Bloco C: Cobrança ou ordem direta.",
-                        diffReason: "<strong>Diferença de Tom:</strong> 'Look forward to' é uma expressão de acolhimento e cortesia, não uma cobrança nem uma ordem."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>Perfeita assimilação de tom!</strong> Entender blocos de intenção em vez de traduzir palavra por palavra é o segredo do inglês fluente e natural.',
-                    usageDetail: 'O bloco "Fico no aguardo / Na expectativa de..." se encaixa perfeitamente no sentimento de cordialidade e conexão do idioma.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "🔄 FASE 5 (2/2): DISSOCIAÇÃO DE TRADUÇÃO ROBÓTICA",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: false,
-                showThoughtBubble: true,
-                thoughtText: "We look forward to collaborating on this new project.",
-                showTimeline: false,
-                isResponseBuilder: false,
-                context: "Um parceiro de negócios envia esta mensagem de encerramento em um e-mail de alinhamento.",
-                question: "Qual tradução em português traduz a INTENÇÃO PROFISSIONAL sem soar robótica?",
-                formula: "LOOK FORWARD TO COLLABORATING ➔ INTENÇÃO PROFISSIONAL",
-                options: [
-                    {
-                        text: "Ficamos no aguardo de colaborar neste novo projeto.",
-                        correct: true,
-                        engMeaning: "We look forward to collaborating...",
-                        ptMeaning: "Tradução natural e profissional em PT-BR."
-                    },
-                    {
-                        text: "Nós olhamos para a frente para colaborar neste projeto.",
-                        correct: false,
-                        engMeaning: "Literal translation.",
-                        ptMeaning: "Tradução palavra por palavra robótica.",
-                        diffReason: "<strong>TRADUÇÃO LITERAL ROBÓTICA:</strong> 'Olhar para a frente' não faz sentido em português. A intenção é 'ficar no aguardo com entusiasmo'."
-                    },
-                    {
-                        text: "Nós estamos olhando adiante para a colaboração.",
-                        correct: false,
-                        engMeaning: "Overly literal.",
-                        ptMeaning: "Construção artificial.",
-                        diffReason: "<strong>Construção Artificial:</strong> Ninguém usa 'olhando adiante' no ambiente corporativo no Brasil."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>Excelente!</strong> Você descartou a tradução palavra por palavra e capturou a intenção profissional real.'
-                }
-            },
-{
-                type: 'choice',
-                tag: "⏳ FASE 6 (1/3): PRESENTE POLIDO & CORPORATIVO",
-                showBreakdown: false,
-                showEmailMockup: true,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "PRESENTE POLIDO",
-                timelineText: "Usado em e-mails formais, propostas e correspondências de negócios para demonstrar profissionalismo e sobriedade.",
-                isResponseBuilder: false,
-                emailTo: "client@company.com",
-                emailSubject: "Proposal Review & Next Steps",
-                emailBody: "Dear Mr. Davis,<br>Thank you for submitting the updated project budget.<br><br><span class=\"email-blank\">[ Insira o encerramento profissional correto ]</span><br><br>Sincerely,<br>Ana Silva",
-                context: "Você precisa encerrar um e-mail formal em inglês correspondente ao nosso profissional 'Fico no aguardo de analisar sua proposta'.",
-                question: "Qual opção aciona a ponte cognitiva perfeita entre o PT-BR profissional e o inglês fluente?",
-                formula: "FORMAL PT-BR ('Fico no aguardo de analisar') ➔ ENG ('I look forward to reviewing')",
-                options: [
-                    {
-                        text: "I look forward to reviewing your proposal.",
-                        correct: true,
-                        engMeaning: "I look forward to reviewing your proposal.",
-                        ptMeaning: "Fico no aguardo / Aguardo com expectativa a análise da sua proposta."
-                    },
-                    {
-                        text: "I stay in the waiting to review your proposal.",
-                        correct: false,
-                        engMeaning: "I stay in the waiting...",
-                        ptMeaning: "[Tradução Literal] Calque direto de 'fico no aguardo'.",
-                        diffReason: "<strong>Falso Amigo Gramatical:</strong> 'Stay in the waiting' é uma tradução literal malfeita. O padrão corporativo universal é <strong>I look forward to reviewing...</strong>"
-                    },
-                    {
-                        text: "I look forward to review your proposal.",
-                        correct: false,
-                        engMeaning: "I look forward to review...",
-                        ptMeaning: "[Erro de Regência] Infinitivo 'review' sem -ING.",
-                        diffReason: "<strong>Erro de Regência:</strong> Faltou o sufixo -ING após a preposição 'to' (reviewing)."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>Perfeito!</strong> Você utilizou a forma presente simples polida <em>"I look forward to..."</em>, padrão ouro no mundo corporativo.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "⏳ FASE 6 (2/3): PRESENTE ENTUSIASTA & DINÂMICO",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "PRESENTE ENTUSIASTA (-ING)",
-                timelineText: "Usado em conversas do dia a dia, reuniões informais e mensagens no WhatsApp/Slack para transmitir alto entusiasmo e energia no presente.",
-                isResponseBuilder: false,
-                chatSender: "💬 Lucas (Amigo / Colega)",
-                chatMessage: "Hey! Are you excited about the team building activity this weekend?",
-                context: "Você está respondendo a um colega sobre um evento divertido que vai acontecer no fim de semana.",
-                question: "Qual opção expressa entusiasmo ativo e energia no momento presente?",
-                formula: "ENTUSIASMO ATIVO ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
-                options: [
-                    {
-                        text: "I'm looking forward to joining the activity!",
-                        correct: true,
-                        engMeaning: "I'm looking forward to joining...",
-                        ptMeaning: "Estou super ansioso / empolgado para participar da atividade!"
-                    },
-                    {
-                        text: "I look forward to join the activity.",
-                        correct: false,
-                        engMeaning: "I look forward to join...",
-                        ptMeaning: "Tom mais formal + erro de regência (join sem -ING).",
-                        diffReason: "<strong>Inadequado ao tom:</strong> Para demonstrar entusiasmo pessoal num chat, a forma contínua <strong>I'm looking forward to...</strong> é muito mais natural."
-                    },
-                    {
-                        text: "I'm looking forward to join the activity.",
-                        correct: false,
-                        engMeaning: "I'm looking forward to join...",
-                        ptMeaning: "[Erro de Regência] Faltou -ING no verbo.",
-                        diffReason: "<strong>Incorreto:</strong> Mesmo no tom informal, a regra gramatical exige <strong>joining</strong>."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>Exatamente!</strong> <em>"I\'m looking forward to..."</em> (com gerúndio na expressão e no verbo) traz o dinamismo e calor humano perfeitos.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "⏳ FASE 6 (3/3): PASSADO RETROSPECTIVO (EXPECTATIVA CONCLUÍDA)",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "PASSADO RETROSPECTIVO",
-                timelineText: "Usado ao encontrar alguém ou iniciar uma reunião para declarar que você esteve esperando por aquele momento no passado recente.",
-                isResponseBuilder: false,
-                chatSender: "💬 Reunião presencial iniciando...",
-                chatMessage: "Welcome! So glad you made it to our annual workshop today.",
-                context: "Ao cumprimentar o palestrante na chegada, você quer dizer: 'Eu estava esperando muito por esta palestra toda esta semana'.",
-                question: "Qual estrutura projeta corretamente essa expectativa mantida no passado recente?",
-                formula: "EXPECTATIVA PASSADA ➔ I LOOKED FORWARD TO + VERBO(-ING)",
-                options: [
-                    {
-                        text: "I looked forward to attending this workshop all week.",
-                        correct: true,
-                        engMeaning: "I looked forward to attending...",
-                        ptMeaning: "Eu fiquei na expectativa / ansioso para participar deste workshop a semana toda."
-                    },
-                    {
-                        text: "I look forward to attending this workshop all week.",
-                        correct: false,
-                        engMeaning: "I look forward...",
-                        ptMeaning: "Uso do presente para ação que durou a semana passada.",
-                        diffReason: "<strong>Incorreto:</strong> Se você refere-se à expectativa mantida durante 'a semana toda' que culminou agora, o verbo deve ir para o passado: <strong>looked forward to</strong>."
-                    },
-                    {
-                        text: "I were looking forward to attending this workshop.",
-                        correct: false,
-                        engMeaning: "I were looking...",
-                        ptMeaning: "[Erro de Concordância] 'I were' em vez de 'I was'.",
-                        diffReason: "<strong>Erro Gramatical:</strong> Concordância incorreta com o pronome 'I'."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>Perfeito!</strong> Usar <em>"I looked forward to..."</em> demonstra que a expectativa existiu no passado recente.',
-                    usageDetail: 'Sua mente domina as 3 dimensões temporais da expressão (Presente Polido, Presente Entusiasta e Passado Retrospectivo)!'
-                }
-            },
-{
-                type: 'choice',
-                tag: "🌐 FASE 7 (1/2): MODELO MENTAL - VIDA REAL VS. TRADUÇÃO LITERAL",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "PENSAMENTO PT-BR ➔ REAÇÃO ENG",
-                timelineText: "No Brasil dizemos 'Não vejo a hora de...'. Em inglês, traduzir isso ao pé da letra é um erro comum.",
-                isResponseBuilder: false,
-                context: "Você quer dizer a um amigo em inglês: 'Não vejo a hora de viajar nas férias!'.",
-                question: "Qual é a tradução NATIVA do modelo mental da frase?",
-                formula: "'NÃO VEJO A HORA' ➔ I'M LOOKING FORWARD TO + VERBO(-ING)",
-                options: [
-                    {
-                        text: "I'm looking forward to traveling on vacation!",
-                        correct: true,
-                        engMeaning: "I'm looking forward to traveling...",
-                        ptMeaning: "Não vejo a hora de viajar / Estou super ansioso para viajar nas férias!"
-                    },
-                    {
-                        text: "I don't see the hour to travel on vacation.",
-                        correct: false,
-                        engMeaning: "Literal word-for-word translation.",
-                        ptMeaning: "[Tradução Literal Inexistente] 'Não vejo a hora'.",
-                        diffReason: "<strong>ERRO GRAVE DE TRADUÇÃO LITERAL:</strong> 'I don't see the hour' não existe em inglês e causa confusão total no interlocutor."
-                    },
-                    {
-                        text: "I'm not seeing the time to travel.",
-                        correct: false,
-                        engMeaning: "Incorrect literal attempt.",
-                        ptMeaning: "[Tradução Literal] Tentativa de traduzir o gerúndio.",
-                        diffReason: "<strong>INCORRETO:</strong> Expressar expectativa positiva em inglês exige o uso da estrutura cultural nativa <strong>look forward to</strong>."
-                    }
-                ],
-                feedback: {
-                    anchor: '🎯 <strong>PERFEITO!</strong> Você substituiu a tradução literal da sua mente pelo modelo mental nativo do inglês.',
-                    usageDetail: 'Nunca traduza "não vejo a hora" como "don\'t see the hour". A equivalência natural é sempre <strong>I\'m looking forward to...</strong>'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "🌐 FASE 7 (2/2): MODELO MENTAL - 'ESTOU ANSIOSO' (POSITIVO VS. NEGATIVO)",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "DIFERENÇA CULTURAL DE ANSIEDADE",
-                timelineText: "Em português, 'Estou ansioso' pode ser algo muito bom. Em inglês, 'I am anxious' geralmente significa patologia, pânico ou preocupação.",
-                isResponseBuilder: false,
-                context: "Em uma conversa casual, você quer dizer que 'está ansioso (no bom sentido)' para a festa de aniversário.",
-                question: "Qual frase expressa essa ansiedade positiva sem transmitir pânico ou estresse mental?",
-                formula: "ANSIEDADE POSITIVA ➔ I'M LOOKING FORWARD TO (NUNCA 'I AM ANXIOUS')",
-                options: [
-                    {
-                        text: "I'm looking forward to the birthday party!",
-                        correct: true,
-                        engMeaning: "I'm looking forward to the party!",
-                        ptMeaning: "Estou ansioso / super animado para a festa de aniversário!"
-                    },
-                    {
-                        text: "I am anxious about the birthday party.",
-                        correct: false,
-                        engMeaning: "I am anxious...",
-                        ptMeaning: "Transmite preocupação, medo ou ansiedade clínica.",
-                        diffReason: "<strong>ALERTA DE SENTIDO:</strong> 'I am anxious about...' passa a ideia de que a festa te causa pânico ou sofrimento psicológico."
-                    },
-                    {
-                        text: "I have anxiety for the birthday party.",
-                        correct: false,
-                        engMeaning: "I have anxiety...",
-                        ptMeaning: "Declaração de condição de saúde mental.",
-                        diffReason: "<strong>INCORRETO:</strong> Isso soa como uma declaração médica sobre ansiedade clínica."
-                    }
-                ],
-                feedback: {
-                    anchor: '<strong>EXCELENTE DISTINÇÃO CULTURAL!</strong> Usar <em>"I\'m looking forward to..."</em> garante que a outra pessoa entenda seu entusiasmo positivo.',
-                    usageDetail: 'Em inglês, reserve "anxious" apenas para situações de preocupação/estresse real. Para coisas boas, use <strong>looking forward to</strong>.'
-                }
-            },
-{
-                type: 'choice',
-                tag: "🇧🇷 FASE 8 (1/3): REAÇÃO A MENSAGEM INFORMAL (EMPOLGAÇÃO)",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
-                timelineText: "Seu amigo gringo mandou uma mensagem super empolgada no WhatsApp. Qual é a melhor resposta em PORTUGUÊS para responder na mesma vibração?",
-                isResponseBuilder: false,
-                chatSender: "💬 Alex (Amigo Intercambista)",
-                chatMessage: "Hey! I'm so looking forward to the road trip this Saturday! It's going to be epic!",
-                context: "Seu amigo Alex está hiperempolgado com a viagem de sábado. Você quer responder em português combinando com a energia dele.",
-                question: "Qual resposta em PT-BR reflete com 100% de naturalidade e sintonia a empolgação da mensagem?",
-                formula: "MENSAGEM EM ENG (ALTA EMPOLGAÇÃO) ➔ RESPOSTA PT-BR (SINTONIA NATURAL)",
-                options: [
-                    {
-                        text: "Nossa, eu também! Tô super animado, já deixei tudo esquematizado!",
-                        correct: true,
-                        engMeaning: "Same here! I'm super excited, everything is set!",
-                        ptMeaning: "Resposta fluida, entusiasta e perfeitamente sintonizada no tom informal."
-                    },
-                    {
-                        text: "Eu estou olhando para a frente para a viagem de estrada este sábado.",
-                        correct: false,
-                        engMeaning: "Literal translation.",
-                        ptMeaning: "[Português Robótico] Tradução palavra por palavra sem alma.",
-                        diffReason: "<strong>ROBÓTICO:</strong> Ninguém fala 'olhando para a frente' no Brasil. Responda com entusiasmo natural!"
-                    },
-                    {
-                        text: "Prezado Alex, confirmo o recebimento e aguardo o evento de sábado.",
-                        correct: false,
-                        engMeaning: "Overly formal.",
-                        ptMeaning: "[Tom Inadequado] Formalidade excessiva para conversa de amigos.",
-                        diffReason: "<strong>DISSONÂNCIA DE TOM:</strong> Essa resposta é formal demais para um chat de amigos no WhatsApp."
-                    }
-                ],
-                feedback: {
-                    anchor: '🔥 <strong>SINTONIA PERFEITA!</strong> Você capturou o estado de espírito da mensagem e respondeu com linguagem viva e natural em português.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "🇧🇷 FASE 8 (2/3): REAÇÃO A MENSAGEM POLIDA / INTERMEDIÁRIA",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
-                timelineText: "Um colega do curso enviou uma mensagem cordial sobre o encontro de estudos. Escolha a resposta em PT-BR com a dosagem certa de cortesia.",
-                isResponseBuilder: false,
-                chatSender: "💬 Sarah (Colega de Estudos)",
-                chatMessage: "Hi! We look forward to seeing you at our study session tomorrow at the library.",
-                context: "Sarah enviou uma mensagem simpática e organizada no grupo de estudos. Como responder em PT-BR mantendo a cordialidade?",
-                question: "Qual opção em português responde à altura com naturalidade e boa convivência?",
-                formula: "MENSAGEM EM ENG (CORDIAL/POLIDA) ➔ RESPOSTA PT-BR (CORDIALIDADE EQUILIBRADA)",
-                options: [
-                    {
-                        text: "Com certeza! Também estou bastante ansioso para nosso encontro amanhã na biblioteca.",
-                        correct: true,
-                        engMeaning: "Sure! I'm also really looking forward to our session tomorrow.",
-                        ptMeaning: "Equilíbrio perfeito entre educação, clareza e acolhimento."
-                    },
-                    {
-                        text: "Nós olhamos para a frente para ver você amanhã.",
-                        correct: false,
-                        engMeaning: "Literal word-for-word translation.",
-                        ptMeaning: "[Português Robótico] Tradução palavra por palavra.",
-                        diffReason: "<strong>ROBÓTICO:</strong> Evite calques literais do inglês para o português."
-                    },
-                    {
-                        text: "Massa, tamo junto amanhã!",
-                        correct: false,
-                        engMeaning: "Very informal slang.",
-                        ptMeaning: "[Gíria Excessiva] Pode soar um pouco informal demais para a mensagem dela.",
-                        diffReason: "<strong>LIGEIRAMENTE DESALINHADO:</strong> Embora aceitável entre amigos íntimos, para um grupo de estudos o ideal é manter a cortesia fluida."
-                    }
-                ],
-                feedback: {
-                    anchor: '✨ <strong>EQUILÍBRIO IMPECÁVEL!</strong> Você retribuiu a gentileza com a dosagem perfeita de educação e entusiasmo.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "🇧🇷 FASE 8 (3/3): O DESAFIO DA REAÇÃO RÁPIDA (DECODIFICADOR MENTAL)",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: true,
-                timelineBadge: "DESAFIO FINAL DA FASE 8",
-                timelineText: "Ajuste fino de interpretação cultural: identifique o que a outra pessoa REALMENTE quis dizer e escolha o melhor retorno em PT-BR.",
-                isResponseBuilder: false,
-                chatSender: "💬 Lucas (Organizador do Evento)",
-                chatMessage: "We look forward to receiving your photos from the festival for the group album!",
-                context: "Lucas enviou uma lembrança amigável no grupo solicitando o envio das fotos do festival.",
-                question: "Qual é a reação mais natural e adequada em português para confirmar que você entendeu o pedido cordial dele?",
-                formula: "INTENÇÃO DE AGUARDO CORDIAL ➔ REAÇÃO NATURAL PT-BR",
-                options: [
-                    {
-                        text: "Pode deixar! Vou selecionar as melhores aqui e já te envio!",
-                        correct: true,
-                        engMeaning: "Sure thing! I'll pick the best ones and send them over!",
-                        ptMeaning: "Confirmação rápida, prestativa e amigável."
-                    },
-                    {
-                        text: "Nós olhamos para a frente para enviar as fotos.",
-                        correct: false,
-                        engMeaning: "Literal translation.",
-                        ptMeaning: "[Português Robótico] Erro de tradução ao pé da letra.",
-                        diffReason: "<strong>INCORRETO:</strong> Tradução literal sem aplicação prática."
-                    },
-                    {
-                        text: "Estou ansioso com medo de mandar as fotos.",
-                        correct: false,
-                        engMeaning: "Misinterpretation of intent.",
-                        ptMeaning: "[Interpretação Errada] Confundiu expectativa com receio.",
-                        diffReason: "<strong>ERRO DE INTERPRETAÇÃO:</strong> A mensagem de Lucas foi um convite simpático, não uma cobrança ameaçadora."
-                    }
-                ],
-                feedback: {
-                    anchor: '🏆 <strong>CONEXÃO MENTAL CONCLUÍDA!</strong> Você decodificou a intenção do interlocutor e respondeu de forma rápida, prestativa e fluida.'
-                }
-            },
-{
-                type: 'choice',
-                tag: "🚀 FASE 9 (1/2): MODO FAST DECODING - EMAIL DE ENTREVISTA",
-                showBreakdown: false,
-                showEmailMockup: true,
-                showChat: false,
-                showThoughtBubble: false,
-                showTimeline: false,
-                isResponseBuilder: false,
-                emailTo: "hiring@techcompany.com",
-                emailSubject: "Interview Confirmation",
-                emailBody: "Dear Hiring Team,<br>Thank you for the opportunity to interview for the position.<br><br><span class=\"email-blank\">[ Selecione a resposta profissional instantânea ]</span><br><br>Sincerely,<br>Candidate",
-                context: "Você precisa responder rapidamente ao convite de entrevista confirmando sua presença e entusiasmo.",
-                question: "Qual opção garante 100% de precisão gramatical e tom corporativo impecável?",
-                formula: "I LOOK FORWARD TO MEETING YOU / SPEAKING WITH YOU",
-                options: [
-                    {
-                        text: "I look forward to meeting you all tomorrow.",
-                        correct: true,
-                        engMeaning: "I look forward to meeting...",
-                        ptMeaning: "Fico no aguardo de conhecer todos vocês amanhã."
-                    },
-                    {
-                        text: "I look forward to meet you all tomorrow.",
-                        correct: false,
-                        engMeaning: "I look forward to meet...",
-                        ptMeaning: "[Erro Gramatical] Infinitivo 'meet' sem -ING.",
-                        diffReason: "<strong>Erro Gramatical:</strong> Faltou a terminação -ING em 'meeting'."
-                    },
-                    {
-                        text: "I'm seeing the hour to meet you all.",
-                        correct: false,
-                        engMeaning: "I'm seeing the hour...",
-                        ptMeaning: "[Tradução Literal] Calque de 'estou vendo a hora'.",
-                        diffReason: "<strong>Tradução Literal:</strong> Não utilize 'seeing the hour' em inglês."
-                    }
-                ],
-                feedback: {
-                    anchor: '🎯 <strong>EXCELENTE!</strong> Sua mente ativou instantaneamente a estrutura correta para e-mails profissionais.'
-                }
-            },
-            {
-                type: 'choice',
-                tag: "🚀 FASE 9 (2/2): MODO FAST DECODING - MENSAGEM DE FIM DE SEMANA",
-                showBreakdown: false,
-                showEmailMockup: false,
-                showChat: true,
-                showThoughtBubble: false,
-                showTimeline: false,
-                isResponseBuilder: false,
-                chatSender: "💬 Emma (Amiga)",
-                chatMessage: "Hey! Are you coming to the beach trip this weekend?",
-                context: "Sua amiga Emma te chamou no WhatsApp para saber se você vai para a viagem da praia.",
-                question: "Qual resposta em inglês transmite empolgação informal com precisão nativa?",
-                formula: "INFORMAL EMPOLGADO ➔ I'M LOOKING FORWARD TO GOING!",
-                options: [
-                    {
-                        text: "Yes! I'm really looking forward to going!",
-                        correct: true,
-                        engMeaning: "I'm really looking forward to going!",
-                        ptMeaning: "Sim! Estou muito ansioso / empolgado para ir!"
-                    },
-                    {
-                        text: "Yes! I look forward to go!",
-                        correct: false,
-                        engMeaning: "I look forward to go!",
-                        ptMeaning: "[Tom Formal + Erro de Verbo] Erro de regência.",
-                        diffReason: "<strong>Incorreto:</strong> Falta o sufixo -ING no verbo 'go' (going) e o tom 'I look forward' soa formal demais para uma conversa de praia."
-                    },
-                    {
-                        text: "Yes! I am anxious for go!",
-                        correct: false,
-                        engMeaning: "I am anxious for go!",
-                        ptMeaning: "[Erro de Regência e Sentido] Uso de anxious + for.",
-                        diffReason: "<strong>Incorreto:</strong> 'Anxious for go' é gramaticalmente incorreto em inglês."
-                    }
-                ],
-                feedback: {
-                    anchor: '🔥 <strong>PERFEITO!</strong> Uso do gerúndio com tom informal dinâmico (<em>"I\'m really looking forward to going!"</em>).'
-                }
-            },
-{
-            type: 'matching',
-            tag: "🏆 FASE 10: MATCHING ENGINE DE DOMÍNIO COMPLETO (10 PARES)",
-            showBreakdown: false,
-            showEmailMockup: false,
-            showChat: false,
-            showThoughtBubble: false,
-            showTimeline: false,
-            isResponseBuilder: false,
-            context: "Para concluir seu treinamento, associe cada expressão em inglês (à esquerda) à sua tradução e intenção correta em português (à direita). Clique em um item da esquerda e depois na sua correspondência à direita.",
-            question: "Faça a ligação das 10 combinações:",
-            formula: "DOMÍNIO COMPLETO: LOOK FORWARD TO (10/10 CONEXÕES)",
-            pairs: [
-                { id: 1, eng: "1. I'm looking forward to meeting you.", pt: "Estou muito ansioso para te conhecer." },
-                { id: 2, eng: "2. We look forward to hearing from you soon.", pt: "Ficamos no aguardo de sua resposta em breve." },
-                { id: 3, eng: "3. She looks forward to starting her new job.", pt: "Ela mal vê a hora de começar no novo emprego." },
-                { id: 4, eng: "4. They are looking forward to the holiday weekend.", pt: "Eles estão super animados para o feriado prolongado." },
-                { id: 5, eng: "5. I looked forward to your visit all week.", pt: "Eu fiquei na expectativa da sua visita a semana toda." },
-                { id: 6, eng: "6. We look forward to working together on this project.", pt: "Esperamos com entusiasmo trabalhar juntos neste projeto." },
-                { id: 7, eng: "7. Are you looking forward to moving to your new house?", pt: "Você está empolgado para mudar para a casa nova?" },
-                { id: 8, eng: "8. I always look forward to my morning coffee.", pt: "Eu sempre espero com alegria meu café da manhã." },
-                { id: 9, eng: "9. He wasn't looking forward to the dentist appointment.", pt: "Ele não estava nada animado para a consulta no dentista." },
-                { id: 10, eng: "10. Look forward to seeing you at the event tonight!", pt: "No aguardo para te ver no evento hoje à noite!" }
-            ],
-            feedback: {
-                anchor: '🏆 <strong>PARABÉNS! JORNADA CONCLUÍDA COM EXCELÊNCIA!</strong><br><br>Você conectou perfeitamente todos os 10 pares da Fase Final! Sua mente assimilou completamente o <strong>Mastery Engine: Anticipation & Intent Decoder</strong>.'
-            }
-        }
-],
+          ],
         },
         {
           id: 'cant-help',
@@ -982,210 +1155,935 @@
             { icon: '🤝', word: 'HELP', meaning: 'Evitar / conter-se de' },
             { icon: '😅', word: '+ ING', meaning: 'A ação que você não controla' },
           ],
+          beforeAfter: [0, 9], // Fase 1 (início) × Fase 10 (fim): o resumo compara as duas
           phases: [
-  // ── FASE 1: RECONHECIMENTO — a reação involuntária ──
-  {
-    type: 'choice',
-    tag: '😅 FASE 1: RECONHECIMENTO',
-    showThoughtBubble: true,
-    thoughtText: "I can't help laughing every time he tells that joke.",
-    context: 'Toda vez que seu amigo conta a mesma piada, você tenta manter a cara séria — mas simplesmente não consegue. Você ri, sempre, sem controle.',
-    question: 'Qual frase descreve corretamente essa reação incontrolável?',
-    formula: "can't help + V-ing",
-    options: [
-      { text: "I can't help laughing every time he tells that joke.", correct: true, ptMeaning: 'Eu não consigo evitar rir toda vez que ele conta aquela piada.' },
-      { text: "I can't help to laugh every time he tells that joke.", correct: false, ptMeaning: 'Tentativa de tradução literal com "to" — não existe essa estrutura em inglês.', diffReason: "Depois de <b>can't help</b>, o verbo SEMPRE vai no gerúndio (-ing), nunca no infinitivo com \"to\". Isso é diferente de verbos como \"want to\" ou \"need to\"." },
-      { text: "I can't avoid to laugh every time he tells that joke.", correct: false, ptMeaning: '"Can\'t avoid" existe, mas também não aceita "to" — e não é o chunk nativo usado aqui.', diffReason: 'O chunk idiomático e mais natural para reações involuntárias é <b>can\'t help + V-ing</b>, não "can\'t avoid to".' },
-    ],
-    feedback: {
-      anchor: "<b>Can't help + V-ing</b> é a estrutura padrão para dizer que você não consegue controlar uma reação, hábito ou impulso — é automático, não uma escolha.",
-      usageDetail: 'Pense em qualquer coisa que "simplesmente acontece" com você: rir, sorrir, chorar, notar algo, pensar em algo. Todas usam essa estrutura.',
-    },
-  },
-
-  // ── FASE 2: MONTAGEM — construir a frase do zero ──
-  {
-    type: 'blocks',
-    tag: '🧩 FASE 2: MONTAGEM',
-    context: 'Toda vez que você passa por aquela padaria, o cheiro de pão quente é forte demais. Você sempre acaba entrando, mesmo sem querer gastar dinheiro.',
-    question: 'Monte a frase: "Eu não consigo evitar entrar naquela padaria."',
-    formula: "can't help + V-ing",
-    targetBlocks: ['I', "can't", 'help', 'going', 'into', 'that', 'bakery'],
-    availableBlocks: ['I', "can't", 'help', 'going', 'into', 'that', 'bakery', 'to', 'go'],
-    feedback: {
-      anchor: 'Repare que apenas <b>going</b> (gerúndio) foi usado — as opções "to" e "go" eram distratores para o erro clássico de inserir o infinitivo.',
-      usageDetail: 'Esse é o padrão: sujeito + can\'t help + verbo-ING + complemento.',
-    },
-  },
-
-  // ── FASE 3: A ARMADILHA CLÁSSICA — "help" não é "ajudar" aqui ──
-  {
-    type: 'choice',
-    tag: '🚨 FASE 3: ARMADILHA DE TRADUÇÃO',
-    showChat: true,
-    chatSender: 'Marina',
-    chatMessage: "Ei, você viu que o Pedro tá comprando um carro novo de novo?? Ele não consegue se controlar com dinheiro, muda de carro toda hora KKKK",
-    context: "Você quer responder concordando: 'Eu sei! Ele não consegue evitar gastar dinheiro em carros.'",
-    question: 'Qual resposta usa "help" corretamente aqui — como reação incontrolável, não como "ajudar"?',
-    formula: "can't help + V-ing  (≠ \"ajudar\" / \"dar uma força\")",
-    options: [
-      { text: "I know! He can't help spending money on cars.", correct: true, ptMeaning: 'Eu sei! Ele não consegue evitar gastar dinheiro em carros.' },
-      { text: "I know! He can't help to spend money on cars.", correct: false, ptMeaning: 'Erro do "to" de novo.', diffReason: 'Mesma regra: sempre V-ing depois de can\'t help, nunca "to + verbo".' },
-      { text: "I know! He can't assist spending money on cars.", correct: false, ptMeaning: '"Assist" significa "auxiliar/prestar assistência" — não tem nada a ver com controlar impulsos.', diffReason: 'Esse é o erro mais perigoso: <b>help</b> aqui NÃO significa "ajudar alguém". "Can\'t help" é um chunk fixo sobre falta de controle, e não pode ser trocado por sinônimos de "ajudar" como "assist" ou "aid".' },
-    ],
-    feedback: {
-      anchor: "O erro mais comum de falantes de português é achar que \"help\" aqui significa \"ajudar\". Mas <b>can't help</b> é um chunk fixo e idiomático: significa \"não consigo evitar\", sem relação com prestar ajuda a alguém.",
-      usageDetail: 'Compare: "Can you help me?" (Você pode me ajudar?) é o verbo "help" normal. "I can\'t help laughing" (Não consigo evitar rir) é o chunk idiomático — visualmente parecido, mas com sentido totalmente diferente.',
-    },
-  },
-
-  // ── FASE 4: A VARIANTE FORMAL — "can't help BUT" ──
-  {
-    type: 'choice',
-    tag: '📧 FASE 4: REGISTRO FORMAL',
-    showEmailMockup: true,
-    emailTo: 'diretoria@empresa.com',
-    emailSubject: 'Re: Resultados do trimestre',
-    emailBody: 'Ao analisar os números, ___ que a estratégia de marketing precisa ser revista com urgência.',
-    context: 'Você está escrevendo um e-mail formal para a diretoria e quer soar mais polido do que "can\'t help + V-ing" no dia a dia.',
-    question: 'Qual opção usa a variante mais formal do mesmo chunk?',
-    formula: "can't help BUT + verbo base (sem \"to\")",
-    options: [
-      { text: 'I cannot help but conclude', correct: true, ptMeaning: 'Não posso deixar de concluir (variante formal, mesmo sentido de "can\'t help + V-ing").' },
-      { text: 'I cannot help but to conclude', correct: false, ptMeaning: 'Quase certo, mas sobrou um "to" que não deveria estar aí.', diffReason: '"Can\'t help BUT" já é seguido do verbo BASE, sem "to": "can\'t help but conclude", nunca "can\'t help but to conclude".' },
-      { text: 'I cannot help concluding but', correct: false, ptMeaning: 'Ordem das palavras incorreta.', diffReason: 'A estrutura fixa é <b>can\'t help but + verbo base</b>, nessa ordem exata — "but" vem logo depois de "help", não no final da frase.' },
-    ],
-    feedback: {
-      anchor: "<b>Can't help but + verbo base</b> é a variante mais formal/escrita de \"can't help + V-ing\". Os dois têm exatamente o mesmo significado — a escolha é só de registro (formal vs informal).",
-      usageDetail: 'Informal/falado: "I can\'t help laughing." · Formal/escrito: "I can\'t help but laugh." Ambos corretos, contextos diferentes.',
-    },
-  },
-
-  // ── FASE 5: LINHA DO TEMPO — hábito recorrente vs momento único ──
-  {
-    type: 'choice',
-    tag: '⏳ FASE 5: HÁBITO vs MOMENTO',
-    showTimeline: true,
-    timelineBadge: 'PADRÃO REPETIDO',
-    timelineText: 'Toda vez que ela vê uma foto de gatinho, ela para tudo o que está fazendo.',
-    context: 'Uma amiga sua é apaixonada por gatos. Isso não é uma vez só — é sempre que ela vê uma foto de gato.',
-    question: 'Como você descreve esse padrão de comportamento recorrente?',
-    formula: "can't help + V-ing (também funciona para padrões, não só momentos únicos)",
-    options: [
-      { text: "She can't help stopping whatever she's doing.", correct: true, ptMeaning: 'Ela não consegue evitar parar tudo o que está fazendo.' },
-      { text: "She couldn't help stopping whatever she's doing, once.", correct: false, ptMeaning: 'Isso soa como um evento único no passado, não um padrão.', diffReason: 'Para um padrão recorrente e atual, use o presente (<b>can\'t help</b>), não o passado (<b>couldn\'t help</b>), que é usado para um episódio específico já encerrado.' },
-      { text: "She can't help to stop whatever she's doing.", correct: false, ptMeaning: 'Erro do "to" novamente.', diffReason: 'Sempre V-ing depois de can\'t help.' },
-    ],
-    feedback: {
-      anchor: "<b>Can't help</b> funciona tanto para um momento específico ('I can't help laughing right now') quanto para um padrão de comportamento ('She can't help stopping whenever she sees a cat'). O tempo verbal muda o sentido: presente = ainda acontece; passado = já aconteceu uma vez.",
-    },
-  },
-
-  // ── FASE 6: MONTAGEM — "can't help it" (idiom standalone) ──
-  {
-    type: 'blocks',
-    tag: '🧩 FASE 6: A EXPRESSÃO CAN’T HELP IT',
-    context: "Seu colega de trabalho fica batendo o pé embaixo da mesa o dia inteiro. Ele sabe que incomoda, mas admite que não consegue evitar — é do jeito dele, sem precisar especificar qual ação.",
-    question: 'Monte a frase que ele diria: "Eu sei, mas eu não consigo evitar."',
-    formula: "can't help it (idiom fixo, sem verbo depois)",
-    targetBlocks: ['I', 'know,', 'but', 'I', "can't", 'help', 'it'],
-    availableBlocks: ['I', 'know,', 'but', 'I', "can't", 'help', 'it', 'this'],
-    feedback: {
-      anchor: '<b>Can\'t help it</b> é uma expressão fixa e independente — usada quando você não vai especificar QUAL ação, só admite que não tem controle sobre o comportamento em geral.',
-      usageDetail: 'É sempre "it" aqui, nunca "this" ou outro pronome — é um bloco fixo, memorizável como uma unidade só.',
-    },
-  },
-
-  // ── FASE 7: COLOCAÇÕES COMUNS — notice, wonder, feel, smile ──
-  {
-    type: 'choice',
-    tag: '🔗 FASE 7: COLOCAÇÕES FREQUENTES',
-    context: 'Alguns verbos aparecem o tempo todo depois de "can\'t help" em conversas nativas: notice (notar), wonder (ficar imaginando), feel (sentir), smile (sorrir), think (pensar).',
-    question: "Complete: 'Eu não consigo deixar de imaginar o que teria acontecido se eu tivesse aceitado aquele emprego.'",
-    formula: "can't help + wondering/noticing/feeling + oração",
-    options: [
-      { text: "I can't help wondering what would have happened if I had taken that job.", correct: true, ptMeaning: 'Eu não consigo deixar de imaginar o que teria acontecido se eu tivesse aceitado aquele emprego.' },
-      { text: "I can't help to wonder what would have happened if I had taken that job.", correct: false, diffReason: 'Erro do "to" mais uma vez — é o erro mais comum nessa estrutura inteira.' },
-      { text: "I can't help imagine what would have happened if I had taken that job.", correct: false, diffReason: '"Imagine" no infinitivo sem "to" também está errado — precisa ser "imagining" (V-ing), ou trocar por "wondering", que é a colocação mais natural aqui.' },
-    ],
-    feedback: {
-      anchor: "\"Can't help wondering\" é uma das colocações mais comuns do inglês para expressar dúvidas persistentes que não saem da cabeça.",
-      usageDetail: 'Guarde esses 5 verbos que combinam demais com "can\'t help": wondering, noticing, feeling, smiling, thinking.',
-    },
-  },
-
-  // ── FASE 8: MONTAGEM — outro contexto (hábito físico) ──
-  {
-    type: 'blocks',
-    tag: '🧩 FASE 8: HÁBITO FÍSICO',
-    context: 'Durante provas ou momentos de estresse, você morde as unhas sem perceber — é automático.',
-    question: 'Monte: "Eu não consigo evitar roer as unhas quando estou nervoso(a)."',
-    formula: "can't help + V-ing",
-    targetBlocks: ['I', "can't", 'help', 'biting', 'my', 'nails', 'when', "I'm", 'nervous'],
-    availableBlocks: ['I', "can't", 'help', 'biting', 'my', 'nails', 'when', "I'm", 'nervous', 'to', 'bite'],
-    feedback: {
-      anchor: 'Mais um exemplo de reação/hábito físico incontrolável usando a estrutura fixa <b>can\'t help + V-ing</b>.',
-    },
-  },
-
-  // ── FASE 9: TESTE CRUZADO — can help vs can't help ──
-  {
-    type: 'choice',
-    tag: '⚖️ FASE 9: HELP (VERBO NORMAL) vs CAN\'T HELP (IDIOM)',
-    context: 'Seu chefe está sobrecarregado com um relatório. Você quer se oferecer para ajudá-lo de verdade — usando "help" no sentido literal de "auxiliar".',
-    question: 'Qual frase usa "help" como verbo normal (oferecendo assistência real), e não como o idiom de reação involuntária?',
-    formula: 'help + alguém  (verbo comum) vs  can\'t help + V-ing (idiom)',
-    options: [
-      { text: 'Can I help you with that report?', correct: true, ptMeaning: 'Posso te ajudar com esse relatório? (oferta real de assistência)' },
-      { text: "I can't help finishing that report for you.", correct: false, ptMeaning: 'Isso soaria como "não consigo evitar terminar seu relatório" — sentido estranho e não é uma oferta de ajuda.', diffReason: 'Aqui "can\'t help + V-ing" seria interpretado como reação involuntária, não como oferta de ajuda — confundiria completamente a mensagem que você quer passar.' },
-      { text: "I can't help you with that report, but I want to.", correct: false, ptMeaning: 'Essa até faz sentido gramaticalmente, mas diz o oposto do que você quer (que você NÃO pode ajudar).', diffReason: 'Aqui "can\'t help" está sendo usado como o verbo comum "help" (auxiliar) — o que é válido, mas muda completamente a intenção da frase para "eu não posso te ajudar", não uma oferta.' },
-    ],
-    feedback: {
-      anchor: "\"Help\" tem dois usos completamente diferentes: (1) verbo comum, significando 'auxiliar alguém' — 'Can I help you?'; (2) dentro do chunk fixo 'can't help + V-ing', significando 'não consigo evitar'. O contexto é o que diferencia os dois.",
-      usageDetail: "Regra prática: se depois de 'help' vier uma PESSOA (help you, help him), é o verbo comum. Se vier um VERBO-ING (help laughing, help noticing), é o idiom de reação involuntária.",
-    },
-  },
-
-  // ── FASE 10: PRODUÇÃO CRONOMETRADA — pensar rápido ──
-  {
-    type: 'choice',
-    tag: '⏱️ FASE 10: PRODUÇÃO RÁPIDA',
-    isResponseBuilder: true,
-    showThoughtBubble: true,
-    thoughtText: 'Every time I see old photos, I get emotional.',
-    context: 'Uma amiga te mostra fotos antigas da faculdade. Você sente um nó na garganta, sem conseguir evitar — é automático toda vez que vê fotos assim.',
-    question: 'Rápido — como você descreve essa reação em inglês?',
-    formula: "can't help + V-ing",
-    options: [
-      { text: "I can't help getting emotional when I see old photos.", correct: true, ptMeaning: 'Não consigo evitar ficar emotivo(a) quando vejo fotos antigas.' },
-      { text: "I can't help to get emotional when I see old photos.", correct: false, diffReason: 'O erro do "to" sob pressão de tempo é o mais comum — respire e lembre: sempre V-ing.' },
-      { text: "I don't can help getting emotional when I see old photos.", correct: false, diffReason: '"Can\'t" já é a forma negativa completa — nunca se usa "don\'t can". A negação de "can" é sempre "can\'t"/"cannot", nunca com "do-support".' },
-    ],
-    feedback: {
-      anchor: 'Sob pressão de tempo, o erro mais comum é inserir "to". Reforce: NUNCA "to" depois de can\'t help — sempre V-ing.',
-    },
-  },
-
-  // ── FASE 11: MATCHING — consolidação final ──
-  {
-    type: 'matching',
-    tag: '🔗 FASE 11: CONSOLIDAÇÃO',
-    context: 'Última etapa: uma última revisão emparelhando frases nativas com seus significados em português.',
-    question: 'Uma cada vez: toque na frase em inglês e depois na tradução correspondente.',
-    formula: "can't help + V-ing / can't help but + verbo base / can't help it",
-    pairs: [
-      { id: 1, eng: "I can't help laughing at his jokes.", pt: 'Não consigo evitar rir das piadas dele.' },
-      { id: 2, eng: 'She can\'t help but smile.', pt: 'Ela não consegue deixar de sorrir.' },
-      { id: 3, eng: "He can't help it, it's just who he is.", pt: 'Ele não consegue evitar, é do jeito dele mesmo.' },
-      { id: 4, eng: "I can't help feeling nervous before exams.", pt: 'Não consigo deixar de me sentir nervoso(a) antes de provas.' },
-      { id: 5, eng: 'They can\'t help admiring her work.', pt: 'Eles não conseguem deixar de admirar o trabalho dela.' },
-    ],
-    feedback: {
-      anchor: 'Você completou o conceito "can\'t help" — a estrutura nativa para reações e comportamentos que fogem do seu controle consciente.',
-      usageDetail: "Resumo: <b>can't help + V-ing</b> (padrão, falado) · <b>can't help but + verbo base</b> (formal, escrito) · <b>can't help it</b> (idiom standalone, sem especificar a ação).",
-    },
-  },
-],
+            {
+              "type": "investigate",
+              "tag": "🔎 FASE 1: CONTEXT INVESTIGATION",
+              "pickCount": 2,
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Nina",
+              "chatMessage": "Dave is telling the goat story again. I'm trying to stay serious, I swear, but I can't help laughing every single time. Sorry, I can't help you with the slides tonight.",
+              "context": "Leia a cena em inglês, sem traduzir tudo. Há 5 pistas, mas só 2 se conectam: uma mostra a expressão e a outra confirma o que ela quer dizer. Cuidado: palavras parecidas podem enganar.",
+              "question": "Marque as 2 pistas que se conectam e provam que a reação escapa do controle da pessoa.",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "options": [
+                {
+                  "text": "can't help laughing",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consegue evitar rir."
+                },
+                {
+                  "text": "I'm trying to stay serious",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Estou tentando ficar séria."
+                },
+                {
+                  "text": "can't help you with the slides",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Não posso te ajudar com os slides.",
+                  "diffReason": "<strong>PEGADINHA DAS MESMAS PALAVRAS.</strong> Aqui <i>help</i> é ajudar alguém com uma tarefa. Não há reação involuntária.",
+                  "errType": "pegadinha"
+                },
+                {
+                  "text": "telling the goat story again",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Contando a história da cabra de novo.",
+                  "diffReason": "<strong>É o que provoca a reação</strong>, não a expressão nem a prova de que ela não controla.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "every single time",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Toda vez.",
+                  "diffReason": "<strong>Mostra repetição, não falta de controle.</strong> Alguém pode rir de propósito toda vez.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "<strong>Can't help laughing</strong> é a expressão e <strong>I'm trying to stay serious</strong> prova o sentido: ela tenta se controlar e não consegue. Em \"can't help you\", o verbo é ajudar outra pessoa.",
+                "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: can't help <b>laughing</b>. Se vier uma pessoa (can't help <b>you</b>), o sentido muda para \"não posso te ajudar\"."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🎯 FASE 2: SÓ UMA ENCAIXA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Marta",
+              "chatMessage": "Why are you crying at a commercial? 😂",
+              "context": "Intenção: explicar que é uma reação que você não consegue controlar. Várias respostas parecem corretas, mas só uma combina com essa intenção.",
+              "question": "Qual resposta combina com a intenção?",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "options": [
+                {
+                  "text": "I can't help crying. It gets me every time.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consigo evitar chorar. Isso me pega sempre."
+                },
+                {
+                  "text": "I can't stop crying. It gets me every time.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consigo parar de chorar. Isso me pega sempre.",
+                  "diffReason": "<strong>FUNCIONA, MAS NÃO É A MELHOR.</strong> <i>Can't stop</i> é não conseguir parar algo que já está acontecendo. <i>Can't help</i> é a reação que escapa, que é o que \"gets me every time\" mostra.",
+                  "errType": "quase"
+                },
+                {
+                  "text": "I can't stop to cry. It gets me every time.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consigo parar para chorar.",
+                  "diffReason": "<strong>ERRO DE REGÊNCIA.</strong> <i>Stop to cry</i> = parar o que fazia para chorar. O sentido muda totalmente.",
+                  "errType": "regencia"
+                },
+                {
+                  "text": "I don't help crying. It gets me every time.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu não ajudo chorar.",
+                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> \"Não ajudo\" não existe nesse sentido; o bloco é <i>can't help + -ing</i>.",
+                  "errType": "literal"
+                }
+              ],
+              "feedback": {
+                "anchor": "A intenção era mostrar uma reação <strong>involuntária</strong>: <strong>can't help crying</strong>. <i>Can't stop</i> serve quando você já está fazendo e não consegue parar.",
+                "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: can't help <b>laughing</b>. Se vier uma pessoa (can't help <b>you</b>), o sentido muda para \"não posso te ajudar\"."
+              }
+            },
+            {
+              "type": "transfer",
+              "tag": "🌍 FASE 3: MESMA EXPRESSÃO, OUTRO LUGAR",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Veja a expressão na situação 1. Depois ela reaparece em ambientes bem diferentes: a forma pode mudar um pouco, mas a expressão continua a mesma.",
+              "question": "Para cada nova situação, escolha o que a expressão quer dizer ali.",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "learn": {
+                "env": "😂 Amigos",
+                "sentence": "I can't help laughing at his jokes.",
+                "expr": "can't help laughing",
+                "situation": "Um amigo conta piadas e a pessoa ri sem conseguir se segurar."
+              },
+              "steps": [
+                {
+                  "env": "🏢 Profissional",
+                  "sentence": "I can't help noticing that the numbers don't add up.",
+                  "expr": "can't help noticing",
+                  "situation": "Alguém repara num erro na planilha durante a reunião.",
+                  "options": [
+                    {
+                      "text": "Não consegue deixar de notar: a percepção escapa, mesmo no trabalho",
+                      "correct": true,
+                      "engMeaning": "",
+                      "ptMeaning": ""
+                    },
+                    {
+                      "text": "Não pode ajudar ninguém com os números",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>PEGADINHA DO SENTIDO.</strong> \"Não posso ajudar\" é o sentido de <i>help</i> + pessoa. Aqui o bloco é <i>can't help + -ing</i>: a reação escapa.",
+                      "errType": "literal"
+                    },
+                    {
+                      "text": "Faz questão de não notar nada",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO OPOSTO.</strong> A expressão diz que a pessoa NÃO escolhe: a reação vem sozinha.",
+                      "errType": "sentido"
+                    },
+                    {
+                      "text": "Notou porque decidiu conferir com calma",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Isso descreve uma decisão da pessoa; a expressão fala de algo que escapa do controle.",
+                      "errType": "sentido"
+                    }
+                  ]
+                },
+                {
+                  "env": "💒 Emoção",
+                  "sentence": "She can't help crying at weddings.",
+                  "expr": "can't help crying",
+                  "situation": "Uma tia que sempre chora em casamentos.",
+                  "options": [
+                    {
+                      "text": "Chora sem conseguir evitar",
+                      "correct": true,
+                      "engMeaning": "",
+                      "ptMeaning": ""
+                    },
+                    {
+                      "text": "Não pode ajudar o casamento chorando",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>PEGADINHA DO SENTIDO.</strong> \"Não posso ajudar\" é o sentido de <i>help</i> + pessoa. Aqui o bloco é <i>can't help + -ing</i>: a reação escapa.",
+                      "errType": "literal"
+                    },
+                    {
+                      "text": "Chora de propósito, para chamar atenção",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO OPOSTO.</strong> A expressão diz que a pessoa NÃO escolhe: a reação vem sozinha.",
+                      "errType": "sentido"
+                    },
+                    {
+                      "text": "Chora porque decidiu emocionar os noivos",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Isso descreve uma decisão da pessoa; a expressão fala de algo que escapa do controle.",
+                      "errType": "sentido"
+                    }
+                  ]
+                }
+              ],
+              "feedback": {
+                "anchor": "Entre amigos, no trabalho e numa emoção, é sempre <b>can't help + -ing</b>: a reação escapa do controle.",
+                "usageDetail": "O núcleo é sempre <b>can't help + -ing</b> (ou couldn't, no passado). Com uma pessoa no meio (can't help <b>you</b>), o sentido muda."
+              }
+            },
+            {
+              "type": "detective",
+              "tag": "🕵️ FASE 4: DETETIVE DO SIGNIFICADO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios.",
+              "question": "Resolva um desafio por vez. Cada resposta traz o raciocínio e o porquê das outras opções.",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR (REAÇÃO INVOLUNTÁRIA)",
+              "passRate": 0.8,
+              "blocks": [
+                {
+                  "id": "b1",
+                  "title": "IDENTIFIQUE O SENTIMENTO",
+                  "goal": "Identifique o sentimento ou a atitude da fala."
+                },
+                {
+                  "id": "b2",
+                  "title": "INVESTIGUE O CONTEXTO",
+                  "goal": "Use as pistas da situação para interpretar a expressão."
+                },
+                {
+                  "id": "b3",
+                  "title": "DIFERENCIE OS SIGNIFICADOS",
+                  "goal": "Compare a expressão com ideias parecidas, mas diferentes."
+                },
+                {
+                  "id": "b4",
+                  "title": "ENCONTRE A PISTA",
+                  "goal": "Escolha o trecho que justifica a interpretação."
+                },
+                {
+                  "id": "b5",
+                  "title": "DESAFIO DE INTERPRETAÇÃO",
+                  "goal": "Interprete uma situação mais longa, sem dica explícita."
+                }
+              ],
+              "challenges": [
+                {
+                  "block": "b1",
+                  "id": "ch-01",
+                  "title": "O DISCURSO DO PAI",
+                  "level": 1,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Marcos assiste ao discurso do pai na formatura da irmã.",
+                  "lines": [
+                    {
+                      "who": "Marcos",
+                      "text": "I told myself I wouldn't cry, but I can't help crying every time Dad talks about her."
+                    }
+                  ],
+                  "question": "O que Marcos está expressando?",
+                  "options": [
+                    {
+                      "text": "Ele escolheu chorar para chamar atenção.",
+                      "correct": false,
+                      "why": "Ele disse a si mesmo que não ia chorar: não é uma escolha."
+                    },
+                    {
+                      "text": "Ele tentou se conter, mas a emoção escapa e ele chora mesmo assim.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele está pedindo ajuda ao pai.",
+                      "correct": false,
+                      "why": "Aqui \"help\" não é pedir ajuda: faz parte de \"can't help + -ing\"."
+                    },
+                    {
+                      "text": "Ele não sente nada durante o discurso.",
+                      "correct": false,
+                      "why": "Ele chora toda vez que o pai fala dela: sente muito."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"I told myself I wouldn't cry, but...\" mostra o esforço que falhou. \"Can't help crying\" é a reação que escapa do controle.",
+                  "skill": "Reconhecer uma reação involuntária por meio de pistas contextuais."
+                },
+                {
+                  "block": "b1",
+                  "id": "ch-02",
+                  "title": "A PIADA DO TIO",
+                  "level": 1,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Carol escuta o tio contar a mesma piada pela décima vez.",
+                  "lines": [
+                    {
+                      "who": "Carol",
+                      "text": "It's not even funny anymore, but I can't help smiling when he gets to the punchline."
+                    }
+                  ],
+                  "question": "Qual é a melhor interpretação da fala de Carol?",
+                  "options": [
+                    {
+                      "text": "Carol sorri sem querer, mesmo que a piada já tenha perdido a graça.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Carol decidiu sorrir por educação.",
+                      "correct": false,
+                      "why": "Se fosse decisão, o inglês usaria algo como \"I smile politely\". A expressão diz que o sorriso escapa."
+                    },
+                    {
+                      "text": "Carol não pode ajudar o tio a contar a piada.",
+                      "correct": false,
+                      "why": "Sem uma pessoa depois de \"help\" e com -ing (smiling), o bloco é \"não conseguir evitar\"."
+                    },
+                    {
+                      "text": "Carol está brava com o tio.",
+                      "correct": false,
+                      "why": "Ela sorri: não há sinal de raiva."
+                    }
+                  ],
+                  "feedback": "Correto! O contraste \"not even funny anymore, but...\" mostra que o sorriso vem sozinho.",
+                  "skill": "Relacionar a expressão à reação que acontece apesar da vontade."
+                },
+                {
+                  "block": "b2",
+                  "id": "ch-03",
+                  "title": "AJUDAR OU NÃO CONSEGUIR EVITAR?",
+                  "level": 2,
+                  "tags": [
+                    "amigos"
+                  ],
+                  "situation": "Duas amigas combinam a mudança de uma delas.",
+                  "lines": [
+                    {
+                      "who": "Bruna",
+                      "text": "Can you help me move on Saturday?"
+                    },
+                    {
+                      "who": "Lia",
+                      "text": "I can't help you on Saturday. I have a shift at the hospital."
+                    }
+                  ],
+                  "question": "O que \"can't help you\" indica na fala de Lia?",
+                  "options": [
+                    {
+                      "text": "Lia não consegue evitar ajudar a Bruna.",
+                      "correct": false,
+                      "why": "O contexto é de recusa por causa do plantão, não de reação involuntária."
+                    },
+                    {
+                      "text": "Lia não pode ajudar a Bruna no sábado.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Lia reage sem querer à pergunta da Bruna.",
+                      "correct": false,
+                      "why": "Não há reação emocional na fala dela."
+                    },
+                    {
+                      "text": "Lia está ansiosa para ajudar.",
+                      "correct": false,
+                      "why": "Ela diz que tem plantão: está recusando."
+                    }
+                  ],
+                  "feedback": "Isso mesmo. Com uma pessoa depois (\"can't help you\"), o verbo help é ajudar alguém. Já \"can't help + -ing\" (can't help laughing) é a reação que escapa.",
+                  "skill": "Diferenciar \"can't help + pessoa\" (ajudar) de \"can't help + -ing\" (não conseguir evitar)."
+                },
+                {
+                  "block": "b2",
+                  "id": "ch-04",
+                  "title": "O CHEIRO DA PADARIA",
+                  "level": 2,
+                  "tags": [
+                    "dia a dia"
+                  ],
+                  "situation": "Rafa passa todo dia em frente a uma padaria enquanto faz dieta.",
+                  "lines": [
+                    {
+                      "who": "Rafa",
+                      "text": "I'm on a diet, but I can't help going in every time I smell the fresh bread."
+                    }
+                  ],
+                  "question": "Qual é a melhor interpretação?",
+                  "options": [
+                    {
+                      "text": "Rafa entra na padaria porque trabalha lá.",
+                      "correct": false,
+                      "why": "Não há pista de trabalho: ele faz dieta e entra pelo cheiro."
+                    },
+                    {
+                      "text": "Rafa quer evitar a padaria, mas acaba entrando toda vez.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Rafa não pode ajudar na padaria.",
+                      "correct": false,
+                      "why": "\"Can't help going\" é não conseguir evitar ir; não tem a ver com ajudar alguém."
+                    },
+                    {
+                      "text": "Rafa nunca entra na padaria.",
+                      "correct": false,
+                      "why": "Ele diz \"every time\": ele entra sempre."
+                    }
+                  ],
+                  "feedback": "Correto! \"I'm on a diet, but...\" cria o contraste: ele sabe que deveria evitar, mas o cheiro vence.",
+                  "skill": "Perceber o contraste entre o que a pessoa quer e o que acontece."
+                },
+                {
+                  "block": "b3",
+                  "id": "ch-05",
+                  "title": "QUAL FRASE MOSTRA UMA REAÇÃO INVOLUNTÁRIA?",
+                  "level": 1,
+                  "tags": [
+                    "amigos"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Em qual alternativa a reação acontece sem a pessoa conseguir evitar?",
+                  "options": [
+                    {
+                      "text": "\"I can't help you with the homework tonight.\"",
+                      "correct": false,
+                      "why": "Aqui é não poder ajudar alguém com a tarefa."
+                    },
+                    {
+                      "text": "\"I can't help laughing at that video.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I don't want to laugh at that video.\"",
+                      "correct": false,
+                      "why": "Fala do que a pessoa quer, não de algo que escapa."
+                    },
+                    {
+                      "text": "\"I can stop laughing whenever I want.\"",
+                      "correct": false,
+                      "why": "Diz que a pessoa controla a reação: o oposto."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Can't help laughing\" descreve a risada que escapa do controle.",
+                  "skill": "Distinguir reação involuntária, recusa de ajuda, desejo e controle."
+                },
+                {
+                  "block": "b3",
+                  "id": "ch-06",
+                  "title": "PARECIDAS, MAS DIFERENTES",
+                  "level": 2,
+                  "tags": [
+                    "vizinhos"
+                  ],
+                  "situation": "Ana sabe que os vizinhos dormem, mas ouve a música favorita.",
+                  "lines": [
+                    {
+                      "who": "Ana",
+                      "text": "I know the neighbors are sleeping, but I can't help singing along."
+                    }
+                  ],
+                  "question": "Qual frase combina com o que Ana diz?",
+                  "options": [
+                    {
+                      "text": "\"I decided to sing along on purpose.\"",
+                      "correct": false,
+                      "why": "Ela diz que sabe que não deveria: não foi decisão."
+                    },
+                    {
+                      "text": "\"I can't stop myself from singing along.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I'm not able to help the singer.\"",
+                      "correct": false,
+                      "why": "Isso é ajudar o cantor; a frase de Ana é sobre a reação dela."
+                    },
+                    {
+                      "text": "\"I'm trying to sing, but I can't.\"",
+                      "correct": false,
+                      "why": "Fala de não conseguir cantar, o oposto: ela canta sem querer."
+                    }
+                  ],
+                  "feedback": "Correto! \"Can't help singing\" equivale a \"não consigo me impedir de cantar\".",
+                  "skill": "Reformular a expressão com outras palavras mantendo o sentido."
+                },
+                {
+                  "block": "b4",
+                  "id": "ch-07",
+                  "title": "O TRECHO REVELADOR",
+                  "level": 2,
+                  "tags": [
+                    "casa"
+                  ],
+                  "situation": "Dudu fala do cachorro novo da família.",
+                  "lines": [
+                    {
+                      "who": "Dudu",
+                      "text": "Mom said no more treats on the sofa. But when he looks at me like that, I can't help giving him one."
+                    }
+                  ],
+                  "question": "Qual trecho é a pista mais forte de que Dudu não consegue se controlar?",
+                  "options": [
+                    {
+                      "text": "\"Mom said no more treats on the sofa.\"",
+                      "correct": false,
+                      "why": "É a regra; mostra o contraste, mas não é a reação em si."
+                    },
+                    {
+                      "text": "\"I can't help giving him one.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"on the sofa\"",
+                      "correct": false,
+                      "why": "É só o lugar."
+                    },
+                    {
+                      "text": "\"when he looks at me like that\"",
+                      "correct": false,
+                      "why": "É o gatilho; a pista direta da falta de controle é a expressão."
+                    }
+                  ],
+                  "feedback": "Isso mesmo! A expressão está em \"I can't help giving him one\". O gatilho (o olhar do cachorro) explica o porquê.",
+                  "skill": "Localizar evidências textuais que sustentam uma interpretação."
+                },
+                {
+                  "block": "b4",
+                  "id": "ch-08",
+                  "title": "A PISTA ESTÁ NO DIÁLOGO",
+                  "level": 2,
+                  "tags": [
+                    "amigos"
+                  ],
+                  "situation": "Nina e Pedro estão numa sala quando alguém cai da cadeira.",
+                  "lines": [
+                    {
+                      "who": "Nina",
+                      "text": "Why are you laughing? Tom just fell off his chair!"
+                    },
+                    {
+                      "who": "Pedro",
+                      "text": "I know, I'm sorry! I can't help it. It's just so funny."
+                    }
+                  ],
+                  "question": "Qual informação mostra que Pedro não está rindo de propósito?",
+                  "options": [
+                    {
+                      "text": "Ele diz que Tom caiu da cadeira.",
+                      "correct": false,
+                      "why": "Quem diz isso é a Nina."
+                    },
+                    {
+                      "text": "Ele pede desculpa e diz \"I can't help it\".",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele diz que Tom já está bem.",
+                      "correct": false,
+                      "why": "Essa informação não aparece no diálogo."
+                    },
+                    {
+                      "text": "Ele conta que vai ajudar Tom.",
+                      "correct": false,
+                      "why": "Ele não fala de ajudar Tom."
+                    }
+                  ],
+                  "feedback": "Correto! O pedido de desculpa mostra que Pedro sabe que não deveria rir. \"I can't help it\" quer dizer que a reação escapa.",
+                  "skill": "Relacionar uma fala à informação anterior ou posterior no diálogo."
+                },
+                {
+                  "block": "b5",
+                  "id": "ch-09",
+                  "title": "UMA MENSAGEM",
+                  "level": 2,
+                  "tags": [
+                    "casamento"
+                  ],
+                  "situation": "Uma mensagem sobre o vídeo de um casamento.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Hi, Lu! I watched the wedding video last night. When the groom saw his bride walking in, he started to cry. I tried to stay calm, but I couldn't help crying too. My sister laughed at me, and then she couldn't help crying either!"
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a mensagem?",
+                  "options": [
+                    {
+                      "text": "A pessoa e a irmã se emocionaram com o vídeo e choraram sem conseguir evitar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "A pessoa não gostou do casamento.",
+                      "correct": false,
+                      "why": "O texto fala de emoção, não de desgosto."
+                    },
+                    {
+                      "text": "A pessoa não pôde ajudar no casamento.",
+                      "correct": false,
+                      "why": "\"Couldn't help crying\" é não conseguir evitar chorar, não ajudar em algo."
+                    },
+                    {
+                      "text": "A pessoa decidiu não chorar e conseguiu.",
+                      "correct": false,
+                      "why": "Ela tentou ficar calma, mas chorou."
+                    }
+                  ],
+                  "feedback": "Excelente! \"I tried to stay calm, but I couldn't help crying\" e \"she couldn't help crying either\" mostram a emoção que escapa duas vezes.",
+                  "skill": "Interpretar uma mensagem completa, reunindo diferentes pistas."
+                },
+                {
+                  "block": "b5",
+                  "id": "ch-10",
+                  "title": "INTERPRETE SEM A EXPRESSÃO",
+                  "level": 3,
+                  "tags": [
+                    "casa"
+                  ],
+                  "situation": "Uma pessoa conta como reage quando chega em casa:",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "I'm supposed to be strict and ignore him when I get home. But he runs to the door, wags his tail, and, well, I just smile and pick him up every single time."
+                    }
+                  ],
+                  "question": "Mesmo sem usar \"can't help\", qual atitude a pessoa demonstra?",
+                  "options": [
+                    {
+                      "text": "Age por impulso, contra o que sabe que deveria fazer.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Segue o plano com disciplina.",
+                      "correct": false,
+                      "why": "Ela diz \"I'm supposed to\", mas faz o contrário."
+                    },
+                    {
+                      "text": "Não gosta do cachorro.",
+                      "correct": false,
+                      "why": "Ela sorri e pega o cachorro no colo."
+                    },
+                    {
+                      "text": "Decidiu mudar a regra com calma.",
+                      "correct": false,
+                      "why": "Não há decisão: ela cede \"every single time\"."
+                    }
+                  ],
+                  "feedback": "Correto! O contraste entre \"I'm supposed to\" e \"I just smile and pick him up\" mostra o mesmo sentido de \"can't help smiling\" sem usar a expressão.",
+                  "skill": "Transferir a compreensão do significado para uma situação em que a expressão-alvo não aparece."
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "tag": "🧩 FASE 5: CONSTRUA A FRASE",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Monte a frase tocando nas peças. Atenção: há peças a mais, nem todas entram. O objetivo não é só acertar a ordem, é entender por que cada peça fica no lugar dela.",
+              "question": "Construa a frase: “Não consigo evitar rir.”",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "thinkQs": [
+                "Quem reage? Que peça abre a frase?",
+                "“Can't” é verbo auxiliar: onde ele entra e ele recebe -s?",
+                "Que duas peças formam o bloco da expressão?",
+                "Depois de “can't help” entra “laughing” ou “laugh”? E o que muda se aparecer “you”?"
+              ],
+              "targetBlocks": [
+                "I",
+                "can't",
+                "help",
+                "laughing"
+              ],
+              "availableBlocks": [
+                "I",
+                "can't",
+                "help",
+                "laughing",
+                "laugh",
+                "you"
+              ],
+              "pieceNotes": {
+                "laugh": "<strong>laugh</strong> não entra: depois de can't help o verbo vai para -ing (laughing).",
+                "you": "<strong>you</strong> muda o sentido: “can't help you” é “não posso te ajudar”. Aqui a ideia é a reação que escapa, então não há pessoa depois de help."
+              },
+              "explain": [
+                {
+                  "pieces": "I",
+                  "why": "O sujeito abre a frase: quem não consegue se segurar."
+                },
+                {
+                  "pieces": "can't",
+                  "why": "É um auxiliar (modal) negativo. Vem logo depois do sujeito e nunca recebe -s."
+                },
+                {
+                  "pieces": "help",
+                  "why": "Cola em “can't”: o bloco é can't help. Aqui help não é ajudar, é evitar."
+                },
+                {
+                  "pieces": "laughing",
+                  "why": "Depois de can't help vem o verbo em -ing: é a reação que escapa."
+                }
+              ],
+              "feedback": {
+                "anchor": "Montagem: <strong>I can't help laughing</strong>. O bloco <b>can't help</b> pede um verbo em -ing logo depois.",
+                "usageDetail": "Estrutura: <b>sujeito + can't/couldn't + help + verbo com -ing</b>. Sem pessoa depois de help: com uma pessoa (can't help <b>you</b>), o sentido vira \"não posso te ajudar\"."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "💬 FASE 6: COMPLETE A CONVERSA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Bia",
+              "chatMessage": "Your cat just fell off the sofa. Again. 😂<br><b>Você:</b> I know, [ ... ]",
+              "context": "Leia a conversa inteira antes de escolher. A resposta precisa combinar com o clima e com a gramática.",
+              "question": "Qual resposta completa a conversa do jeito mais natural?",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "options": [
+                {
+                  "text": "I can't help laughing.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consigo evitar rir."
+                },
+                {
+                  "text": "I can't help to laugh.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Faltou o -ing.",
+                  "diffReason": "<strong>FALTOU O -ING.</strong> O verbo depois de \"can't help\" leva -ing.",
+                  "errType": "regencia"
+                },
+                {
+                  "text": "I can't help you laughing.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Não posso te ajudar rindo.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Com \"you\", \"help\" vira ajudar: a frase muda de sentido.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "A cena é de graça involuntária: <strong>I can't help laughing</strong>.",
+                "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: é uma reação que escapa do controle."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "⚡ FASE 7: RESPOSTA RÁPIDA",
+              "isResponseBuilder": true,
+              "showThoughtBubble": true,
+              "thoughtText": "Every time I see old photos, I get emotional.",
+              "context": "Uma amiga te mostra fotos antigas da faculdade. Você sente um nó na garganta, sem conseguir evitar — é automático toda vez que vê fotos assim.",
+              "question": "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
+              "formula": "can't help + V-ing",
+              "options": [
+                {
+                  "text": "I can't help getting emotional when I see old photos.",
+                  "correct": true,
+                  "ptMeaning": "Não consigo evitar ficar emotivo(a) quando vejo fotos antigas."
+                },
+                {
+                  "text": "I can't help to get emotional when I see old photos.",
+                  "correct": false,
+                  "diffReason": "O erro do \"to\" sob pressão de tempo é o mais comum — respire e lembre: sempre V-ing."
+                },
+                {
+                  "text": "I don't can help getting emotional when I see old photos.",
+                  "correct": false,
+                  "diffReason": "\"Can't\" já é a forma negativa completa — nunca se usa \"don't can\". A negação de \"can\" é sempre \"can't\"/\"cannot\", nunca com \"do-support\"."
+                }
+              ],
+              "feedback": {
+                "anchor": "Sob pressão de tempo, o erro mais comum é inserir \"to\". Reforce: NUNCA \"to\" depois de can't help — sempre V-ing."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "isFlash": true,
+              "flashSeconds": 4,
+              "flashText": "\"I <b>can't help laughing</b> at his jokes.\"",
+              "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa quis dizer.",
+              "question": "O que a pessoa quer dizer?",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "options": [
+                {
+                  "text": "Ri das piadas dele sem conseguir se conter",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Reação involuntária."
+                },
+                {
+                  "text": "Não pode ajudar a rir",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Tradução palavra por palavra.",
+                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar: em \"can't help laughing\" ele quer dizer evitar, conter-se.",
+                  "errType": "literal"
+                },
+                {
+                  "text": "Não ri das piadas dele",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Sentido contrário.",
+                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> O riso acontece, mesmo sem querer.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "Reação que escapa: <strong>can't help laughing</strong>.",
+                "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: é uma reação que escapa do controle."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🔀 FASE 9: OUTRAS FORMAS",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "O bloco muda de forma: passado, \"it\", \"but\" e formal. Aqui você precisa reconhecer cada uma.",
+              "question": "Qual frase fala de algo que JÁ aconteceu (sem querer)?",
+              "formula": "COULDN'T HELP",
+              "options": [
+                {
+                  "text": "I couldn't help laughing at the wedding.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consegui evitar rir no casamento."
+                },
+                {
+                  "text": "I can't help laughing at weddings.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Não consigo evitar rir em casamentos.",
+                  "diffReason": "<strong>TEMPO.</strong> \"Can't\" fala do presente ou do hábito, não de um fato único.",
+                  "errType": "tempo"
+                },
+                {
+                  "text": "I won't help laughing at the wedding.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Não vou ajudar a rir.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Won't\" é futuro/recusa, não reação que já aconteceu.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "<b>Couldn't help</b> + -ing marca a reação que já aconteceu.",
+                "usageDetail": "Presente: can't help. Passado: couldn't help."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🏁 FASE 10: PROVA FINAL",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Jo",
+              "chatMessage": "Sorry I'm late to the meeting. I stayed to watch the cat video again. I really <b>can't help it</b>.",
+              "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
+              "question": "O que a pessoa quis dizer?",
+              "formula": "CAN'T HELP IT",
+              "options": [
+                {
+                  "text": "Não conseguiu se conter",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Reação irresistível."
+                },
+                {
+                  "text": "Não conseguiu ajudar no vídeo",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Tradução palavra por palavra.",
+                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar.",
+                  "errType": "literal"
+                },
+                {
+                  "text": "Não quis se atrasar",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Sentido diferente.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> O foco é que ele não se conteve diante do vídeo.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "Você reconheceu <b>can't help it</b> num texto novo.",
+                "usageDetail": "Sem verbo depois, o \"it\" fecha o bloco."
+              }
+            }
+          ],
         },
         {
           id: 'used-to',
@@ -1198,210 +2096,940 @@
             { icon: '✅', word: 'BE USED TO', meaning: 'Estar acostumado (hoje)' },
             { icon: '🔄', word: 'GET USED TO', meaning: 'Processo de se acostumar' },
           ],
+          beforeAfter: [0, 9], // Fase 1 (início) × Fase 10 (fim): o resumo compara as duas
           phases: [
-  // ── FASE 1: RECONHECIMENTO — hábito do passado que não existe mais ──
-  {
-    type: 'choice',
-    tag: '🕰️ FASE 1: RECONHECIMENTO',
-    showTimeline: true,
-    timelineBadge: 'PASSADO — NÃO MAIS VERDADE HOJE',
-    timelineText: 'Quando criança, você jogava futebol todos os dias. Hoje você nem lembra da última vez que jogou.',
-    context: 'Um amigo pergunta sobre seus hobbies de infância.',
-    question: 'Qual frase descreve corretamente esse hábito que existia, mas acabou?',
-    formula: 'used to + verbo base',
-    options: [
-      { text: 'I used to play soccer every day.', correct: true, ptMeaning: 'Eu costumava jogar futebol todos os dias.' },
-      { text: 'I use to play soccer every day.', correct: false, ptMeaning: 'Erro comum de grafia/tempo verbal.', diffReason: 'Para hábitos do passado que já acabaram, a forma é sempre <b>used to</b> (com -D), nunca "use to" — mesmo que o sujeito mude, "used" não flexiona.' },
-      { text: 'I am playing soccer every day since I was a child.', correct: false, ptMeaning: 'Isso sugere que você ainda joga hoje.', diffReason: 'O ponto central de "used to" é que o hábito <b>parou</b>. Essa opção com presente contínuo sugere continuidade até hoje — sentido oposto do que queremos dizer.' },
-    ],
-    feedback: {
-      anchor: "<b>Used to + verbo base</b> descreve um hábito ou estado que existia no passado, mas que definitivamente não é mais verdade hoje.",
-      usageDetail: 'É diferente de apenas usar o passado simples ("I played soccer yesterday" = um evento específico). "Used to" enfatiza que era um HÁBITO repetido que mudou.',
-    },
-  },
-
-  // ── FASE 2: MONTAGEM ──
-  {
-    type: 'blocks',
-    tag: '🧩 FASE 2: MONTAGEM',
-    context: 'Antes de se mudar para a cidade grande, sua avó morava numa fazenda pequena. Isso já faz muitos anos.',
-    question: 'Monte: "Minha avó costumava morar numa fazenda pequena."',
-    formula: 'used to + verbo base',
-    targetBlocks: ['My', 'grandmother', 'used', 'to', 'live', 'on', 'a', 'small', 'farm'],
-    availableBlocks: ['My', 'grandmother', 'used', 'to', 'live', 'on', 'a', 'small', 'farm', 'use', 'living'],
-    feedback: {
-      anchor: 'Repare: mesmo com o sujeito na 3ª pessoa ("grandmother"), a forma continua <b>used to</b>, nunca "uses to" ou "used to living".',
-      usageDetail: '"Used to" nunca varia por pessoa — é sempre a mesma forma fixa antes do verbo base.',
-    },
-  },
-
-  // ── FASE 3: A FORMA NEGATIVA — a regra que quase todo mundo erra ──
-  {
-    type: 'choice',
-    tag: '🚨 FASE 3: NEGATIVA (SEM O -D!)',
-    showChat: true,
-    chatSender: 'Bruno',
-    chatMessage: 'Cara, você sempre pediu café super doce, né? Lembro de você colocando tipo 3 colheres de açúcar!',
-    context: "Na verdade, isso nunca foi verdade sobre você. Você quer corrigir: 'Eu não costumava gostar de café doce.'",
-    question: 'Qual é a forma negativa gramaticalmente correta?',
-    formula: "didn't use to + verbo base  (SEM -D em \"use\")",
-    options: [
-      { text: "I didn't use to like sweet coffee.", correct: true, ptMeaning: 'Eu não costumava gostar de café doce.' },
-      { text: "I didn't used to like sweet coffee.", correct: false, ptMeaning: 'Muito comum na fala, mas gramaticalmente considerado incorreto.', diffReason: 'Como "didn\'t" já carrega o passado, o verbo depois dele volta para a forma BASE: "use" (sem -D). É a mesma lógica de "I didn\'t played" estar errado — "didn\'t" + verbo base, sempre.' },
-      { text: "I don't used to like sweet coffee.", correct: false, ptMeaning: 'Mistura presente ("don\'t") com passado ("used") — incoerente.', diffReason: '"Used to" é sempre sobre o passado. Não existe "don\'t used to" — o auxiliar de negação tem que ser "didn\'t" (passado), nunca "don\'t" (presente).' },
-    ],
-    feedback: {
-      anchor: "Regra de ouro: depois de qualquer auxiliar (didn't, did, don't, does), o verbo principal volta pra forma BASE. Por isso é <b>didn't use to</b> — sem o -D — mesmo sendo super comum ouvir \"didn't used to\" na fala informal.",
-      usageDetail: 'Compare com qualquer outro verbo: "I didn\'t use to..." segue a mesma regra de "I didn\'t go...", "I didn\'t see...".',
-    },
-  },
-
-  // ── FASE 4: A PERGUNTA ──
-  {
-    type: 'choice',
-    tag: '❓ FASE 4: FORMA DE PERGUNTA',
-    context: 'Você quer saber se seu colega de trabalho já morou fora do país antes.',
-    question: 'Qual é a pergunta correta usando "used to"?',
-    formula: 'Did + sujeito + use to + verbo base?',
-    options: [
-      { text: 'Did you use to live abroad?', correct: true, ptMeaning: 'Você costumava morar no exterior?' },
-      { text: 'Did you used to live abroad?', correct: false, diffReason: 'Mesma regra da negativa: depois de "did", o verbo volta pra forma base — "use", sem -D.' },
-      { text: 'Do you used to live abroad?', correct: false, diffReason: '"Used to" é sempre sobre o passado — a pergunta precisa do auxiliar "did" (passado), nunca "do" (presente).' },
-    ],
-    feedback: {
-      anchor: '<b>Did + sujeito + use to + verbo base</b> é a estrutura de pergunta correta. Assim como na negativa, "use" fica sem -D porque "did" já indica o passado.',
-    },
-  },
-
-  // ── FASE 5: A GRANDE ARMADILHA — "BE used to" não é sobre passado! ──
-  {
-    type: 'choice',
-    tag: '🚨 FASE 5: A ARMADILHA — "BE USED TO"',
-    showThoughtBubble: true,
-    thoughtText: "I'm used to waking up at 5 AM. It doesn't bother me anymore.",
-    context: 'Você trabalha em turnos de madrugada há anos. Já não estranha mais acordar às 5h — isso é completamente normal para você HOJE, no presente.',
-    question: 'Qual frase expressa corretamente que você está ACOSTUMADO com isso atualmente (não fala do passado)?',
-    formula: 'be (am/is/are) + used to + substantivo/V-ing',
-    options: [
-      { text: "I'm used to waking up at 5 AM.", correct: true, ptMeaning: 'Estou acostumado(a) a acordar às 5h. (é normal pra mim hoje)' },
-      { text: 'I used to wake up at 5 AM.', correct: false, ptMeaning: 'Isso significa "eu costumava acordar às 5h" — sugere que isso NÃO acontece mais.', diffReason: 'Essa é a confusão mais importante do chunk inteiro: <b>"used to" (sem "be")</b> fala de um hábito do PASSADO que já acabou. <b>"be used to"</b> fala de algo com que você está ACOSTUMADO agora, no presente. São gramática e sentido completamente diferentes!' },
-      { text: "I'm used to wake up at 5 AM.", correct: false, ptMeaning: 'Quase certo, mas o verbo está na forma errada.', diffReason: 'Depois de <b>be used to</b>, o verbo vai no gerúndio (V-ing) ou é um substantivo — nunca no infinitivo/base. "waking", não "wake".' },
-    ],
-    feedback: {
-      anchor: "<b>Be used to</b> (am/is/are used to) significa \"estar acostumado com algo\" — fala do PRESENTE, sobre familiaridade com uma situação. É gramaticalmente parecido com \"used to\" mas o sentido é diferente, e depois dele vem V-ING ou um substantivo, nunca o verbo base.",
-      usageDetail: 'Compare os dois: "I used to wake up early" (no passado, não faço mais isso) vs. "I\'m used to waking up early" (hoje em dia, isso é normal pra mim, estou acostumado).',
-    },
-  },
-
-  // ── FASE 6: MONTAGEM — "be used to + V-ing" ──
-  {
-    type: 'blocks',
-    tag: '🧩 FASE 6: MONTAGEM — BE USED TO',
-    context: 'Você se mudou para um país com inverno rigoroso há 10 anos. No começo era difícil, mas hoje o frio nem te incomoda mais.',
-    question: 'Monte: "Eu estou acostumado(a) com o frio agora."',
-    formula: 'be used to + substantivo/V-ing',
-    targetBlocks: ["I'm", 'used', 'to', 'the', 'cold', 'now'],
-    availableBlocks: ["I'm", 'used', 'to', 'the', 'cold', 'now', 'use'],
-    feedback: {
-      anchor: "Aqui \"cold\" é um substantivo (o frio), então vem direto depois de \"used to\", sem precisar de V-ing.",
-      usageDetail: '"Be used to" aceita tanto substantivo ("used to the cold") quanto V-ing ("used to waking up early") depois dele.',
-    },
-  },
-
-  // ── FASE 7: A TERCEIRA VARIANTE — "GET used to" (o processo) ──
-  {
-    type: 'choice',
-    tag: '🔄 FASE 7: GET USED TO (O PROCESSO)',
-    showEmailMockup: true,
-    emailTo: 'melhor.amiga@email.com',
-    emailSubject: 'Novidades do novo emprego',
-    emailBody: 'Ainda é estranho às vezes, mas ___ ao ritmo mais acelerado do escritório novo.',
-    context: 'Você começou um emprego novo há 3 semanas. Ainda não está 100% acostumado(a), mas está EM PROCESSO de se acostumar, pouco a pouco.',
-    question: 'Qual expressão indica esse processo de "se acostumando aos poucos"?',
-    formula: 'get used to + substantivo/V-ing  (processo, não estado)',
-    options: [
-      { text: "I'm getting used to the faster pace of the new office.", correct: true, ptMeaning: 'Estou me acostumando ao ritmo mais acelerado do escritório novo.' },
-      { text: "I'm used to the faster pace of the new office.", correct: false, ptMeaning: 'Isso soa como se você já estivesse 100% acostumado.', diffReason: '"Be used to" descreve um ESTADO já consolidado (já estou acostumado). Como você ainda está no meio do processo, o certo é <b>get used to</b> — que descreve a transição, o "se acostumando aos poucos".' },
-      { text: 'I used to get used to the faster pace.', correct: false, ptMeaning: 'Combinação sem sentido, misturando as duas estruturas.', diffReason: 'Você não pode combinar "used to" (hábito passado) com "get used to" (processo presente) na mesma frase dessa forma — são estruturas diferentes, não se empilham.' },
-    ],
-    feedback: {
-      anchor: "<b>Get used to</b> descreve o PROCESSO de se acostumar com algo — a transição, ainda em andamento. É diferente de \"be used to\" (já acostumado, estado consolidado) e de \"used to\" (hábito do passado que acabou).",
-      usageDetail: "As 3 variantes lado a lado: <br>• <b>used to</b> + verbo base = hábito do passado (acabou)<br>• <b>be used to</b> + subst./V-ing = acostumado (estado atual)<br>• <b>get used to</b> + subst./V-ing = se acostumando (processo)",
-    },
-  },
-
-  // ── FASE 8: TESTE CRUZADO — discriminar as 3 variantes ──
-  {
-    type: 'choice',
-    tag: '⚖️ FASE 8: TESTE CRUZADO',
-    context: 'Seu irmão mais novo vai começar a morar sozinho pela primeira vez. Você quer dizer: "Ele vai demorar pra se acostumar a cozinhar pra si mesmo."',
-    question: 'Qual estrutura descreve corretamente um processo que ainda vai ACONTECER (futuro, ainda não é hábito nem estado)?',
-    formula: 'get used to (processo, pode estar em qualquer tempo verbal)',
-    options: [
-      { text: "It's going to take him a while to get used to cooking for himself.", correct: true, ptMeaning: 'Vai demorar um tempo pra ele se acostumar a cozinhar pra si mesmo.' },
-      { text: "It's going to take him a while to use to cooking for himself.", correct: false, diffReason: 'Sem o "get" (ou "be"), "use to" sozinho não funciona como uma estrutura válida aqui — sempre precisa vir acompanhado de "get" ou "be".' },
-      { text: "It's going to take him a while to be used to cooking for himself.", correct: false, ptMeaning: 'Gramaticalmente estranho nesse contexto.', diffReason: '"Be used to" descreve o estado já alcançado, não a jornada de chegar lá. Quando você fala do PROCESSO ou da jornada até se acostumar (mesmo no futuro), o verbo certo é "get used to", não "be used to".' },
-    ],
-    feedback: {
-      anchor: "\"Get used to\" é o único das 3 variantes que funciona bem em qualquer tempo verbal para descrever a JORNADA de se acostumar — passado, presente ou futuro.",
-    },
-  },
-
-  // ── FASE 9: MONTAGEM FINAL — reforçando used to no negativo ──
-  {
-    type: 'blocks',
-    tag: '🧩 FASE 9: MONTAGEM — NEGATIVA',
-    context: 'Quando você era adolescente, você odiava vegetais. Hoje em dia você ama.',
-    question: 'Monte: "Eu não costumava gostar de vegetais."',
-    formula: "didn't use to + verbo base",
-    targetBlocks: ['I', "didn't", 'use', 'to', 'like', 'vegetables'],
-    availableBlocks: ['I', "didn't", 'use', 'to', 'like', 'vegetables', 'used'],
-    feedback: {
-      anchor: 'De novo: depois de "didn\'t", o verbo "use" fica na forma base, sem -D.',
-    },
-  },
-
-  // ── FASE 10: PRODUÇÃO CRONOMETRADA ──
-  {
-    type: 'choice',
-    tag: '⏱️ FASE 10: PRODUÇÃO RÁPIDA',
-    isResponseBuilder: true,
-    showTimeline: true,
-    timelineBadge: 'HOJE, JÁ NORMAL PRA VOCÊ',
-    timelineText: 'Você se mudou para um apartamento perto de uma linha de trem. No início o barulho te tirava do sério, mas já faz 2 anos e hoje você nem percebe mais.',
-    context: 'Um visitante pergunta: "Como você aguenta esse barulho de trem?!"',
-    question: 'Rápido — como você responde, no presente, que já não te incomoda mais?',
-    formula: 'be used to + substantivo/V-ing',
-    options: [
-      { text: "Honestly, I'm used to the noise now.", correct: true, ptMeaning: 'Sinceramente, já estou acostumado(a) com o barulho.' },
-      { text: 'Honestly, I used to the noise now.', correct: false, diffReason: 'Faltou o verbo "be" (am/is/are) antes de "used to" — sem ele, a frase fica incompleta e sem sentido.' },
-      { text: 'Honestly, I used to be bothered by the noise now.', correct: false, diffReason: 'Isso mistura tempos de forma confusa e ainda contradiz "now" (agora). Para o presente, "be used to" é a estrutura direta.' },
-    ],
-    feedback: {
-      anchor: 'Sob pressão de tempo, lembre: se é sobre o presente ("hoje eu já..."), é <b>be used to</b>. Se é sobre o passado que acabou ("antes eu..."), é só <b>used to</b>.',
-    },
-  },
-
-  // ── FASE 11: MATCHING — consolidação das 3 variantes ──
-  {
-    type: 'matching',
-    tag: '🔗 FASE 11: CONSOLIDAÇÃO',
-    context: 'Última etapa: emparelhe as frases nativas com as traduções corretas.',
-    question: 'Toque na frase em inglês e depois na tradução correspondente.',
-    formula: 'used to / be used to / get used to',
-    pairs: [
-      { id: 1, eng: 'I used to hate coffee.', pt: 'Eu costumava odiar café. (não mais)' },
-      { id: 2, eng: "She's used to working nights.", pt: 'Ela está acostumada a trabalhar à noite.' },
-      { id: 3, eng: "We're getting used to the new schedule.", pt: 'Estamos nos acostumando com a nova agenda.' },
-      { id: 4, eng: "Didn't you use to live in Spain?", pt: 'Você não costumava morar na Espanha?' },
-      { id: 5, eng: "He'll never get used to the cold.", pt: 'Ele nunca vai se acostumar com o frio.' },
-    ],
-    feedback: {
-      anchor: 'Você completou o conceito "used to" — as 3 variantes: hábito do passado, estado de acostumado, e o processo de se acostumar.',
-      usageDetail: "Resumo final: <b>used to</b> + verbo base = passado que acabou · <b>be used to</b> + subst./V-ing = acostumado agora · <b>get used to</b> + subst./V-ing = processo de se acostumar.",
-    },
-  },
-],
+            {
+              "type": "investigate",
+              "tag": "🔎 FASE 1: CONTEXT INVESTIGATION",
+              "pickCount": 2,
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Vô Tonho",
+              "chatMessage": "Look at this old photo! We used to play ball on that dirt field until sunset. Now it's a parking lot. Today I'm used to walking there with my cane.",
+              "context": "Leia a cena em inglês, sem traduzir tudo. Há 5 pistas, mas só 2 se conectam: uma mostra a expressão e a outra confirma o que ela quer dizer. Cuidado: palavras parecidas podem enganar.",
+              "question": "Marque as 2 pistas que se conectam e provam que era um hábito do passado que já acabou.",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "options": [
+                {
+                  "text": "used to play ball",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Costumávamos jogar bola."
+                },
+                {
+                  "text": "Now it's a parking lot",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Agora é um estacionamento."
+                },
+                {
+                  "text": "I'm used to walking there",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Estou acostumado a andar lá.",
+                  "diffReason": "<strong>PEGADINHA DE ESTRUTURA.</strong> <i>Be used to + -ing</i> = estar acostumado, hoje. Não é um hábito antigo que acabou.",
+                  "errType": "pegadinha"
+                },
+                {
+                  "text": "that dirt field",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Aquele campo de terra.",
+                  "diffReason": "<strong>É só o lugar.</strong> Não mostra que a ação acabou.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "until sunset",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Até o pôr do sol.",
+                  "diffReason": "<strong>É o limite do horário</strong> do jogo, não prova que parou de acontecer.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "<strong>Used to play ball</strong> é a expressão e <strong>Now it's a parking lot</strong> confirma que o hábito acabou. \"I'm used to walking\" é outra estrutura: estar acostumado hoje.",
+                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be). Já <b>be used to + -ing</b> (estar acostumado) e <b>is used to + verbo</b> (é usado para) são outras estruturas."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🎯 FASE 2: SÓ UMA ENCAIXA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Léo",
+              "chatMessage": "Do you still play the guitar?",
+              "context": "Intenção: dizer que tocava com frequência no passado, mas parou. Várias respostas parecem corretas, mas só uma combina com essa intenção.",
+              "question": "Qual resposta combina com a intenção?",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "options": [
+                {
+                  "text": "I used to play all the time, but I stopped years ago.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu costumava tocar o tempo todo, mas parei há anos."
+                },
+                {
+                  "text": "I played all the time, but I stopped years ago.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu tocava o tempo todo, mas parei.",
+                  "diffReason": "<strong>FUNCIONA, MAS NÃO É A MELHOR.</strong> O passado simples está certo, mas <i>used to</i> marca melhor o hábito que acabou.",
+                  "errType": "quase"
+                },
+                {
+                  "text": "I'm used to playing all the time, but I stopped years ago.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Estou acostumado a tocar o tempo todo.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> <i>Be used to</i> = estar acostumado, hoje. Contradiz \"I stopped\".",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "I use to play all the time, but I stopped years ago.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu uso tocar.",
+                  "diffReason": "<strong>ERRO CLÁSSICO.</strong> Sem o \"d\", vira <i>use</i> (usar), no presente. O certo é <i>used to</i>.",
+                  "errType": "forma"
+                }
+              ],
+              "feedback": {
+                "anchor": "A intenção era <strong>hábito do passado que acabou</strong>: <strong>used to play</strong>. O passado simples funciona, mas perde a ideia de rotina.",
+                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be). Já <b>be used to + -ing</b> (estar acostumado) e <b>is used to + verbo</b> (é usado para) são outras estruturas."
+              }
+            },
+            {
+              "type": "transfer",
+              "tag": "🌍 FASE 3: MESMA EXPRESSÃO, OUTRO LUGAR",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Veja a expressão na situação 1. Depois ela reaparece em ambientes bem diferentes: a forma pode mudar um pouco, mas a expressão continua a mesma.",
+              "question": "Para cada nova situação, escolha o que a expressão quer dizer ali.",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "learn": {
+                "env": "👴 Lembranças",
+                "sentence": "We used to play ball on that field.",
+                "expr": "used to play",
+                "situation": "Um avô lembra o campinho da infância."
+              },
+              "steps": [
+                {
+                  "env": "🏢 Profissional",
+                  "sentence": "This office used to be a warehouse.",
+                  "expr": "used to be",
+                  "situation": "Alguém conta a história do prédio a um visitante.",
+                  "options": [
+                    {
+                      "text": "Antigamente era um depósito; hoje não é mais",
+                      "correct": true,
+                      "engMeaning": "",
+                      "ptMeaning": ""
+                    },
+                    {
+                      "text": "Era usado como ferramenta de depósito",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> \"Usar\" não é o sentido: o bloco é <i>used to + verbo</i> = costumava.",
+                      "errType": "literal"
+                    },
+                    {
+                      "text": "É um depósito hoje",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO OPOSTO.</strong> A frase fala de um passado que acabou, não do que continua hoje.",
+                      "errType": "sentido"
+                    },
+                    {
+                      "text": "Está acostumado a ser um depósito",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>PEGADINHA DE ESTRUTURA.</strong> Isso seria <i>be used to</i> (estar acostumado). Aqui é <i>used to</i> + verbo, hábito ou estado do passado.",
+                      "errType": "sentido"
+                    }
+                  ]
+                },
+                {
+                  "env": "🙂 Pessoas",
+                  "sentence": "She used to be shy.",
+                  "expr": "used to be",
+                  "situation": "Uma colega que mudou com o tempo.",
+                  "options": [
+                    {
+                      "text": "Antes era tímida; hoje já não é",
+                      "correct": true,
+                      "engMeaning": "",
+                      "ptMeaning": ""
+                    },
+                    {
+                      "text": "Usava a timidez como ferramenta",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> \"Usar\" não é o sentido: o bloco é <i>used to + verbo</i> = costumava.",
+                      "errType": "literal"
+                    },
+                    {
+                      "text": "Continua tímida hoje",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>SENTIDO OPOSTO.</strong> A frase fala de um passado que acabou, não do que continua hoje.",
+                      "errType": "sentido"
+                    },
+                    {
+                      "text": "Está acostumada a ser tímida",
+                      "correct": false,
+                      "engMeaning": "",
+                      "ptMeaning": "",
+                      "diffReason": "<strong>PEGADINHA DE ESTRUTURA.</strong> Isso seria <i>be used to</i> (estar acostumado). Aqui é <i>used to</i> + verbo, hábito ou estado do passado.",
+                      "errType": "sentido"
+                    }
+                  ]
+                }
+              ],
+              "feedback": {
+                "anchor": "Lembrança, prédio e personalidade: sempre <b>used to + verbo</b>, falando de algo que era e já não é.",
+                "usageDetail": "O núcleo é sempre <b>used to + verbo</b> (play, be, work...). Já <b>be used to + -ing</b> quer dizer estar acostumado, hoje."
+              }
+            },
+            {
+              "type": "detective",
+              "tag": "🕵️ FASE 4: DETETIVE DO SIGNIFICADO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios.",
+              "question": "Resolva um desafio por vez. Cada resposta traz o raciocínio e o porquê das outras opções.",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "passRate": 0.8,
+              "blocks": [
+                {
+                  "id": "b1",
+                  "title": "IDENTIFIQUE O SENTIMENTO",
+                  "goal": "Identifique o sentimento ou a atitude da fala."
+                },
+                {
+                  "id": "b2",
+                  "title": "INVESTIGUE O CONTEXTO",
+                  "goal": "Use as pistas da situação para interpretar a expressão."
+                },
+                {
+                  "id": "b3",
+                  "title": "DIFERENCIE OS SIGNIFICADOS",
+                  "goal": "Compare a expressão com ideias parecidas, mas diferentes."
+                },
+                {
+                  "id": "b4",
+                  "title": "ENCONTRE A PISTA",
+                  "goal": "Escolha o trecho que justifica a interpretação."
+                },
+                {
+                  "id": "b5",
+                  "title": "DESAFIO DE INTERPRETAÇÃO",
+                  "goal": "Interprete uma situação mais longa, sem dica explícita."
+                }
+              ],
+              "challenges": [
+                {
+                  "block": "b1",
+                  "id": "ut-01",
+                  "title": "A CASA DA AVÓ",
+                  "level": 1,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Beto mostra uma foto antiga a um amigo.",
+                  "lines": [
+                    {
+                      "who": "Beto",
+                      "text": "Every Sunday we used to have lunch at Grandma's. She made the best lasagna."
+                    }
+                  ],
+                  "question": "O que Beto expressa?",
+                  "options": [
+                    {
+                      "text": "Ele almoça na casa da avó todo domingo hoje.",
+                      "correct": false,
+                      "why": "\"Used to\" fala de um costume que já não acontece."
+                    },
+                    {
+                      "text": "Ele lembra um costume do passado que já não acontece.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele está se acostumando a almoçar na casa dela.",
+                      "correct": false,
+                      "why": "\"Getting used to\" é outra estrutura (acostumando-se); aqui não há -ing."
+                    },
+                    {
+                      "text": "Ele está pedindo lasanha agora.",
+                      "correct": false,
+                      "why": "A frase está no passado, contando uma lembrança."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Every Sunday we used to have lunch\" descreve um hábito do passado.",
+                  "skill": "Reconhecer hábito do passado por meio de pistas contextuais."
+                },
+                {
+                  "block": "b1",
+                  "id": "ut-02",
+                  "title": "A MUDANÇA DE CIDADE",
+                  "level": 1,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "Carla fala com uma colega nova no trabalho.",
+                  "lines": [
+                    {
+                      "who": "Carla",
+                      "text": "I used to live near the beach, but I moved to São Paulo three years ago."
+                    }
+                  ],
+                  "question": "Qual é a melhor interpretação?",
+                  "options": [
+                    {
+                      "text": "Carla mora perto da praia hoje.",
+                      "correct": false,
+                      "why": "\"But I moved\" mostra que isso mudou."
+                    },
+                    {
+                      "text": "Carla morava perto da praia, mas hoje não mora mais.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Carla está acostumada a morar perto da praia.",
+                      "correct": false,
+                      "why": "Seria \"I'm used to living near the beach\". Aqui é \"used to live\" (passado)."
+                    },
+                    {
+                      "text": "Carla usa a praia para trabalhar.",
+                      "correct": false,
+                      "why": "\"Used to\" aqui não é \"usar\"."
+                    }
+                  ],
+                  "feedback": "Correto! \"But I moved to São Paulo three years ago\" confirma que o estado do passado acabou.",
+                  "skill": "Relacionar a expressão ao fim de uma situação."
+                },
+                {
+                  "block": "b2",
+                  "id": "ut-03",
+                  "title": "ACOSTUMADO OU COSTUMAVA?",
+                  "level": 2,
+                  "tags": [
+                    "casa"
+                  ],
+                  "situation": "Um visitante pergunta ao Rui sobre o barulho da rua.",
+                  "lines": [
+                    {
+                      "who": "Visitante",
+                      "text": "How can you sleep with all this noise?"
+                    },
+                    {
+                      "who": "Rui",
+                      "text": "I'm used to it. I've lived here for ten years."
+                    }
+                  ],
+                  "question": "O que \"I'm used to it\" indica?",
+                  "options": [
+                    {
+                      "text": "Rui costumava dormir com barulho, mas parou.",
+                      "correct": false,
+                      "why": "Isso seria \"I used to sleep with noise\"."
+                    },
+                    {
+                      "text": "Rui já se acostumou com o barulho e isso é normal para ele hoje.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Rui usa o barulho para dormir.",
+                      "correct": false,
+                      "why": "\"Used to\" aqui não é \"usar\"."
+                    },
+                    {
+                      "text": "Rui está começando a se incomodar.",
+                      "correct": false,
+                      "why": "\"I've lived here for ten years\" mostra que ele já se acostumou."
+                    }
+                  ],
+                  "feedback": "Isso mesmo. \"Be used to + algo/-ing\" = estar acostumado, hoje. Já \"used to + verbo\" = costumava, no passado.",
+                  "skill": "Diferenciar \"be used to\" (acostumado, hoje) de \"used to\" (costumava, passado)."
+                },
+                {
+                  "block": "b2",
+                  "id": "ut-04",
+                  "title": "O CAFÉ DE ANTES",
+                  "level": 2,
+                  "tags": [
+                    "amigos"
+                  ],
+                  "situation": "Lia comenta o gosto dela com uma amiga.",
+                  "lines": [
+                    {
+                      "who": "Lia",
+                      "text": "I didn't use to like black coffee, but now I drink it every morning."
+                    }
+                  ],
+                  "question": "O que mudou?",
+                  "options": [
+                    {
+                      "text": "Lia nunca gostou de café puro.",
+                      "correct": false,
+                      "why": "\"But now I drink it\" mostra que mudou."
+                    },
+                    {
+                      "text": "Lia não gostava de café puro, mas hoje gosta.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Lia continua não gostando.",
+                      "correct": false,
+                      "why": "Ela toma todo dia hoje."
+                    },
+                    {
+                      "text": "Lia está se acostumando a não gostar.",
+                      "correct": false,
+                      "why": "Não é essa estrutura."
+                    }
+                  ],
+                  "feedback": "Correto! Na negativa e na pergunta, o inglês usa \"didn't use to\" (sem o \"d\"): \"I didn't use to like...\".",
+                  "skill": "Reconhecer a negativa de \"used to\" e a mudança de hábito."
+                },
+                {
+                  "block": "b3",
+                  "id": "ut-05",
+                  "title": "QUAL FRASE FALA DE UM HÁBITO QUE ACABOU?",
+                  "level": 1,
+                  "tags": [
+                    "rotina"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Em qual alternativa a pessoa fala de um hábito do passado que já não existe?",
+                  "options": [
+                    {
+                      "text": "\"I'm used to waking up early.\"",
+                      "correct": false,
+                      "why": "Fala de estar acostumado, hoje."
+                    },
+                    {
+                      "text": "\"I used to wake up early, but not anymore.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I'm getting used to waking up early.\"",
+                      "correct": false,
+                      "why": "Fala de um processo em andamento."
+                    },
+                    {
+                      "text": "\"I wake up early every day now.\"",
+                      "correct": false,
+                      "why": "Fala do presente."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to wake up ... but not anymore\" fecha a ideia de um hábito que acabou.",
+                  "skill": "Distinguir hábito do passado, costume atual e processo de adaptação."
+                },
+                {
+                  "block": "b3",
+                  "id": "ut-06",
+                  "title": "ESCOLHA A MELHOR INTERPRETAÇÃO",
+                  "level": 2,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "Tom mostra a um amigo o prédio onde trabalha.",
+                  "lines": [
+                    {
+                      "who": "Tom",
+                      "text": "This building used to be a hospital. Now it's offices."
+                    }
+                  ],
+                  "question": "Qual pista reforça que \"used to be\" fala de algo que já mudou?",
+                  "options": [
+                    {
+                      "text": "\"Now it's offices\" mostra o presente diferente.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"This building\" mostra que ele está dentro.",
+                      "correct": false,
+                      "why": "Isso só aponta o prédio."
+                    },
+                    {
+                      "text": "\"a hospital\" prova que ainda é hospital.",
+                      "correct": false,
+                      "why": "O \"Now\" mostra que não é mais."
+                    },
+                    {
+                      "text": "\"offices\" prova que nunca foi hospital.",
+                      "correct": false,
+                      "why": "\"Used to be\" diz que foi hospital antes."
+                    }
+                  ],
+                  "feedback": "Correto! O \"Now\" no fim faz o contraste: antes era hospital, hoje são escritórios.",
+                  "skill": "Usar mais de uma pista para construir uma interpretação."
+                },
+                {
+                  "block": "b4",
+                  "id": "ut-07",
+                  "title": "O TRECHO REVELADOR",
+                  "level": 2,
+                  "tags": [
+                    "infância"
+                  ],
+                  "situation": "Ivo fala sobre os verões da infância.",
+                  "lines": [
+                    {
+                      "who": "Ivo",
+                      "text": "We spent every summer at my uncle's farm. I used to wake up at 5 a.m. to feed the horses, but now I can't even imagine it."
+                    }
+                  ],
+                  "question": "Qual trecho é a pista mais forte de que Ivo fala de uma rotina do passado?",
+                  "options": [
+                    {
+                      "text": "\"We spent every summer at my uncle's farm.\"",
+                      "correct": false,
+                      "why": "Dá o cenário, mas a rotina está no trecho com a expressão."
+                    },
+                    {
+                      "text": "\"I used to wake up at 5 a.m. to feed the horses\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"the horses\"",
+                      "correct": false,
+                      "why": "É só um detalhe."
+                    },
+                    {
+                      "text": "\"my uncle's farm\"",
+                      "correct": false,
+                      "why": "É só o lugar."
+                    }
+                  ],
+                  "feedback": "Isso mesmo! \"Used to wake up\" marca a rotina; \"but now I can't even imagine it\" reforça que acabou.",
+                  "skill": "Localizar evidências textuais que sustentam uma interpretação."
+                },
+                {
+                  "block": "b4",
+                  "id": "ut-08",
+                  "title": "A PISTA ESTÁ NO DIÁLOGO",
+                  "level": 2,
+                  "tags": [
+                    "música"
+                  ],
+                  "situation": "Nina elogia o piano do Pedro.",
+                  "lines": [
+                    {
+                      "who": "Nina",
+                      "text": "You play the piano so well! Do you still practice?"
+                    },
+                    {
+                      "who": "Pedro",
+                      "text": "Not really. I used to practice every day, but I got busy with work."
+                    }
+                  ],
+                  "question": "Qual informação mostra que Pedro já não pratica todo dia?",
+                  "options": [
+                    {
+                      "text": "Ele diz que pratica todo dia agora.",
+                      "correct": false,
+                      "why": "Ele diz o contrário."
+                    },
+                    {
+                      "text": "Ele diz \"Not really\" e que ficou ocupado com o trabalho.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele diz que nunca estudou piano.",
+                      "correct": false,
+                      "why": "Ele diz que praticava todo dia."
+                    },
+                    {
+                      "text": "Ele diz que a Nina toca bem.",
+                      "correct": false,
+                      "why": "Quem elogia é a Nina."
+                    }
+                  ],
+                  "feedback": "Correto! \"Not really\" responde que não, e \"I got busy with work\" explica por que o hábito acabou.",
+                  "skill": "Relacionar uma fala à informação anterior ou posterior no diálogo."
+                },
+                {
+                  "block": "b5",
+                  "id": "ut-09",
+                  "title": "UMA MENSAGEM",
+                  "level": 2,
+                  "tags": [
+                    "escola"
+                  ],
+                  "situation": "Uma mensagem sobre cadernos antigos.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Hi, Gabi! I found our old school notebooks. We used to pass notes in class, and Mr. Silva used to pretend he didn't see us. Now I'm used to sending emails all day, so handwriting feels strange!"
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a mensagem?",
+                  "options": [
+                    {
+                      "text": "A pessoa lembra hábitos do tempo de escola que já passaram e hoje está acostumada com e-mails.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "A pessoa ainda passa bilhetes na aula.",
+                      "correct": false,
+                      "why": "\"Used to pass notes\" fala do passado."
+                    },
+                    {
+                      "text": "A pessoa não lembra nada da escola.",
+                      "correct": false,
+                      "why": "Ela conta várias lembranças."
+                    },
+                    {
+                      "text": "A pessoa está começando a se acostumar com escrever à mão.",
+                      "correct": false,
+                      "why": "Ela diz que a escrita à mão parece estranha hoje."
+                    }
+                  ],
+                  "feedback": "Excelente! Duas estruturas aparecem: \"used to pass\" (hábito antigo) e \"I'm used to sending\" (acostumada hoje).",
+                  "skill": "Interpretar uma mensagem completa, reunindo diferentes pistas."
+                },
+                {
+                  "block": "b5",
+                  "id": "ut-10",
+                  "title": "INTERPRETE SEM A EXPRESSÃO",
+                  "level": 3,
+                  "tags": [
+                    "bairro"
+                  ],
+                  "situation": "Uma pessoa conta como era a rua onde cresceu:",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Back then, kids played in the street until dark, and everyone knew everyone. Now there's traffic all day and nobody even says hello."
+                    }
+                  ],
+                  "question": "Mesmo sem usar \"used to\", qual ideia a pessoa expressa?",
+                  "options": [
+                    {
+                      "text": "Lembra como a rua era antigamente e como mudou.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Descreve a rua exatamente como é hoje.",
+                      "correct": false,
+                      "why": "\"Back then\" e \"Now\" mostram o contraste entre antes e hoje."
+                    },
+                    {
+                      "text": "Diz que está acostumada ao trânsito.",
+                      "correct": false,
+                      "why": "O trânsito aparece como mudança, não como algo a que ela se acostumou."
+                    },
+                    {
+                      "text": "Planeja voltar a brincar na rua.",
+                      "correct": false,
+                      "why": "Não há plano: é uma lembrança."
+                    }
+                  ],
+                  "feedback": "Correto! \"Back then\" e \"Now\" carregam a mesma ideia de \"used to\": era assim, hoje não é mais.",
+                  "skill": "Transferir a compreensão do significado para uma situação em que a expressão-alvo não aparece."
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "tag": "🧩 FASE 5: CONSTRUA A FRASE",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Monte a frase tocando nas peças. Atenção: há peças a mais, nem todas entram. O objetivo não é só acertar a ordem, é entender por que cada peça fica no lugar dela.",
+              "question": "Construa a frase: “Eu costumava morar perto da praia.”",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "thinkQs": [
+                "Que peça abre a frase?",
+                "“Used” fica sozinho ou acompanhado de “to”?",
+                "Depois de “used to”, o verbo fica em -ing ou na forma base?",
+                "O lugar vem antes ou depois do verbo?"
+              ],
+              "targetBlocks": [
+                "I",
+                "used",
+                "to",
+                "live",
+                "near",
+                "the",
+                "beach"
+              ],
+              "availableBlocks": [
+                "I",
+                "used",
+                "to",
+                "live",
+                "near",
+                "the",
+                "beach",
+                "living"
+              ],
+              "pieceNotes": {
+                "living": "<strong>living</strong> não entra: depois de used to vem o verbo na forma base (live). “Living” pertence a outra estrutura, be used to (estar acostumado)."
+              },
+              "explain": [
+                {
+                  "pieces": "I",
+                  "why": "O sujeito abre a frase."
+                },
+                {
+                  "pieces": "used to",
+                  "why": "Bloco fixo e já no passado: não precisa de did nem de outro auxiliar."
+                },
+                {
+                  "pieces": "live",
+                  "why": "Depois de used to vem o verbo na forma base: live."
+                },
+                {
+                  "pieces": "near the beach",
+                  "why": "O lugar vem depois do verbo."
+                }
+              ],
+              "feedback": {
+                "anchor": "Montagem: <strong>I used to live near the beach</strong>. O passado já está no bloco <b>used to</b>; o verbo seguinte fica na forma base.",
+                "usageDetail": "Estrutura: <b>sujeito + used to + verbo na forma base</b>. Na negativa e na pergunta o inglês usa <b>didn't use to</b> (sem o d). <b>Be used to + -ing</b> é outra coisa: estar acostumado."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "💬 FASE 6: COMPLETE A CONVERSA",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Gabi",
+              "chatMessage": "You play the guitar so well!<br><b>Você:</b> Thanks! [ ... ]",
+              "context": "Leia a conversa inteira antes de escolher. A resposta precisa combinar com o clima e com a gramática.",
+              "question": "Qual resposta completa a conversa do jeito mais natural?",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "options": [
+                {
+                  "text": "I used to play in a band.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Eu costumava tocar em uma banda."
+                },
+                {
+                  "text": "I use to play in a band.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Faltou o -d.",
+                  "diffReason": "<strong>FALTOU O -D.</strong> No afirmativo é \"used to\", sempre com -d.",
+                  "errType": "forma"
+                },
+                {
+                  "text": "I'm used to play in a band.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Estou acostumado a tocar.",
+                  "diffReason": "<strong>SENTIDO E FORMA.</strong> \"Be used to\" fala de hoje e pede -ing: I'm used to playing.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "A conversa fala de uma fase antiga: <strong>I used to play in a band</strong>.",
+                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be): é um hábito ou estado do passado que acabou."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "⚡ FASE 7: RESPOSTA RÁPIDA",
+              "isResponseBuilder": true,
+              "showTimeline": true,
+              "timelineBadge": "HOJE, JÁ NORMAL PRA VOCÊ",
+              "timelineText": "Você se mudou para um apartamento perto de uma linha de trem. No início o barulho te tirava do sério, mas já faz 2 anos e hoje você nem percebe mais.",
+              "context": "Um visitante pergunta: \"Como você aguenta esse barulho de trem?!\"",
+              "question": "Clique no botão abaixo para liberar as opções e selecione a resposta correta em menos de 5 segundos!",
+              "formula": "be used to + substantivo/V-ing",
+              "options": [
+                {
+                  "text": "Honestly, I'm used to the noise now.",
+                  "correct": true,
+                  "ptMeaning": "Sinceramente, já estou acostumado(a) com o barulho."
+                },
+                {
+                  "text": "Honestly, I used to the noise now.",
+                  "correct": false,
+                  "diffReason": "Faltou o verbo \"be\" (am/is/are) antes de \"used to\" — sem ele, a frase fica incompleta e sem sentido."
+                },
+                {
+                  "text": "Honestly, I used to be bothered by the noise now.",
+                  "correct": false,
+                  "diffReason": "Isso mistura tempos de forma confusa e ainda contradiz \"now\" (agora). Para o presente, \"be used to\" é a estrutura direta."
+                }
+              ],
+              "feedback": {
+                "anchor": "Sob pressão de tempo, lembre: se é sobre o presente (\"hoje eu já...\"), é <b>be used to</b>. Se é sobre o passado que acabou (\"antes eu...\"), é só <b>used to</b>."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "isFlash": true,
+              "flashSeconds": 4,
+              "flashText": "\"I <b>used to hate</b> coffee. Now I can't live without it.\"",
+              "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa quis dizer.",
+              "question": "O que mudou?",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "options": [
+                {
+                  "text": "Odiava antes; hoje adora",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Mudança de gosto."
+                },
+                {
+                  "text": "Odeia hoje, como sempre",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Continua igual.",
+                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> \"Now I can't live without it\" mostra que mudou.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "Está se acostumando a odiar",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Processo.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Used to hate\" é um estado do passado, não um processo.",
+                  "errType": "sentido"
+                }
+              ],
+              "feedback": {
+                "anchor": "O \"now\" em seguida é a pista: o ódio acabou.",
+                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be): é um hábito ou estado do passado que acabou."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🔀 FASE 9: OUTRAS FORMAS",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "O bloco muda de forma: estado, hoje, processo e \"would\". Aqui você precisa reconhecer cada uma.",
+              "question": "Em qual frase \"used to\" fala de um ESTADO do passado (não de uma ação)?",
+              "formula": "USED TO + BE/HAVE/LIVE (ESTADO)",
+              "options": [
+                {
+                  "text": "He used to be a lawyer.",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Ele era advogado antes."
+                },
+                {
+                  "text": "He's used to being a lawyer.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Ele está acostumado a ser advogado.",
+                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Be used to\" fala de hoje, não de antes.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "He's getting used to be a lawyer.",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Mistura de formas.",
+                  "diffReason": "<strong>FORMA.</strong> Depois de \"get used to\" o verbo leva -ing: being.",
+                  "errType": "forma"
+                }
+              ],
+              "feedback": {
+                "anchor": "<b>Used to be</b> descreve como alguém ou algo era antes.",
+                "usageDetail": "Used to serve para ações (play) e estados (be, have, live)."
+              }
+            },
+            {
+              "type": "choice",
+              "tag": "🏁 FASE 10: PROVA FINAL",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": true,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "chatSender": "Nico",
+              "chatMessage": "I <b>used to commute</b> two hours a day. Now I work ten minutes from home.",
+              "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
+              "question": "O que a pessoa quis dizer?",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "options": [
+                {
+                  "text": "Fazia o trajeto antes; hoje não mais",
+                  "correct": true,
+                  "engMeaning": "",
+                  "ptMeaning": "Hábito que acabou."
+                },
+                {
+                  "text": "Faz duas horas de trajeto hoje",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Estado de hoje.",
+                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> \"Now I work ten minutes from home\" mostra que mudou.",
+                  "errType": "sentido"
+                },
+                {
+                  "text": "Usava duas horas como ferramenta",
+                  "correct": false,
+                  "engMeaning": "",
+                  "ptMeaning": "Tradução palavra por palavra.",
+                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"used\" não é \"usar\".",
+                  "errType": "literal"
+                }
+              ],
+              "feedback": {
+                "anchor": "Você reconheceu <b>used to</b> pelo contraste com o \"now\".",
+                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be): é um hábito ou estado do passado que acabou."
+              }
+            }
+          ],
         },
         {
           id: 'end-up',
