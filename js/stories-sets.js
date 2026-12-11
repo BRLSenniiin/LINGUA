@@ -2732,8 +2732,18 @@
           if (finished) delete cc.answered[key];
           if (cc.answered[key] === undefined) {
             var total = V[k].length + 1;
-            var n = Math.floor(Math.random() * total);
-            if (total > 1 && n === lc[i]) n = (n + 1 + Math.floor(Math.random() * (total - 1))) % total;
+            // Sorteia só entre as versões ainda não vistas neste ciclo (e nunca a última jogada).
+            // Quando todas já apareceram, o ciclo recomeça. Assim a pessoa vê TODAS as alternativas.
+            var seenAll = last[concept.id + ':vistas'] || (last[concept.id + ':vistas'] = {});
+            var seen = seenAll[i] || (seenAll[i] = []);
+            var pool = [];
+            for (var t = 0; t < total; t++) if (seen.indexOf(t) < 0 && t !== lc[i]) pool.push(t);
+            if (!pool.length) {
+              seen.length = 0;
+              for (var u = 0; u < total; u++) if (u !== lc[i]) pool.push(u);
+            }
+            var n = total > 1 ? pool[Math.floor(Math.random() * pool.length)] : 0;
+            seen.push(n);
             pick[i] = n;
             lc[i] = n;
           }
@@ -2815,6 +2825,12 @@
         cc.matchConfused = [];
         cc.timerActive = false;
         cc.timeLeft = 0;
+        // Leitura relâmpago: cancela o relógio do texto que some e volta ao estágio 0
+        if (cc.flashTimer) {
+          clearTimeout(cc.flashTimer);
+          cc.flashTimer = null;
+        }
+        cc.flashStage = 0;
       }
 
       function ciCCExit() {
@@ -2894,6 +2910,24 @@
         const msg = miss.length === 0
           ? 'Perfeito — você acertou todas as fases desta expressão.'
           : pct >= 75 ? 'Quase lá. Revise só os pontos abaixo.' : 'Vale rever os pontos abaixo antes de jogar de novo.';
+        // Início × Fim: compara a Fase 1 com a prova final (concept.beforeAfter = [índice início, índice fim])
+        let baHtml = '';
+        if (concept.beforeAfter) {
+          const ra = rows.find((r) => r.idx === concept.beforeAfter[0]);
+          const rz = rows.find((r) => r.idx === concept.beforeAfter[1]);
+          if (ra && rz) {
+            const chip = (ok, label) => `<div style="flex:1;min-width:140px;padding:10px 12px;border-radius:8px;border:1px solid ${ok ? 'var(--a1)' : 'var(--red)'};background:${ok ? 'var(--green-dim)' : 'var(--red-dim)'};font-size:13px;color:var(--ink2);line-height:1.4"><div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:${ok ? 'var(--a1)' : 'var(--red)'};margin-bottom:2px">${label}</div>${ok ? '✓ Acertou' : '✗ Errou'}</div>`;
+            const verdict = !ra.ok && rz.ok ? 'Você começou errando e terminou acertando: dá para ver que aprendeu.'
+              : ra.ok && rz.ok ? 'Você acertou no início e no fim: já dominava e manteve.'
+              : ra.ok && !rz.ok ? 'Você acertou no início, mas errou no fim: vale rever a Fase 10.'
+              : 'Ainda não fixou: jogue de novo, as fases trocam de versão.';
+            baHtml = `<div style="margin:0 0 16px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink3);margin-bottom:8px">Início × Fim</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${chip(ra.ok, 'Início · achar a expressão')}${chip(rz.ok, 'Fim · entender num texto novo')}</div>
+                <div style="font-size:13px;color:var(--ink2);line-height:1.5">${verdict}</div>
+              </div>`;
+          }
+        }
         const missHtml = miss.map((r) => `
             <div class="cc-resumo-item">
               <div class="cc-resumo-tag">${r.tag}</div>
@@ -2910,6 +2944,7 @@
               <div class="cc-resumo-sub">${concept.name || concept.id} · ${pct}% de acerto</div>
               <div class="cc-resumo-msg">${msg}</div>
             </div>
+            ${baHtml}
             ${miss.length ? `<div class="cc-resumo-lista">${missHtml}</div>` : ''}
             <div class="cc-resumo-acoes">
               <button class="cc-resumo-btn" onclick="ciCCGoPhase(${concept.phases.length - 1})">← Voltar às fases</button>
@@ -3002,6 +3037,14 @@
                 <div style="background:var(--bg2);border-left:3px solid var(--b1);padding:8px 10px;border-radius:0 6px 6px 6px;font-size:13px;line-height:1.4;color:var(--ink)">${scene.chatMessage || ''}</div>
               </div>`
           : '';
+        // Leitura relâmpago: depois de responder, o texto volta para a pessoa conferir
+        const flashReviewHtml =
+          scene.isFlash && isAnswered
+            ? `<div style="background:var(--gold-dim);border:2px dashed var(--gold);border-radius:8px;padding:12px 14px;margin-bottom:14px">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">👀 O texto era</div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink)">${scene.flashText || ''}</div>
+              </div>`
+            : '';
         const emailHtml = scene.showEmailMockup
           ? `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:14px;font-family:monospace;font-size:12px;color:var(--ink2)">
                 <div style="border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:6px"><strong style="color:var(--b1)">To:</strong> ${scene.emailTo || ''}</div>
@@ -3025,7 +3068,9 @@
 
         let bodyHtml = '';
         if (scene.type === 'choice') {
-          if (scene.isResponseBuilder && !cc.timerActive && !isAnswered) {
+          if (scene.isFlash && !isAnswered && cc.flashStage !== 2) {
+            bodyHtml = ciCCFlashHtml(scene, cc);
+          } else if (scene.isResponseBuilder && !cc.timerActive && !isAnswered) {
             bodyHtml = `<button onclick="ciCCActivateTimer()" style="background:var(--gold);color:#2a1c00;border:none;padding:12px 16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;border-radius:8px;cursor:pointer;width:100%;letter-spacing:1px">💬 Responder (Ativar Timer de 5s)</button>`;
           } else {
             const timerHtml =
@@ -3035,7 +3080,11 @@
                       <div style="flex:1;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden"><div id="ci-cc-timer-fill" style="height:100%;background:var(--red);width:100%;transition:width 0.1s linear"></div></div>
                     </div>`
                 : '';
-            bodyHtml = timerHtml + ciCCRenderChoiceOptions(scene, key, answered);
+            const flashHiddenHtml =
+              scene.isFlash && !isAnswered
+                ? `<div style="background:var(--bg2);border:1px dashed var(--border2);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--ink3);text-align:center">🙈 O texto sumiu. Responda pelo que você leu.</div>`
+                : '';
+            bodyHtml = flashHiddenHtml + timerHtml + ciCCRenderChoiceOptions(scene, key, answered);
           }
         } else if (scene.type === 'blocks') {
           bodyHtml = ciCCRenderBlocks(scene, key, isAnswered);
@@ -3059,6 +3108,7 @@
                   ${thoughtHtml}
                   ${chatHtml}
                   ${emailHtml}
+                  ${flashReviewHtml}
                   ${breakdownHtml}
                   <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid ${color};border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;font-size:13px;color:var(--ink2);line-height:1.5;font-style:italic">${scene.context || ''}</div>
                   <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.4">${scene.question || ''}</div>
@@ -3127,6 +3177,50 @@
         }
         cc.answered[key] = origIdx;
         renderCIContext();
+      }
+
+      // ── Leitura relâmpago ─────────────────────────────────────────────
+      // Estágio 0 = botão "Ler"; 1 = texto visível com contagem; 2 = texto escondido + opções.
+      // Dados da cena: isFlash:true, flashSeconds (padrão 4) e flashText (o texto que aparece).
+      function ciCCFlashHtml(scene, cc) {
+        if (cc.flashStage === 1) {
+          const secs = scene.flashSeconds || 4;
+          return `<div style="background:var(--gold-dim);border:2px solid var(--gold);border-radius:8px;padding:14px;margin-bottom:6px">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+                  <span id="ci-cc-flash-badge" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--gold);font-size:15px;min-width:36px">${(cc.flashLeft || secs).toFixed(1)}s</span>
+                  <div style="flex:1;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden"><div id="ci-cc-flash-fill" style="height:100%;background:var(--gold);width:${((cc.flashLeft || secs) / secs) * 100}%"></div></div>
+                </div>
+                <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.6">${scene.flashText || ''}</div>
+              </div>`;
+        }
+        return `<button onclick="ciCCStartFlash()" style="width:100%;background:var(--gold);color:#2a1c00;border:none;padding:14px 16px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1px;cursor:pointer;border-radius:8px;min-height:48px">👁️ Ler agora (${scene.flashSeconds || 4} segundos)</button>`;
+      }
+
+      function ciCCStartFlash() {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((c) => c.id === cc.conceptId);
+        if (!concept) return;
+        const scene = ciCCScene(concept, cc.phaseIdx);
+        const secs = scene.flashSeconds || 4;
+        if (cc.flashTimer) clearTimeout(cc.flashTimer);
+        cc.flashStage = 1;
+        cc.flashLeft = secs;
+        renderCIContext();
+        const tick = () => {
+          cc.flashLeft = Math.max(0, cc.flashLeft - 0.1);
+          const badge = document.getElementById('ci-cc-flash-badge');
+          const fill = document.getElementById('ci-cc-flash-fill');
+          if (badge) badge.innerText = cc.flashLeft.toFixed(1) + 's';
+          if (fill) fill.style.width = (cc.flashLeft / secs) * 100 + '%';
+          if (cc.flashLeft <= 0.05) {
+            cc.flashTimer = null;
+            cc.flashStage = 2;
+            renderCIContext();
+          } else {
+            cc.flashTimer = setTimeout(tick, 100);
+          }
+        };
+        cc.flashTimer = setTimeout(tick, 100);
       }
 
       function ciCCActivateTimer() {
