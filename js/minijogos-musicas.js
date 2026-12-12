@@ -2378,19 +2378,45 @@
               </div>`;
       }
 
+      // ── Níveis de conhecimento dos jogos (estrelas 1–5) ───────────
+      // Cada jogo do hub tem `stars: N` (1 a 5). Esta lista é a legenda
+      // mostrada no menu e o texto das dicas ao passar o mouse nas estrelas.
+      const mjNiveisJogo = [
+        { nome: 'Não sabe inglês', desc: 'Começa do zero. Quase tudo é guiado em português e o inglês aparece aos poucos.' },
+        { nome: 'Básico', desc: 'Reconhece palavras e frases curtas, mas ainda depende do português para entender.' },
+        { nome: 'Lê e compreende', desc: 'Lê textos em inglês e entende o sentido sem traduzir palavra por palavra.' },
+        { nome: 'Lê, compreende e ouve', desc: 'Além de ler, acompanha o inglês falado em velocidade real.' },
+        { nome: 'Experiente', desc: 'Lida com falas naturais, registros e nuances; busca precisão e naturalidade.' },
+      ];
+      function mjLegendaNiveisJogo() {
+        const linhas = mjNiveisJogo
+          .map(
+            (n, i) => `<div style="display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-top:1px solid var(--border)">
+                <span style="flex:0 0 78px;font-size:12px;line-height:1.3;letter-spacing:1px;white-space:nowrap;display:inline-flex;align-items:center;gap:1px;padding-top:1px">${'★'.repeat(i + 1)}${'☆'.repeat(4 - i)}</span>
+                <span style="font-family:'Inter',sans-serif;font-size:12px;line-height:1.45;color:var(--ink3)"><strong style="color:var(--ink);font-weight:700">${n.nome}.</strong> ${n.desc}</span>
+              </div>`
+          )
+          .join('');
+        return `<details open class="mj-niveis-legenda" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px">
+            <summary style="cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)">Nível de conhecimento recomendado</summary>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;color:var(--ink3);margin:8px 0 10px">As estrelas ao lado de cada jogo indicam quanto inglês ele pede de você. Comece pelos jogos do seu nível e avance para os de mais estrelas conforme for evoluindo.</div>
+            ${linhas}
+          </details>`;
+      }
+
       function renderCIGamesHub() {
         const container = document.getElementById('ci-tab-content');
         const games = [
-          { id: 'contextChoice', icon: '💬', label: 'Context Choice', desc: 'Aprenda expressões pelo contexto — não pela tradução. Cada conceito tem 10 fases: da descoberta à produção própria.' },
-          { id: 'missingMeaning', icon: '🔍', label: 'Missing Meaning', desc: 'Progressão por temporadas e níveis. Veja frases em contexto e compreenda — sem traduzir palavra por palavra.' },
-          { id: 'hearIt', icon: '🎧', label: 'Hear It', desc: 'Treine seu ouvido para compreender inglês falado real. Reduções, vocabulário, frases icônicas, expressões e connected speech — qualquer tipo de dificuldade auditiva, um treino de cada vez.' },
-          { id: 'storyBuilder', icon: '📖', label: 'Story Builder', desc: 'Transforme compreensão em produção. Avance por histórias textuais construindo frases cada vez mais complexas e naturais.' },
-          { id: 'stories', icon: '🎬', label: 'Expressions', desc: 'Cenas reais. Uma expressão, 10 fases — veja como ela evolui do básico ao natural em contextos autênticos.' },
-          { id: 'obras', icon: '🎥', label: 'Obras', desc: 'Cenas completas de vídeos reais. Identifique quem fala, reconstrua a ordem, conecte EN↔PT, aprofunde a gramática e produza a partir do contexto — tudo a partir da mesma cena.' },
-          { id: 'wordBranches', icon: '🌳', label: 'Word Branches', desc: 'Uma palavra é uma árvore de significados. Aprenda a distinguir os ramos, os registros e as armadilhas mais comuns de brasileiros — não decore traduções.' },
-          { id: 'musicJourney', icon: '🎵', label: 'Central Music', desc: 'Aprenda inglês através de músicas reais. Cada música ensina 1 ou 2 expressões com profundidade — não dezenas de palavras soltas.' },
-          { id: 'conversationDiscovery', icon: '🗣️', label: 'Conversation Discovery', desc: 'Frases reais que você encontrou e não reconheceu. Cada entrada te leva da exposição crua até a produção — com ponte PT-BR e contextos reais.' },
-          { id: 'livingWorlds', icon: '🌲', label: 'Living Worlds', desc: 'Explore cenários narrativos — floresta, rio, acampamento — através de situações do dia a dia. Cada cena tem objetos, texto contextual com glossário e perguntas de compreensão e produção.' },
+          { id: 'contextChoice', icon: '💬', stars: 3, label: 'Context Choice', desc: 'Aprenda expressões pelo contexto — não pela tradução. Cada conceito tem 10 fases: da descoberta à produção própria.' },
+          { id: 'missingMeaning', icon: '🔍', stars: 3, label: 'Missing Meaning', desc: 'Progressão por temporadas e níveis. Veja frases em contexto e compreenda — sem traduzir palavra por palavra.' },
+          { id: 'hearIt', icon: '🎧', stars: 4, label: 'Hear It', desc: 'Treine seu ouvido para compreender inglês falado real. Reduções, vocabulário, frases icônicas, expressões e connected speech — qualquer tipo de dificuldade auditiva, um treino de cada vez.' },
+          { id: 'storyBuilder', icon: '📖', stars: 4, label: 'Story Builder', desc: 'Transforme compreensão em produção. Avance por histórias textuais construindo frases cada vez mais complexas e naturais.' },
+          { id: 'stories', icon: '🎬', stars: 3, label: 'Expressions', desc: 'Cenas reais. Uma expressão, 10 fases — veja como ela evolui do básico ao natural em contextos autênticos.' },
+          { id: 'obras', icon: '🎥', stars: 5, label: 'Obras', desc: 'Cenas completas de vídeos reais. Identifique quem fala, reconstrua a ordem, conecte EN↔PT, aprofunde a gramática e produza a partir do contexto — tudo a partir da mesma cena.' },
+          { id: 'wordBranches', icon: '🌳', stars: 3, label: 'Word Branches', desc: 'Uma palavra é uma árvore de significados. Aprenda a distinguir os ramos, os registros e as armadilhas mais comuns de brasileiros — não decore traduções.' },
+          { id: 'musicJourney', icon: '🎵', stars: 4, label: 'Central Music', desc: 'Aprenda inglês através de músicas reais. Cada música ensina 1 ou 2 expressões com profundidade — não dezenas de palavras soltas.' },
+          { id: 'conversationDiscovery', icon: '🗣️', stars: 3, label: 'Conversation Discovery', desc: 'Frases reais que você encontrou e não reconheceu. Cada entrada te leva da exposição crua até a produção — com ponte PT-BR e contextos reais.' },
+          { id: 'livingWorlds', icon: '🌲', stars: 2, label: 'Living Worlds', desc: 'Explore cenários narrativos — floresta, rio, acampamento — através de situações do dia a dia. Cada cena tem objetos, texto contextual com glossário e perguntas de compreensão e produção.' },
         ];
         if (ciGameState.gameTab) {
           const activeGame = games.find((g) => g.id === ciGameState.gameTab);
@@ -2425,7 +2451,10 @@
                   onmouseover="if('${g.id}'!==ciGameState.gameTab){this.style.borderColor='var(--red)';this.style.background='var(--surface)'}"
                   onmouseout="if('${g.id}'!==ciGameState.gameTab){this.style.borderColor='var(--border)';this.style.background='var(--surface)'}"
                 >
-                  <span style="font-size:22px;line-height:1">${g.icon}</span>
+                  <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
+                    <span style="font-size:22px;line-height:1">${g.icon}</span>
+                    <span class="mj-nivel-estrelas" role="img" aria-label="Nível ${g.stars} de 5 — ${mjNiveisJogo[g.stars - 1].nome}" title="Nível ${g.stars} de 5 — ${mjNiveisJogo[g.stars - 1].nome}" style="font-size:13px;line-height:1;letter-spacing:1px;white-space:nowrap;display:inline-flex;align-items:center;gap:1px">${'★'.repeat(g.stars)}${'☆'.repeat(5 - g.stars)}</span>
+                  </span>
                   <span style="
                     font-family:'Barlow Condensed',sans-serif;
                     font-size:12px;font-weight:700;letter-spacing:1.5px;
@@ -2444,6 +2473,7 @@
           .join('');
         const isMobile = window.innerWidth <= 600;
         container.innerHTML = `
+                ${mjLegendaNiveisJogo()}
                 <div style="
                   display:grid;
                   grid-template-columns:repeat(${isMobile ? 2 : 3},1fr);
