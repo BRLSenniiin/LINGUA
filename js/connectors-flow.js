@@ -413,7 +413,7 @@
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios.",
+              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios. A cada jogada, 2 desafios de cada bloco são sorteados de uma biblioteca maior.",
               "question": "Resolva um desafio por vez. Cada resposta traz o raciocínio e o porquê das outras opções.",
               "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE (EXPECTATIVA POSITIVA)",
               "passRate": 0.8,
@@ -860,8 +860,626 @@
                   ],
                   "feedback": "Correto! A pessoa aceita o convite com entusiasmo. \"That sounds wonderful\" e \"Count me in\" são pistas de uma reação positiva. Este desafio verifica se você consegue interpretar o sentido sem depender da expressão estudada.",
                   "skill": "Transferir a compreensão do significado para uma situação em que a expressão-alvo não aparece."
+                },
+                {
+                  "block": "b1",
+                  "id": "lf-11",
+                  "title": "A CONTAGEM REGRESSIVA",
+                  "level": 1,
+                  "tags": [
+                    "festa"
+                  ],
+                  "situation": "Bia fala com a mãe sobre o aniversário dela.",
+                  "lines": [
+                    {
+                      "who": "Bia",
+                      "text": "Only three more days until my birthday party! I'm looking forward to seeing all my friends."
+                    }
+                  ],
+                  "question": "O que Bia está expressando?",
+                  "options": [
+                    {
+                      "text": "Ela espera com alegria a festa e o encontro com os amigos.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela está com medo de encontrar os amigos.",
+                      "correct": false,
+                      "why": "Não há pistas de medo: contar os dias mostra ansiedade positiva."
+                    },
+                    {
+                      "text": "Ela quer cancelar a festa.",
+                      "correct": false,
+                      "why": "Nada indica cancelamento; ela conta os dias para a festa."
+                    },
+                    {
+                      "text": "Ela já foi à festa e gostou.",
+                      "correct": false,
+                      "why": "\"Looking forward to\" fala do futuro, e a festa ainda vai acontecer."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Only three more days\" mostra que Bia conta os dias, e \"I'm looking forward to seeing\" confirma a expectativa positiva.",
+                  "skill": "Reconhecer expectativa positiva em uma fala curta."
+                },
+                {
+                  "block": "b1",
+                  "id": "lf-12",
+                  "title": "O E-MAIL DO NOVO CHEFE",
+                  "level": 1,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "Rafael responde ao e-mail de boas-vindas do novo emprego.",
+                  "lines": [
+                    {
+                      "who": "Rafael",
+                      "text": "Thank you for the warm welcome. I look forward to joining the team on Monday."
+                    }
+                  ],
+                  "question": "Qual é a atitude de Rafael?",
+                  "options": [
+                    {
+                      "text": "Ele espera com interesse começar a trabalhar na equipe.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele está pensando em recusar a vaga.",
+                      "correct": false,
+                      "why": "Ele agradece e já confirma a segunda-feira."
+                    },
+                    {
+                      "text": "Ele está reclamando da equipe.",
+                      "correct": false,
+                      "why": "O tom é de agradecimento, não de reclamação."
+                    },
+                    {
+                      "text": "Ele já trabalha lá há anos.",
+                      "correct": false,
+                      "why": "\"Joining ... on Monday\" é futuro: ele ainda vai começar."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"I look forward to\" é a forma educada e profissional de dizer que espera algo com vontade.",
+                  "skill": "Reconhecer expectativa positiva em tom profissional."
+                },
+                {
+                  "block": "b1",
+                  "id": "lf-13",
+                  "title": "A CARTA DO AVÔ",
+                  "level": 1,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Lúcia lê a carta que o avô escreveu para o neto.",
+                  "lines": [
+                    {
+                      "who": "Avô",
+                      "text": "Your grandmother and I are looking forward to your visit this summer. The garden is waiting for you!"
+                    }
+                  ],
+                  "question": "O que os avós expressam?",
+                  "options": [
+                    {
+                      "text": "Eles esperam com carinho a visita do neto.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Eles estão pedindo que o neto não venha.",
+                      "correct": false,
+                      "why": "A carta convida o neto: \"The garden is waiting for you\"."
+                    },
+                    {
+                      "text": "Eles estão irritados com a visita.",
+                      "correct": false,
+                      "why": "Não há sinal de irritação, e sim de carinho."
+                    },
+                    {
+                      "text": "Eles visitaram o neto no verão passado.",
+                      "correct": false,
+                      "why": "\"This summer\" e \"looking forward to\" apontam para o futuro."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Are looking forward to your visit\" mostra que eles esperam a visita com prazer.",
+                  "skill": "Reconhecer expectativa positiva em uma carta."
+                },
+                {
+                  "block": "b2",
+                  "id": "lf-14",
+                  "title": "ESPERAR, MAS NÃO COM VONTADE",
+                  "level": 2,
+                  "tags": [
+                    "saúde"
+                  ],
+                  "situation": "Dois amigos falam sobre os planos do dia seguinte.",
+                  "lines": [
+                    {
+                      "who": "Ivo",
+                      "text": "Do you have any plans for tomorrow?"
+                    },
+                    {
+                      "who": "Gil",
+                      "text": "I have a dentist appointment. I'm not looking forward to it at all."
+                    }
+                  ],
+                  "question": "O que \"not looking forward to it\" indica?",
+                  "options": [
+                    {
+                      "text": "Gil não está animado; sente desânimo ou receio.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Gil espera ansiosamente a consulta.",
+                      "correct": false,
+                      "why": "O \"not\" inverte a expressão."
+                    },
+                    {
+                      "text": "Gil já foi ao dentista.",
+                      "correct": false,
+                      "why": "A consulta é amanhã, ainda vai acontecer."
+                    },
+                    {
+                      "text": "Gil está indiferente, sem sentimento algum.",
+                      "correct": false,
+                      "why": "\"At all\" reforça uma rejeição clara, não indiferença."
+                    }
+                  ],
+                  "feedback": "Correto! Com \"not\", a expressão passa a dizer que a pessoa não quer que aquilo aconteça.",
+                  "skill": "Perceber como a negação inverte a expectativa."
+                },
+                {
+                  "block": "b2",
+                  "id": "lf-15",
+                  "title": "O PASSADO DA EXPECTATIVA",
+                  "level": 2,
+                  "tags": [
+                    "evento"
+                  ],
+                  "situation": "Duas colegas falam da conferência que terminou ontem.",
+                  "lines": [
+                    {
+                      "who": "Dora",
+                      "text": "How was the conference?"
+                    },
+                    {
+                      "who": "Eva",
+                      "text": "It was great! I was looking forward to it for months, and it was worth it."
+                    }
+                  ],
+                  "question": "O que \"was looking forward to it\" mostra?",
+                  "options": [
+                    {
+                      "text": "Ela esperou a conferência com ansiedade antes de ela acontecer.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela ainda espera a conferência acontecer.",
+                      "correct": false,
+                      "why": "\"It was great\" mostra que já aconteceu."
+                    },
+                    {
+                      "text": "Ela não queria ir.",
+                      "correct": false,
+                      "why": "\"It was worth it\" mostra que valeu a pena."
+                    },
+                    {
+                      "text": "Ela perdeu a conferência.",
+                      "correct": false,
+                      "why": "Ela descreve o evento, então foi."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Was looking forward to\" coloca a expectativa no passado, antes do evento.",
+                  "skill": "Perceber o tempo verbal na expressão."
+                },
+                {
+                  "block": "b2",
+                  "id": "lf-16",
+                  "title": "PREPARADO E ANSIOSO",
+                  "level": 2,
+                  "tags": [
+                    "prova"
+                  ],
+                  "situation": "Léo conversa com o irmão antes do exame de direção.",
+                  "lines": [
+                    {
+                      "who": "Léo",
+                      "text": "I'm really looking forward to the driving test. I've practiced for weeks and I feel ready!"
+                    }
+                  ],
+                  "question": "Por que \"looking forward to\" funciona aqui como expectativa positiva?",
+                  "options": [
+                    {
+                      "text": "Porque ele se sente preparado e quer que o dia chegue.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Porque ele tem medo de reprovar.",
+                      "correct": false,
+                      "why": "Ele diz que \"feels ready\", o oposto de medo."
+                    },
+                    {
+                      "text": "Porque ele desistiu da prova.",
+                      "correct": false,
+                      "why": "Ele continua falando da prova com ânimo."
+                    },
+                    {
+                      "text": "Porque ele não praticou.",
+                      "correct": false,
+                      "why": "Ele diz que praticou por semanas."
+                    }
+                  ],
+                  "feedback": "Muito bem! O contexto (\"practiced for weeks\", \"feel ready\") reforça o sentimento positivo.",
+                  "skill": "Usar o contexto para confirmar a expectativa positiva."
+                },
+                {
+                  "block": "b3",
+                  "id": "lf-17",
+                  "title": "QUAL FRASE É A MAIS PARECIDA?",
+                  "level": 1,
+                  "tags": [
+                    "festa"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Qual frase tem sentido mais próximo de \"I'm looking forward to the party\"?",
+                  "options": [
+                    {
+                      "text": "\"I can't wait for the party.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I'm sorry I missed the party.\"",
+                      "correct": false,
+                      "why": "Fala de uma festa que já passou."
+                    },
+                    {
+                      "text": "\"I'm dreading the party.\"",
+                      "correct": false,
+                      "why": "\"Dread\" é o oposto: temer o que vem."
+                    },
+                    {
+                      "text": "\"I used to go to parties.\"",
+                      "correct": false,
+                      "why": "É um hábito antigo, não expectativa."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"I can't wait for\" e \"I'm looking forward to\" expressam a mesma expectativa positiva.",
+                  "skill": "Distinguir expectativa positiva de ideias parecidas."
+                },
+                {
+                  "block": "b3",
+                  "id": "lf-18",
+                  "title": "ESPERAR X ESPERAR COM VONTADE",
+                  "level": 2,
+                  "tags": [
+                    "viagem"
+                  ],
+                  "situation": "Carlos fala da viagem enquanto espera o ônibus.",
+                  "lines": [
+                    {
+                      "who": "Carlos",
+                      "text": "I'm waiting for the bus to the airport, and I'm looking forward to the trip."
+                    }
+                  ],
+                  "question": "O que a diferença entre \"waiting for\" e \"looking forward to\" mostra?",
+                  "options": [
+                    {
+                      "text": "\"Waiting for\" é só esperar; \"looking forward to\" é esperar com vontade.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Os dois dizem exatamente a mesma coisa.",
+                      "correct": false,
+                      "why": "Ambos envolvem espera, mas só o segundo traz entusiasmo."
+                    },
+                    {
+                      "text": "\"Looking forward to\" é sempre sobre o passado.",
+                      "correct": false,
+                      "why": "Ele fala do futuro."
+                    },
+                    {
+                      "text": "\"Waiting for\" mostra mais entusiasmo.",
+                      "correct": false,
+                      "why": "É o contrário: o entusiasmo está em \"looking forward to\"."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Wait for\" é esperar; \"look forward to\" é esperar com expectativa positiva.",
+                  "skill": "Diferenciar esperar de esperar com vontade."
+                },
+                {
+                  "block": "b3",
+                  "id": "lf-19",
+                  "title": "QUAL NÃO MOSTRA EXPECTATIVA POSITIVA?",
+                  "level": 2,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Qual frase NÃO mostra expectativa positiva?",
+                  "options": [
+                    {
+                      "text": "\"I'm dreading Monday's meeting.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I'm looking forward to Monday's meeting.\"",
+                      "correct": false,
+                      "why": "Mostra expectativa positiva, então não é a resposta."
+                    },
+                    {
+                      "text": "\"I can't wait for Monday's meeting.\"",
+                      "correct": false,
+                      "why": "Também mostra expectativa positiva."
+                    },
+                    {
+                      "text": "\"I'm excited about Monday's meeting.\"",
+                      "correct": false,
+                      "why": "Também mostra expectativa positiva."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Dread\" é temer o que vem, o oposto de \"look forward to\".",
+                  "skill": "Distinguir expectativa positiva de receio."
+                },
+                {
+                  "block": "b4",
+                  "id": "lf-20",
+                  "title": "O RECADO DE TÂNIA",
+                  "level": 2,
+                  "tags": [
+                    "viagem"
+                  ],
+                  "situation": "Tânia deixa um recado para a amiga.",
+                  "lines": [
+                    {
+                      "who": "Tânia",
+                      "text": "I booked the tickets last night, and I've already packed my bag. I'm looking forward to Friday!"
+                    }
+                  ],
+                  "question": "Qual trecho expressa diretamente o sentimento dela?",
+                  "options": [
+                    {
+                      "text": "\"I'm looking forward to Friday!\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I booked the tickets last night\"",
+                      "correct": false,
+                      "why": "Descreve uma ação, não um sentimento."
+                    },
+                    {
+                      "text": "\"I've already packed my bag\"",
+                      "correct": false,
+                      "why": "Também é uma ação: mostra preparo, mas o sentimento está na outra frase."
+                    },
+                    {
+                      "text": "\"last night\"",
+                      "correct": false,
+                      "why": "Só informa quando."
+                    }
+                  ],
+                  "feedback": "Muito bem! Os outros trechos mostram o que ela fez; o sentimento está em \"I'm looking forward to Friday\".",
+                  "skill": "Separar ação de sentimento."
+                },
+                {
+                  "block": "b4",
+                  "id": "lf-21",
+                  "title": "O PIQUENIQUE",
+                  "level": 2,
+                  "tags": [
+                    "bairro"
+                  ],
+                  "situation": "Marta pergunta ao vizinho sobre o piquenique do bairro.",
+                  "lines": [
+                    {
+                      "who": "Marta",
+                      "text": "Are you going to the neighborhood picnic?"
+                    },
+                    {
+                      "who": "Joel",
+                      "text": "Of course! I've been baking cookies all week. I'm looking forward to it."
+                    }
+                  ],
+                  "question": "Qual informação reforça que Joel espera o piquenique com animação?",
+                  "options": [
+                    {
+                      "text": "Ele vem assando biscoitos a semana toda.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Marta pergunta sobre o piquenique.",
+                      "correct": false,
+                      "why": "É a pergunta, não a prova do entusiasmo."
+                    },
+                    {
+                      "text": "O piquenique é no bairro.",
+                      "correct": false,
+                      "why": "Só informa onde."
+                    },
+                    {
+                      "text": "Marta fala primeiro.",
+                      "correct": false,
+                      "why": "Quem fala primeiro não mostra animação."
+                    }
+                  ],
+                  "feedback": "Muito bem! Assar biscoitos a semana toda é um comportamento que confirma a expectativa dele.",
+                  "skill": "Achar uma pista de comportamento."
+                },
+                {
+                  "block": "b4",
+                  "id": "lf-22",
+                  "title": "CONTANDO OS DIAS",
+                  "level": 3,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Sana fala de rever a irmã.",
+                  "lines": [
+                    {
+                      "who": "Sana",
+                      "text": "Two more weeks and I finally get to see my sister after three years. I'm counting the days, honestly."
+                    }
+                  ],
+                  "question": "Qual trecho é a pista mais forte de expectativa?",
+                  "options": [
+                    {
+                      "text": "\"I'm counting the days\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"after three years\"",
+                      "correct": false,
+                      "why": "Explica a saudade, mas não mostra a ansiedade em si."
+                    },
+                    {
+                      "text": "\"Two more weeks\"",
+                      "correct": false,
+                      "why": "Só marca o tempo."
+                    },
+                    {
+                      "text": "\"my sister\"",
+                      "correct": false,
+                      "why": "Só diz quem é."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Counting the days\" mostra a ansiedade pela data, sem usar \"looking forward to\".",
+                  "skill": "Reconhecer expectativa sem a expressão."
+                },
+                {
+                  "block": "b5",
+                  "id": "lf-23",
+                  "title": "O E-MAIL DA TURMA",
+                  "level": 2,
+                  "tags": [
+                    "escola"
+                  ],
+                  "situation": "Uma mensagem para ex-colegas de turma.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Hi everyone! Next Friday is our class reunion. I booked a restaurant, and I've already ordered the cake. Honestly, I'm looking forward to catching up with all of you. It's been ten years since graduation, and I hope nobody is late!"
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a mensagem?",
+                  "options": [
+                    {
+                      "text": "A pessoa organizou o encontro e espera com alegria rever os colegas.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "A pessoa cancelou a reunião.",
+                      "correct": false,
+                      "why": "Ela reservou o restaurante e encomendou o bolo."
+                    },
+                    {
+                      "text": "A pessoa não quer ver os colegas.",
+                      "correct": false,
+                      "why": "\"I'm looking forward to catching up\" mostra o contrário."
+                    },
+                    {
+                      "text": "A pessoa está nervosa por esquecer o bolo.",
+                      "correct": false,
+                      "why": "O bolo já foi encomendado."
+                    }
+                  ],
+                  "feedback": "Muito bem! As ações (reservar, encomendar) e a expressão formam um quadro de expectativa positiva.",
+                  "skill": "Reunir pistas em uma mensagem."
+                },
+                {
+                  "block": "b5",
+                  "id": "lf-24",
+                  "title": "SEM A EXPRESSÃO: A ESTREIA",
+                  "level": 3,
+                  "tags": [
+                    "série"
+                  ],
+                  "situation": "Uma pessoa responde ao convite de um amigo para ver a estreia de uma série:",
+                  "lines": [
+                    {
+                      "who": "Resposta",
+                      "text": "Finally! The new season starts on Friday. I've been refreshing the trailer page all week. Save me a seat!"
+                    }
+                  ],
+                  "question": "Mesmo sem usar \"looking forward to\", qual atitude a pessoa demonstra?",
+                  "options": [
+                    {
+                      "text": "Muita expectativa positiva pela estreia.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Desinteresse pela série.",
+                      "correct": false,
+                      "why": "\"Finally!\" e \"save me a seat\" mostram interesse."
+                    },
+                    {
+                      "text": "Medo do que vai acontecer.",
+                      "correct": false,
+                      "why": "Não há sinal de medo."
+                    },
+                    {
+                      "text": "Irritação com o amigo.",
+                      "correct": false,
+                      "why": "Ela aceita o convite com entusiasmo."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Finally!\" e atualizar a página todo dia mostram uma expectativa enorme, mesmo sem a expressão.",
+                  "skill": "Inferir expectativa sem a expressão."
+                },
+                {
+                  "block": "b5",
+                  "id": "lf-25",
+                  "title": "UMA ARMADILHA DE TOM",
+                  "level": 3,
+                  "tags": [
+                    "trabalho"
+                  ],
+                  "situation": "Uma mensagem de um gerente à equipe.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Team, please remember that the audit starts on Monday. I'm not looking forward to it, and I suspect you aren't either. But if we prepare together, we'll get through it."
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a mensagem?",
+                  "options": [
+                    {
+                      "text": "O gerente reconhece que a auditoria é incômoda, mas propõe se preparar em equipe.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "O gerente está empolgado com a auditoria.",
+                      "correct": false,
+                      "why": "\"Not looking forward to\" inverte a expectativa."
+                    },
+                    {
+                      "text": "O gerente cancelou a auditoria.",
+                      "correct": false,
+                      "why": "Ele diz que ela começa na segunda."
+                    },
+                    {
+                      "text": "O gerente culpa a equipe.",
+                      "correct": false,
+                      "why": "Ele usa \"we\" e propõe preparar juntos."
+                    }
+                  ],
+                  "feedback": "Muito bem! O \"not\" muda o sentido, e a mensagem termina com um chamado ao trabalho em equipe.",
+                  "skill": "Interpretar tom e negação em um texto."
                 }
-              ]
+              ],
+              "drawPerBlock": 2
             },
             {
               "type": "sentence",
@@ -1015,131 +1633,1810 @@
               }
             },
             {
-              "type": "choice",
-              "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+              "type": "rephrase",
+              "tag": "🔁 FASE 8: MESMA IDEIA",
               "showBreakdown": false,
               "showEmailMockup": false,
               "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "isFlash": true,
-              "flashSeconds": 4,
-              "flashText": "\"I'm really <b>not looking forward to</b> tomorrow's exam.\"",
-              "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa sente.",
-              "question": "O que a pessoa sente?",
-              "formula": "NOT LOOKING FORWARD TO = NÃO QUER QUE CHEGUE",
-              "options": [
-                {
-                  "text": "Não quer que o dia chegue (receio)",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Está com receio da prova."
-                },
-                {
-                  "text": "Mal pode esperar pela prova",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Está muito animado.",
-                  "diffReason": "<strong>O \"NOT\" INVERTE.</strong> \"Not looking forward to\" é o oposto: não há vontade.",
-                  "errType": "sentido"
-                },
-                {
-                  "text": "Está indiferente à prova",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Tanto faz.",
-                  "diffReason": "<strong>NÃO É INDIFERENÇA.</strong> O \"really not\" mostra um sentimento forte contra, não neutralidade.",
-                  "errType": "sentido"
-                }
-              ],
-              "feedback": {
-                "anchor": "O <b>not</b> antes de <b>looking forward to</b> vira o oposto. Quem lê rápido precisa pegar o \"not\" de primeira.",
-                "usageDetail": "Em inglês é comum \"not looking forward to\" para eventos chatos: o dentista, a prova, a reunião."
-              }
-            },
-            {
-              "type": "choice",
-              "tag": "🔀 FASE 9: OUTRAS FORMAS",
-              "showBreakdown": false,
-              "showEmailMockup": false,
-              "showChat": false,
-              "showThoughtBubble": false,
-              "showTimeline": false,
-              "isResponseBuilder": false,
-              "context": "O bloco muda de forma: passado, negativa, pergunta, formal. Aqui você precisa reconhecer cada uma.",
-              "question": "Qual frase fala de algo que JÁ aconteceu?",
-              "formula": "LOOKED FORWARD TO = PASSADO",
-              "options": [
-                {
-                  "text": "I looked forward to that concert.",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Eu esperava ansioso por aquele show."
-                },
-                {
-                  "text": "I'm looking forward to the concert.",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Estou ansioso pelo show.",
-                  "diffReason": "<strong>TEMPO.</strong> \"I'm looking\" é presente: o show ainda vem.",
-                  "errType": "tempo"
-                },
-                {
-                  "text": "I look forward to the concert.",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Aguardo o show.",
-                  "diffReason": "<strong>TEMPO.</strong> \"Look\" no presente: o show ainda não aconteceu.",
-                  "errType": "tempo"
-                }
-              ],
-              "feedback": {
-                "anchor": "O <b>-ed</b> em <b>looked</b> é o sinal do passado: o bloco continua inteiro.",
-                "usageDetail": "Em presente: look(s) forward to. Em andamento: am/is/are looking forward to. Em passado: looked forward to."
-              }
-            },
-            {
-              "type": "choice",
-              "tag": "🏁 FASE 10: PROVA FINAL",
-              "showBreakdown": false,
-              "showEmailMockup": false,
-              "showChat": true,
-              "showThoughtBubble": false,
-              "showTimeline": false,
-              "isResponseBuilder": false,
-              "chatSender": "Jules",
-              "chatMessage": "Mid-semester break starts Friday. I've been <b>looking forward to</b> sleeping in all week.",
-              "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-              "question": "O que a pessoa quis dizer?",
+              "context": "Não basta a frase estar correta: ela precisa continuar dizendo o que se queria dizer. São 5 desafios, um de cada tipo. Atenção: algumas respostas são parecidas, mas só uma é exata.",
+              "question": "Preserve a ideia.",
               "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
-              "options": [
+              "passRate": 0.7,
+              "modes": {
+                "reformule": {
+                  "title": "Reformule sem mudar",
+                  "icon": "🔁",
+                  "prompt": "Qual alternativa preserva a ideia original?",
+                  "goal": "Escolher uma frase equivalente em significado."
+                },
+                "corrija": {
+                  "title": "Corrija sem alterar a intenção",
+                  "icon": "🛠️",
+                  "prompt": "Qual versão corrige o erro e continua dizendo o que a pessoa quis dizer?",
+                  "goal": "Reparar a gramática mantendo a intenção."
+                },
+                "intrusa": {
+                  "title": "Encontre a intrusa",
+                  "icon": "🕵️",
+                  "prompt": "Três frases dizem a mesma coisa. Qual delas muda o sentido?",
+                  "goal": "Identificar a opção que muda sutilmente o significado."
+                },
+                "duas": {
+                  "title": "Duas formas, mesma ideia",
+                  "icon": "↔️",
+                  "prompt": "Qual frase comunica a mesma ideia de outro jeito?",
+                  "goal": "Reconhecer formas diferentes que comunicam uma ideia semelhante."
+                },
+                "contexto": {
+                  "title": "Preservação contextual",
+                  "icon": "🎭",
+                  "prompt": "Qual reescrita mantém a intenção e se encaixa no tom pedido?",
+                  "goal": "Reescrever uma fala sem perder o tom nem a intenção."
+                }
+              },
+              "rounds": [
                 {
-                  "text": "Está animada esperando o descanso",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Expectativa positiva."
+                  "mode": "reformule",
+                  "originalMeaning": "Estou ansioso para viajar.",
+                  "originalSentence": "I'm looking forward to traveling.",
+                  "acceptedAnswers": [
+                    "I can't wait to travel.",
+                    "I'm eager to travel.",
+                    "I'm really looking forward to the trip."
+                  ],
+                  "options": [
+                    {
+                      "text": "I can't wait to travel.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I'm excited about the trip.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: mantém a emoção positiva, mas fala da viagem (um substantivo) e não da espera pela viagem. A estrutura e a nuance mudam."
+                    },
+                    {
+                      "text": "I traveled yesterday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado: a viagem já aconteceu, não há expectativa."
+                    },
+                    {
+                      "text": "I am used to traveling.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Hábito: estar acostumado a viajar, não ansioso por uma viagem."
+                    }
+                  ],
+                  "note": "“Can't wait to” carrega a mesma expectativa de “looking forward to”. Já “excited about the trip” só mostra animação, sem a ideia de esperar.",
+                  "skill": "Separar equivalência exata de aproximada."
                 },
                 {
-                  "text": "Está olhando para a frente da sala de aula",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Tradução palavra por palavra.",
-                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> O bloco fala de vontade, não de direção do olhar.",
-                  "errType": "literal"
+                  "mode": "reformule",
+                  "originalMeaning": "Estamos ansiosos para trabalhar com a sua empresa.",
+                  "originalSentence": "We look forward to working with your company.",
+                  "acceptedAnswers": [
+                    "We're eager to work with your company.",
+                    "We can't wait to work with your company.",
+                    "We're keen to work with your company."
+                  ],
+                  "options": [
+                    {
+                      "text": "We're eager to work with your company.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We're pleased to be working with your company.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: expressa satisfação, mas com a parceria já em andamento, não a expectativa do que vem."
+                    },
+                    {
+                      "text": "We worked with your company before.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado: fala de uma experiência anterior."
+                    },
+                    {
+                      "text": "We are used to working with your company.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Hábito: já estão acostumados; não é ansiedade pelo futuro."
+                    }
+                  ],
+                  "note": "“Eager to” mantém a expectativa e o tom profissional.",
+                  "skill": "Manter tempo e tom ao reformular."
                 },
                 {
-                  "text": "Está com medo das férias",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Receio.",
-                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> Quem dorme até tarde por uma semana está feliz, não com medo.",
-                  "errType": "sentido"
+                  "mode": "reformule",
+                  "originalMeaning": "Ela está ansiosa pela formatura.",
+                  "originalSentence": "She's looking forward to her graduation.",
+                  "acceptedAnswers": [
+                    "She can't wait for her graduation.",
+                    "She's eagerly awaiting her graduation."
+                  ],
+                  "options": [
+                    {
+                      "text": "She can't wait for her graduation.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "She's excited about her graduation.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: tem animação, mas não diz que ela está esperando o dia chegar."
+                    },
+                    {
+                      "text": "She's dreading her graduation.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Sentido oposto: dread é ter pavor do que vem."
+                    },
+                    {
+                      "text": "She graduated last year.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado: a formatura já aconteceu."
+                    }
+                  ],
+                  "note": "“Can't wait for” e “looking forward to” são equivalentes em expectativa.",
+                  "skill": "Separar equivalência exata de aproximada."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Estou ansioso para ver você.",
+                  "originalSentence": "I'm looking forward to see you.",
+                  "acceptedAnswers": [
+                    "I'm looking forward to seeing you.",
+                    "I look forward to seeing you."
+                  ],
+                  "options": [
+                    {
+                      "text": "I'm looking forward to seeing you.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I hope to see you soon.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: “hope” é só esperança; perde a ansiedade de “looking forward to”. Além disso, reescreve em vez de corrigir."
+                    },
+                    {
+                      "text": "I looked forward to seeing you.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Corrige o -ing, mas passa a frase para o passado e muda a intenção."
+                    },
+                    {
+                      "text": "I'm not looking forward to seeing you.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "A gramática fica certa, mas o sentido vira o oposto."
+                    }
+                  ],
+                  "note": "O erro é o verbo depois de “to”: preposição pede -ing.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Estamos ansiosos pelo seu retorno.",
+                  "originalSentence": "We looks forward to your return.",
+                  "acceptedAnswers": [
+                    "We look forward to your return.",
+                    "We look forward to you returning.",
+                    "We're looking forward to your return."
+                  ],
+                  "options": [
+                    {
+                      "text": "We look forward to your return.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We hope you return.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: perde a ansiedade e troca a estrutura da frase."
+                    },
+                    {
+                      "text": "We look forward for your return.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca a preposição: a expressão pede “to”, nunca “for”."
+                    },
+                    {
+                      "text": "We looked forward to your return.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Arruma a concordância, mas muda para o passado."
+                    }
+                  ],
+                  "note": "O erro é a concordância: com “we” o verbo não leva -s.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Ele está ansioso para começar o novo emprego.",
+                  "originalSentence": "He is looking forward to start his new job.",
+                  "acceptedAnswers": [
+                    "He is looking forward to starting his new job.",
+                    "He's looking forward to beginning his new job."
+                  ],
+                  "options": [
+                    {
+                      "text": "He is looking forward to starting his new job.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "He is excited to start his new job.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: gramática certa e emoção positiva, mas trocou a expressão e perdeu a ideia de espera."
+                    },
+                    {
+                      "text": "He isn't looking forward to starting his new job.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Corrige o verbo, mas inverte o sentido."
+                    },
+                    {
+                      "text": "He is looking forward to starts his new job.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Continua errada: depois de “to” o verbo vai para -ing, não para -s."
+                    }
+                  ],
+                  "note": "Depois de “looking forward to”, o verbo vai para -ing.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Estar ansioso para ver alguém.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "I'm looking forward to seeing you.",
+                    "I can't wait to see you.",
+                    "I'm eager to see you."
+                  ],
+                  "options": [
+                    {
+                      "text": "I'm supposed to see you.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: diz que está combinado ou esperado, não que há vontade."
+                    },
+                    {
+                      "text": "I'm looking forward to seeing you.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I can't wait to see you.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I'm eager to see you.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "“Supposed to” indica obrigação ou plano, sem emoção.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Estar ansioso pelo fim de semana.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "I'm looking forward to the weekend.",
+                    "I can't wait for the weekend.",
+                    "I'm excited for the weekend."
+                  ],
+                  "options": [
+                    {
+                      "text": "I'm not working this weekend.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: é só um fato; não mostra expectativa."
+                    },
+                    {
+                      "text": "I'm looking forward to the weekend.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I can't wait for the weekend.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I'm excited for the weekend.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Um fato neutro não carrega a emoção das outras três.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Estar ansioso pela reunião de amanhã.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "We're looking forward to tomorrow's meeting.",
+                    "We can't wait for tomorrow's meeting.",
+                    "We're eager for tomorrow's meeting."
+                  ],
+                  "options": [
+                    {
+                      "text": "We're prepared for tomorrow's meeting.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: “preparados” fala de preparo, não de ansiedade positiva."
+                    },
+                    {
+                      "text": "We're looking forward to tomorrow's meeting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "We can't wait for tomorrow's meeting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "We're eager for tomorrow's meeting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Estar pronto não é o mesmo que estar ansioso.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Espero ansiosamente receber notícias suas (tom formal).",
+                  "originalSentence": "I look forward to hearing from you.",
+                  "acceptedAnswers": [
+                    "I'm eager to hear from you.",
+                    "I'm keen to hear from you."
+                  ],
+                  "options": [
+                    {
+                      "text": "I'm eager to hear from you.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I can't wait to hear from you.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: mesma expectativa, mas o tom é bem mais informal. Num e-mail formal destoa."
+                    },
+                    {
+                      "text": "I used to hear from you.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado habitual: dizia que recebia notícias antes, não que espera agora."
+                    },
+                    {
+                      "text": "I heard from you yesterday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado pontual: já recebeu."
+                    }
+                  ],
+                  "note": "Mesma ideia e mesmo registro. “Can't wait” serve para amigos, mas não é idêntica.",
+                  "skill": "Diferenciar equivalência exata de aproximada."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Ela mal pode esperar pelo show.",
+                  "originalSentence": "She can't wait for the concert.",
+                  "acceptedAnswers": [
+                    "She's looking forward to the concert.",
+                    "She's eagerly awaiting the concert."
+                  ],
+                  "options": [
+                    {
+                      "text": "She's looking forward to the concert.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "She's excited about the concert.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: tem animação, mas não destaca a espera."
+                    },
+                    {
+                      "text": "She went to the concert.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado: já foi ao show."
+                    },
+                    {
+                      "text": "She's afraid of the concert.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Sentimento oposto: medo, não expectativa."
+                    }
+                  ],
+                  "note": "As duas formas dizem a mesma coisa: expectativa pelo que vem.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Estamos ansiosos para conhecer a sua equipe.",
+                  "originalSentence": "We're eager to meet your team.",
+                  "acceptedAnswers": [
+                    "We look forward to meeting your team.",
+                    "We can't wait to meet your team."
+                  ],
+                  "options": [
+                    {
+                      "text": "We look forward to meeting your team.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We're happy to meet your team.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: expressa alegria, mas no momento do encontro, não a expectativa antes dele."
+                    },
+                    {
+                      "text": "We met your team.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado: o encontro já ocorreu."
+                    },
+                    {
+                      "text": "We're used to meeting your team.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Hábito: já estão acostumados."
+                    }
+                  ],
+                  "note": "Depois de “looking forward to”, o verbo vai para -ing.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Mostrar expectativa pela reunião de forma profissional.",
+                  "originalSentence": "Can't wait for our meeting!",
+                  "acceptedAnswers": [
+                    "We look forward to our meeting.",
+                    "I look forward to meeting with you."
+                  ],
+                  "options": [
+                    {
+                      "text": "We look forward to our meeting.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I'm excited about our meeting!",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: mantém o entusiasmo, mas o tom continua informal demais para um cliente importante."
+                    },
+                    {
+                      "text": "Our meeting is on Monday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Só informa a data; perdeu a expectativa."
+                    },
+                    {
+                      "text": "I guess I'll see you at the meeting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Sem entusiasmo e informal."
+                    }
+                  ],
+                  "note": "Mantém a intenção (expectativa) e troca o tom para o formal.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Você escreve para um cliente importante e quer soar profissional."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Mostrar expectativa pela visita, em tom descontraído.",
+                  "originalSentence": "We look forward to welcoming you to our home.",
+                  "acceptedAnswers": [
+                    "Can't wait to have you over!",
+                    "So excited to have you over!"
+                  ],
+                  "options": [
+                    {
+                      "text": "Can't wait to have you over!",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We look forward to your visit.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: mesma intenção, mas continua formal demais para um amigo."
+                    },
+                    {
+                      "text": "Please confirm your visit.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Vira um pedido; perdeu o calor da frase."
+                    },
+                    {
+                      "text": "We used to have you over.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Passado: fala de uma época que acabou."
+                    }
+                  ],
+                  "note": "Aqui a intenção é a mesma, mas o tom precisa baixar.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Mensagem para um amigo próximo, tom descontraído."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Confirmar presença com carinho.",
+                  "originalSentence": "I'll be there.",
+                  "acceptedAnswers": [
+                    "We're so looking forward to celebrating with you!",
+                    "We can't wait to celebrate with you!"
+                  ],
+                  "options": [
+                    {
+                      "text": "We're so looking forward to celebrating with you!",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We'll attend.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: confirma a presença, mas é seca e perde o calor."
+                    },
+                    {
+                      "text": "We might come if we have time.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Não confirma e soa indiferente."
+                    },
+                    {
+                      "text": "We're not looking forward to the wedding.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Inverte o sentido."
+                    }
+                  ],
+                  "note": "Confirma e demonstra carinho: as duas intenções continuam.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Resposta a um convite de casamento, tom caloroso e educado."
                 }
               ],
               "feedback": {
-                "anchor": "Você leu <b>looking forward to</b> em um texto novo e entendeu a vontade de descansar.",
-                "usageDetail": "Repare no que vem depois de <b>to</b>: aqui o <b>to</b> é preposição (como em \"to the party\"), por isso vem substantivo ou verbo com <b>-ing</b>."
+                "anchor": "Reformular é trocar a forma sem trocar a intenção. Equivalência <b>exata</b> mantém sentido, tempo e tom; <b>aproximada</b> mantém a ideia geral, mas muda alguma nuance.",
+                "usageDetail": "Antes de escolher, pergunte: o tempo é o mesmo? a emoção é a mesma? o tom combina com a situação?"
+              }
+            },
+            {
+              "type": "mystery",
+              "tag": "🕵️ FASE 9: INVESTIGUE O TEXTO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Aqui você é o investigador. Leia o texto, tire uma conclusão e depois PROVE com um trecho. Acertar por palpite só vale metade: a prova vale a outra metade.",
+              "question": "Resolva os casos.",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "passRate": 0.7,
+              "drawCount": 2,
+              "cases": [
+                {
+                  "title": "O fim de semana de Lucas",
+                  "kind": "chat",
+                  "setting": "Mensagens, sexta-feira à tarde",
+                  "lines": [
+                    {
+                      "who": "Emma",
+                      "text": "Hey, are you ready for the weekend?"
+                    },
+                    {
+                      "who": "Lucas",
+                      "text": "Absolutely! I'm really looking forward to seeing my cousins."
+                    },
+                    {
+                      "who": "Emma",
+                      "text": "That's great! I hope you have a wonderful time."
+                    },
+                    {
+                      "who": "Lucas",
+                      "text": "Thanks! I haven't seen them since last summer."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "O que Lucas está esperando?",
+                      "conclusions": [
+                        {
+                          "text": "Encontrar os primos.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Trabalhar durante o fim de semana.",
+                          "correct": false,
+                          "why": "Ninguém falou em trabalho: Lucas fala de ver os primos."
+                        },
+                        {
+                          "text": "Cancelar seus planos.",
+                          "correct": false,
+                          "why": "Pelo contrário: ele está ansioso pelos planos."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I'm really looking forward to seeing my cousins.",
+                          "correct": true,
+                          "why": "Diz com todas as letras o que ele espera: ver os primos."
+                        },
+                        {
+                          "text": "are you ready for the weekend?",
+                          "correct": false,
+                          "why": "É só a pergunta da Emma; não diz o que Lucas espera."
+                        },
+                        {
+                          "text": "I hope you have a wonderful time.",
+                          "correct": false,
+                          "why": "É o desejo da Emma, não a expectativa do Lucas."
+                        },
+                        {
+                          "text": "Absolutely!",
+                          "correct": false,
+                          "why": "Mostra que ele está pronto, mas não diz pelo quê."
+                        }
+                      ],
+                      "reveal": "Lucas está animado para encontrar os primos: “looking forward to + -ing” (seeing)."
+                    },
+                    {
+                      "ask": "Por que esse reencontro é especial para o Lucas?",
+                      "conclusions": [
+                        {
+                          "text": "Faz tempo que ele não os vê.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Os primos vão visitá-lo pela primeira vez.",
+                          "correct": false,
+                          "why": "O texto fala de rever, não de uma primeira visita."
+                        },
+                        {
+                          "text": "Ele deve dinheiro aos primos.",
+                          "correct": false,
+                          "why": "Nada no texto sugere isso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I haven't seen them since last summer.",
+                          "correct": true,
+                          "why": "Mostra o intervalo longo sem ver os primos."
+                        },
+                        {
+                          "text": "That's great!",
+                          "correct": false,
+                          "why": "É a reação da Emma, não explica por que o reencontro é especial."
+                        },
+                        {
+                          "text": "Thanks!",
+                          "correct": false,
+                          "why": "É só agradecimento."
+                        },
+                        {
+                          "text": "Hey, are you ready for the weekend?",
+                          "correct": false,
+                          "why": "Pergunta de abertura; não fala dos primos."
+                        }
+                      ],
+                      "reveal": "A saudade vem do tempo sem ver os primos: desde o verão passado."
+                    },
+                    {
+                      "ask": "Com que intenção Emma abre a conversa?",
+                      "conclusions": [
+                        {
+                          "text": "Puxar assunto sobre os planos do fim de semana.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Cobrar uma tarefa atrasada.",
+                          "correct": false,
+                          "why": "Nada de tarefa: ela pergunta se ele está pronto para o fim de semana."
+                        },
+                        {
+                          "text": "Convidar Lucas para trabalhar.",
+                          "correct": false,
+                          "why": "Ela não propõe trabalho."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho mostra a intenção dela?",
+                      "evidence": [
+                        {
+                          "text": "Hey, are you ready for the weekend?",
+                          "correct": true,
+                          "why": "É a pergunta que abre o assunto dos planos."
+                        },
+                        {
+                          "text": "That's great! I hope you have a wonderful time.",
+                          "correct": false,
+                          "why": "É a reação dela depois de ouvir os planos."
+                        },
+                        {
+                          "text": "Thanks! I haven't seen them since last summer.",
+                          "correct": false,
+                          "why": "É fala do Lucas."
+                        },
+                        {
+                          "text": "Absolutely!",
+                          "correct": false,
+                          "why": "É a resposta do Lucas."
+                        }
+                      ],
+                      "reveal": "A primeira fala puxa o assunto; o resto da conversa reage a ele."
+                    }
+                  ]
+                },
+                {
+                  "title": "Proposta para a Dra. Alves",
+                  "kind": "email",
+                  "setting": "E-mail profissional, quarta-feira de manhã",
+                  "lines": [
+                    {
+                      "who": "Assunto",
+                      "text": "Next steps"
+                    },
+                    {
+                      "who": "Marina",
+                      "text": "Dear Dr. Alves,"
+                    },
+                    {
+                      "who": "Marina",
+                      "text": "Thank you for meeting with us on Tuesday. We were impressed by your team's work and we look forward to working with you."
+                    },
+                    {
+                      "who": "Marina",
+                      "text": "Please find the contract attached. If you have any questions, I'm happy to help."
+                    },
+                    {
+                      "who": "Marina",
+                      "text": "Best regards, Marina Costa"
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "O que a empresa de Marina espera?",
+                      "conclusions": [
+                        {
+                          "text": "Começar a trabalhar com a equipe da Dra. Alves.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Cancelar a reunião de terça.",
+                          "correct": false,
+                          "why": "A reunião já aconteceu e foi elogiada."
+                        },
+                        {
+                          "text": "Contratar outra equipe.",
+                          "correct": false,
+                          "why": "É justamente com esta equipe que querem trabalhar."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "we look forward to working with you",
+                          "correct": true,
+                          "why": "Diz com todas as letras: esperam ansiosamente trabalhar juntos."
+                        },
+                        {
+                          "text": "Thank you for meeting with us on Tuesday.",
+                          "correct": false,
+                          "why": "Fala de algo que já aconteceu, não do que esperam."
+                        },
+                        {
+                          "text": "Please find the contract attached.",
+                          "correct": false,
+                          "why": "Informa o anexo, não a expectativa."
+                        },
+                        {
+                          "text": "If you have any questions, I'm happy to help.",
+                          "correct": false,
+                          "why": "Oferece ajuda; não diz o que esperam."
+                        }
+                      ],
+                      "reveal": "“Look forward to + -ing” em tom formal: working with you."
+                    },
+                    {
+                      "ask": "Por que Marina escreve de forma tão positiva?",
+                      "conclusions": [
+                        {
+                          "text": "Ela gostou do trabalho da equipe.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ela está insatisfeita e quer reclamar.",
+                          "correct": false,
+                          "why": "O tom é elogioso."
+                        },
+                        {
+                          "text": "Ela quer adiar o contrato.",
+                          "correct": false,
+                          "why": "Ela envia o contrato para assinar."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "We were impressed by your team's work",
+                          "correct": true,
+                          "why": "Mostra o motivo: a equipe a impressionou."
+                        },
+                        {
+                          "text": "Thank you for meeting with us on Tuesday.",
+                          "correct": false,
+                          "why": "É agradecimento pela reunião; não diz o que achou do trabalho."
+                        },
+                        {
+                          "text": "Best regards, Marina Costa",
+                          "correct": false,
+                          "why": "É só a despedida."
+                        },
+                        {
+                          "text": "Please find the contract attached.",
+                          "correct": false,
+                          "why": "Fala do anexo, não da opinião dela."
+                        }
+                      ],
+                      "reveal": "O elogio (“impressed”) explica a atitude positiva."
+                    },
+                    {
+                      "ask": "O que Marina espera que a Dra. Alves faça agora?",
+                      "conclusions": [
+                        {
+                          "text": "Analisar o contrato anexado.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ligar para o cliente na terça.",
+                          "correct": false,
+                          "why": "Terça é a reunião que já passou."
+                        },
+                        {
+                          "text": "Cancelar o contrato.",
+                          "correct": false,
+                          "why": "O contrato é o próximo passo, não algo a cancelar."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "Please find the contract attached.",
+                          "correct": true,
+                          "why": "O anexo é o próximo passo concreto."
+                        },
+                        {
+                          "text": "If you have any questions, I'm happy to help.",
+                          "correct": false,
+                          "why": "Oferece ajuda, mas não diz o que fazer com o contrato."
+                        },
+                        {
+                          "text": "Dear Dr. Alves,",
+                          "correct": false,
+                          "why": "É só o cumprimento."
+                        },
+                        {
+                          "text": "Thank you for meeting with us on Tuesday.",
+                          "correct": false,
+                          "why": "Fala do passado."
+                        }
+                      ],
+                      "reveal": "Em e-mails formais, o último passo costuma vir no anexo ou no pedido final."
+                    }
+                  ]
+                },
+                {
+                  "title": "Recado do Sam",
+                  "kind": "voicemail",
+                  "setting": "Caixa postal, quinta-feira à noite",
+                  "lines": [
+                    {
+                      "who": "Sam",
+                      "text": "Hey Jo, it's Sam."
+                    },
+                    {
+                      "who": "Sam",
+                      "text": "So, my dentist appointment is tomorrow at nine. Honestly, I'm not looking forward to it. Last time it took two hours!"
+                    },
+                    {
+                      "who": "Sam",
+                      "text": "Anyway, call me after and I'll tell you everything. Bye!"
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "Como Sam se sente sobre a consulta?",
+                      "conclusions": [
+                        {
+                          "text": "Com receio.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Animado.",
+                          "correct": false,
+                          "why": "O “not” inverte: ele não está animado."
+                        },
+                        {
+                          "text": "Indiferente.",
+                          "correct": false,
+                          "why": "“Honestly” mostra que há sentimento, e não é neutro."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I'm not looking forward to it.",
+                          "correct": true,
+                          "why": "Diz com todas as letras que ele não quer que o dia chegue."
+                        },
+                        {
+                          "text": "my dentist appointment is tomorrow at nine",
+                          "correct": false,
+                          "why": "Informa data e hora, não o sentimento."
+                        },
+                        {
+                          "text": "call me after and I'll tell you everything",
+                          "correct": false,
+                          "why": "Combina o pós-consulta; não diz como ele se sente."
+                        },
+                        {
+                          "text": "Hey Jo, it's Sam.",
+                          "correct": false,
+                          "why": "É só a identificação."
+                        }
+                      ],
+                      "reveal": "“Not looking forward to” = não quer que chegue."
+                    },
+                    {
+                      "ask": "Por que ele sente isso?",
+                      "conclusions": [
+                        {
+                          "text": "Da última vez a consulta demorou muito.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ele esqueceu o horário.",
+                          "correct": false,
+                          "why": "Ele sabe o horário: amanhã às nove."
+                        },
+                        {
+                          "text": "Ele não tem dentista.",
+                          "correct": false,
+                          "why": "Ele tem consulta marcada."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "Last time it took two hours!",
+                          "correct": true,
+                          "why": "É a razão: a experiência anterior foi longa."
+                        },
+                        {
+                          "text": "my dentist appointment is tomorrow at nine",
+                          "correct": false,
+                          "why": "Diz quando é, não por que ele teme."
+                        },
+                        {
+                          "text": "Honestly, I'm not looking forward to it.",
+                          "correct": false,
+                          "why": "Mostra o sentimento, mas não o motivo."
+                        },
+                        {
+                          "text": "Bye!",
+                          "correct": false,
+                          "why": "É a despedida."
+                        }
+                      ],
+                      "reveal": "O motivo vem na frase seguinte: a última consulta levou duas horas."
+                    },
+                    {
+                      "ask": "O que Sam pede ao Jo?",
+                      "conclusions": [
+                        {
+                          "text": "Que ligue depois da consulta.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Que o acompanhe ao dentista.",
+                          "correct": false,
+                          "why": "Ele não pede companhia."
+                        },
+                        {
+                          "text": "Que cancele a consulta dele.",
+                          "correct": false,
+                          "why": "Ele não pede isso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "call me after and I'll tell you everything",
+                          "correct": true,
+                          "why": "É o pedido: ligar depois."
+                        },
+                        {
+                          "text": "So, my dentist appointment is tomorrow at nine.",
+                          "correct": false,
+                          "why": "Só informa a consulta."
+                        },
+                        {
+                          "text": "Last time it took two hours!",
+                          "correct": false,
+                          "why": "É o motivo do receio."
+                        },
+                        {
+                          "text": "Hey Jo, it's Sam.",
+                          "correct": false,
+                          "why": "Identificação."
+                        }
+                      ],
+                      "reveal": "O pedido vem no final do recado."
+                    }
+                  ]
+                },
+                {
+                  "title": "A viagem cancelada",
+                  "kind": "chat",
+                  "setting": "Grupo da turma, segunda-feira",
+                  "lines": [
+                    {
+                      "who": "Ms. Reed",
+                      "text": "Class, I have some bad news. The trip to the science museum is cancelled because of the storm."
+                    },
+                    {
+                      "who": "Mia",
+                      "text": "Oh no! We were all looking forward to it."
+                    },
+                    {
+                      "who": "Ms. Reed",
+                      "text": "I know. I'm sorry. We'll try to reschedule for next month."
+                    },
+                    {
+                      "who": "Noah",
+                      "text": "Really? Then I'm looking forward to next month already!"
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "Por que a viagem foi cancelada?",
+                      "conclusions": [
+                        {
+                          "text": "Por causa da tempestade.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Porque ninguém queria ir.",
+                          "correct": false,
+                          "why": "Pelo contrário: todos queriam."
+                        },
+                        {
+                          "text": "Porque o museu fechou para sempre.",
+                          "correct": false,
+                          "why": "Nada disso no texto; só falam em remarcar."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "cancelled because of the storm",
+                          "correct": true,
+                          "why": "Diz o motivo com todas as letras."
+                        },
+                        {
+                          "text": "We'll try to reschedule for next month.",
+                          "correct": false,
+                          "why": "É a proposta para depois, não o motivo."
+                        },
+                        {
+                          "text": "We were all looking forward to it.",
+                          "correct": false,
+                          "why": "Fala da vontade dos alunos, não do motivo."
+                        },
+                        {
+                          "text": "I know. I'm sorry.",
+                          "correct": false,
+                          "why": "É um pedido de desculpas."
+                        }
+                      ],
+                      "reveal": "“Because of” introduz o motivo."
+                    },
+                    {
+                      "ask": "O que os alunos sentiam antes do aviso?",
+                      "conclusions": [
+                        {
+                          "text": "Expectativa pela viagem.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Medo da viagem.",
+                          "correct": false,
+                          "why": "Eles queriam ir."
+                        },
+                        {
+                          "text": "Desinteresse.",
+                          "correct": false,
+                          "why": "A frase mostra o contrário."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "We were all looking forward to it.",
+                          "correct": true,
+                          "why": "Diz que todos esperavam a viagem; o “were” marca o passado."
+                        },
+                        {
+                          "text": "Oh no!",
+                          "correct": false,
+                          "why": "É a reação ao aviso, que veio depois."
+                        },
+                        {
+                          "text": "I'm sorry.",
+                          "correct": false,
+                          "why": "Fala da professora."
+                        },
+                        {
+                          "text": "Class, I have some bad news.",
+                          "correct": false,
+                          "why": "É o aviso, não o sentimento dos alunos."
+                        }
+                      ],
+                      "reveal": "“Were looking forward to” = esperavam (antes do aviso)."
+                    },
+                    {
+                      "ask": "O que Noah faz de diferente dos colegas?",
+                      "conclusions": [
+                        {
+                          "text": "Já se anima com a nova data.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Reclama da professora.",
+                          "correct": false,
+                          "why": "Ele não reclama."
+                        },
+                        {
+                          "text": "Desiste da viagem.",
+                          "correct": false,
+                          "why": "Ele se anima, não desiste."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I'm looking forward to next month already!",
+                          "correct": true,
+                          "why": "Ele já espera a nova data."
+                        },
+                        {
+                          "text": "We'll try to reschedule for next month.",
+                          "correct": false,
+                          "why": "É a proposta da professora."
+                        },
+                        {
+                          "text": "Really?",
+                          "correct": false,
+                          "why": "É só surpresa."
+                        },
+                        {
+                          "text": "Oh no!",
+                          "correct": false,
+                          "why": "É a reação da Mia."
+                        }
+                      ],
+                      "reveal": "Noah usa o presente (“I'm looking forward”) porque a expectativa agora é pela nova data."
+                    }
+                  ]
+                }
+              ],
+              "feedback": {
+                "anchor": "Uma boa leitura tem conclusão e prova. Quando você sabe apontar o trecho, para de adivinhar e passa a ler de verdade.",
+                "usageDetail": "Dica de detetive: o trecho que prova é o que diz a coisa com todas as letras. Trechos que só estão por perto, ou usam a mesma palavra com outro sentido, são pistas falsas."
+              }
+            },
+            {
+              "type": "situation",
+              "tag": "🎬 FASE 10: COMPLETE A SITUAÇÃO",
+              "showBreakdown": false,
+              "showEmailMockup": false,
+              "showChat": false,
+              "showThoughtBubble": false,
+              "showTimeline": false,
+              "isResponseBuilder": false,
+              "context": "Prova final. Nada de regra pronta: você recebe uma situação incompleta e decide qual expressão completa melhor o que aconteceu. No começo as pistas são claras; depois várias opções parecem servir. Leia a cena inteira antes de escolher.",
+              "question": "Complete a situação.",
+              "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
+              "passRate": 0.75,
+              "drawPerTier": {
+                "A": 2,
+                "B": 2,
+                "C": 2
+              },
+              "tiers": {
+                "A": {
+                  "title": "Complete a situação",
+                  "icon": "🎬",
+                  "goal": "Ler a cena e perceber qual expressão combina com o que aconteceu."
+                },
+                "B": {
+                  "title": "Quase certa",
+                  "icon": "⚖️",
+                  "goal": "Várias opções parecem servir. Só uma combina com o tempo, a forma e a intenção."
+                },
+                "C": {
+                  "title": "História em duas lacunas",
+                  "icon": "🧩",
+                  "goal": "Uma história, duas decisões: cada lacuna pede uma ideia diferente."
+                }
+              },
+              "items": [
+                {
+                  "tier": "A",
+                  "title": "O show de sábado",
+                  "text": "Tom sonha em ver a banda favorita há anos. Os ingressos chegaram hoje de manhã, e o show é no sábado. Quando o amigo pergunta como ele se sente, Tom responde: “{1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "I'm really looking forward to Saturday",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "I used to love Saturdays",
+                          "correct": false,
+                          "why": "Fala de um gosto antigo; a cena é sobre o que vem aí."
+                        },
+                        {
+                          "text": "I ended up buying the tickets",
+                          "correct": false,
+                          "why": "\"Ended up\" é um desfecho (muitas vezes inesperado). Aqui ele queria comprar, e a pergunta é sobre como se sente."
+                        },
+                        {
+                          "text": "I'm used to Saturday concerts",
+                          "correct": false,
+                          "why": "Fala de costume; o show de sábado é uma novidade esperada."
+                        }
+                      ],
+                      "clue": "O show ainda vai acontecer e ele esperou anos por isso.",
+                      "reveal": "Expectativa positiva por algo futuro: \"looking forward to\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "A",
+                  "title": "A resposta da Dra. Moreira",
+                  "text": "A Dra. Moreira acabou de receber o contrato de um novo cliente. A reunião é na quarta-feira, e ela se preparou a semana toda. Na resposta por e-mail, ela escreve: “Thank you for the contract. {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "I look forward to meeting your team on Wednesday",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "I used to meet your team on Wednesday",
+                          "correct": false,
+                          "why": "Fala de um hábito antigo, mas a reunião ainda vai acontecer."
+                        },
+                        {
+                          "text": "I ended up meeting your team on Wednesday",
+                          "correct": false,
+                          "why": "Descreve um desfecho que já ocorreu; a reunião é futura."
+                        },
+                        {
+                          "text": "I can't help meeting your team on Wednesday",
+                          "correct": false,
+                          "why": "Soa como uma reação involuntária, e não como um e-mail profissional de expectativa."
+                        }
+                      ],
+                      "clue": "E-mail profissional, reunião futura, preparação feita.",
+                      "reveal": "\"I look forward to + -ing\" é a forma educada de mostrar expectativa."
+                    }
+                  ]
+                },
+                {
+                  "tier": "A",
+                  "title": "Meses de espera",
+                  "text": "Lia espera o casamento da prima há meses. Ela já comprou o vestido, reservou o hotel e treinou a dança. Uma amiga pergunta se ela está nervosa. Lia sorri: “Nem um pouco! {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "I've been looking forward to it for months",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "I used to look forward to it for months",
+                          "correct": false,
+                          "why": "\"Used to\" fala de algo que já não é mais assim; o casamento ainda está por vir."
+                        },
+                        {
+                          "text": "I'm waiting it for months",
+                          "correct": false,
+                          "why": "Falta o \"for\" depois de waiting, e a frase não traz a vontade da expectativa."
+                        },
+                        {
+                          "text": "I ended up going to it for months",
+                          "correct": false,
+                          "why": "Não faz sentido: \"ended up\" é um desfecho único, não uma espera de meses."
+                        }
+                      ],
+                      "clue": "Ela conta os meses, já se preparou e ainda não foi ao casamento.",
+                      "reveal": "\"Have been looking forward to ... for months\" mostra uma espera longa e animada."
+                    }
+                  ]
+                },
+                {
+                  "tier": "A",
+                  "title": "O voo de amanhã",
+                  "text": "O voo de Nora para ver os avós sai amanhã. Ela não os vê há dois anos e fez as malas na semana passada. O irmão pergunta se ela está animada. Nora responde: “Claro! {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "I'm looking forward to hugging them",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "I used to hug them",
+                          "correct": false,
+                          "why": "É um hábito do passado, mas ela fala do reencontro que vem."
+                        },
+                        {
+                          "text": "I ended up hugging them",
+                          "correct": false,
+                          "why": "É um desfecho já ocorrido; o voo é amanhã."
+                        },
+                        {
+                          "text": "I'm used to hugging them",
+                          "correct": false,
+                          "why": "Estar acostumada não expressa a vontade pelo reencontro."
+                        }
+                      ],
+                      "clue": "Dois anos sem ver os avós, malas prontas, voo amanhã.",
+                      "reveal": "Depois de \"looking forward to\" vem -ing: hugging."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "O emprego em Lisboa",
+                  "text": "Rui recebeu uma oferta de emprego em Lisboa. Ainda não se mudou, mas já pesquisou apartamentos e contou a novidade a todos. Ele diz: “O novo trabalho começa em março, e {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "I'm looking forward to starting it",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "I'm looking forward to start it",
+                          "correct": false,
+                          "why": "Depois de \"looking forward to\" o verbo vai para -ing, porque \"to\" é preposição."
+                        },
+                        {
+                          "text": "I was looking forward to starting it",
+                          "correct": false,
+                          "why": "O passado não combina: ele ainda não começou e continua animado agora."
+                        },
+                        {
+                          "text": "I'm used to starting it",
+                          "correct": false,
+                          "why": "É hábito, e ele ainda nem começou."
+                        }
+                      ],
+                      "clue": "\"The new job starts in March\" e \"has already searched for apartments\".",
+                      "reveal": "A forma correta é \"looking forward to + -ing\", no presente."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "O e-mail ao cliente",
+                  "text": "Dana escreve para um cliente que ainda não conhece. Ela termina assim: “Thank you for your time. We look forward to {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "working with you",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "work with you",
+                          "correct": false,
+                          "why": "Depois de \"look forward to\" vem -ing, não o verbo base."
+                        },
+                        {
+                          "text": "having worked with you",
+                          "correct": false,
+                          "why": "O perfeito indica que já trabalharam juntos, e eles ainda nem se conhecem."
+                        },
+                        {
+                          "text": "to working with you",
+                          "correct": false,
+                          "why": "O \"to\" já aparece antes da lacuna; repeti-lo duplica a preposição."
+                        }
+                      ],
+                      "clue": "Cliente novo e e-mail profissional.",
+                      "reveal": "\"Look forward to + -ing\": working."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "A viagem cancelada",
+                  "text": "A viagem da família foi cancelada ontem. As crianças tinham feito as malas e falavam dela havia semanas. A mãe diz com carinho: “Eu sei que vocês {1} a viagem.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "were looking forward to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "are looking forward to",
+                          "correct": false,
+                          "why": "Depois do cancelamento, a expectativa já não vale no presente."
+                        },
+                        {
+                          "text": "used to look forward to",
+                          "correct": false,
+                          "why": "\"Used to\" sugere um hábito antigo; aqui é uma expectativa pontual que acabou de ser frustrada."
+                        },
+                        {
+                          "text": "looked forward for",
+                          "correct": false,
+                          "why": "A preposição da expressão é \"to\", nunca \"for\"."
+                        }
+                      ],
+                      "clue": "\"Foi cancelada ontem\": a expectativa pertence ao passado recente.",
+                      "reveal": "\"Were looking forward to\" coloca a expectativa antes do cancelamento."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "A consulta de amanhã",
+                  "text": "Marcos tem consulta no dentista amanhã. Da última vez, foi dolorido, e ele evita falar disso. A irmã pergunta se ele está animado. Ele responde: “De jeito nenhum. Eu {1} it.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "am not looking forward to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "am looking forward to",
+                          "correct": false,
+                          "why": "Ele diz \"de jeito nenhum\": a resposta é negativa."
+                        },
+                        {
+                          "text": "am not used to",
+                          "correct": false,
+                          "why": "Falaria de falta de costume, e não de ansiedade pelo futuro."
+                        },
+                        {
+                          "text": "didn't use to look forward to",
+                          "correct": false,
+                          "why": "É passado, e a consulta é amanhã."
+                        }
+                      ],
+                      "clue": "\"De jeito nenhum\" e \"da última vez foi doloroso\".",
+                      "reveal": "A negação inverte a expressão: não quer que aquilo chegue."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A reunião de turma",
+                  "text": "É quinta-feira, e Ana conta as horas para a reunião de turma. Ela diz aos colegas de trabalho: “{1}.” No sábado, o antigo professor entrou com o mesmo chapéu feio de 2010, e ela {2}.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "I'm looking forward to seeing my classmates",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "I used to see my classmates",
+                          "correct": false,
+                          "why": "É hábito passado, e a reunião ainda vai acontecer."
+                        },
+                        {
+                          "text": "I ended up seeing my classmates",
+                          "correct": false,
+                          "why": "É um desfecho já ocorrido, e ela ainda está esperando."
+                        },
+                        {
+                          "text": "I can't help seeing my classmates",
+                          "correct": false,
+                          "why": "Soa como uma reação involuntária, e não como expectativa."
+                        }
+                      ],
+                      "clue": "É quinta e a reunião é sábado: a expectativa vem antes.",
+                      "reveal": "Expectativa positiva por algo futuro."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help laughing",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "was looking forward to laugh",
+                          "correct": false,
+                          "why": "A estrutura não combina e a cena é uma reação, não uma expectativa."
+                        },
+                        {
+                          "text": "used to laughing",
+                          "correct": false,
+                          "why": "Mistura duas estruturas e não faz sentido."
+                        },
+                        {
+                          "text": "ended up to laugh",
+                          "correct": false,
+                          "why": "Depois de \"ended up\" vem -ing, e aqui a ideia é de reação."
+                        }
+                      ],
+                      "clue": "O chapéu feio provoca uma reação que escapa.",
+                      "reveal": "A reação involuntária pede \"couldn't help + -ing\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A volta para casa",
+                  "text": "Marco mora no exterior desde 2018 e não vê a família desde então. Este ano comprou a passagem de Natal, e {1}. Quando a mãe abriu a porta, ele {2}.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "he is really looking forward to going home",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "he used to go home",
+                          "correct": false,
+                          "why": "É hábito passado, e ele acabou de comprar a passagem."
+                        },
+                        {
+                          "text": "he ended up going home",
+                          "correct": false,
+                          "why": "Foi planejado, e ainda não viajou."
+                        },
+                        {
+                          "text": "he can't help going home",
+                          "correct": false,
+                          "why": "Não é uma reação involuntária, e sim uma expectativa planejada."
+                        }
+                      ],
+                      "clue": "A passagem está comprada, mas a viagem ainda não aconteceu.",
+                      "reveal": "Expectativa positiva do que vem."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help crying",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "was looking forward to cry",
+                          "correct": false,
+                          "why": "A forma está errada e o momento já chegou."
+                        },
+                        {
+                          "text": "ended up to cry",
+                          "correct": false,
+                          "why": "A forma está errada: \"ended up\" pede -ing."
+                        },
+                        {
+                          "text": "used to cry",
+                          "correct": false,
+                          "why": "Fala de hábito, e a cena é uma reação do momento."
+                        }
+                      ],
+                      "clue": "O momento da emoção: a mãe abre a porta.",
+                      "reveal": "A emoção que escapa: \"couldn't help crying\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A fazenda da vovó",
+                  "text": "Sofia adorava a fazenda da avó. Quando criança, ela {1} todos os verões lá. Hoje mora numa metrópole, mas em julho vai finalmente voltar, e por isso ela {2}.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to spend",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "was used to spend",
+                          "correct": false,
+                          "why": "A forma está errada: \"was used to\" pede -ing e tem outro sentido."
+                        },
+                        {
+                          "text": "ended up spending",
+                          "correct": false,
+                          "why": "Descreve um desfecho, e a cena fala de um costume repetido."
+                        },
+                        {
+                          "text": "is looking forward to spending",
+                          "correct": false,
+                          "why": "É expectativa do futuro, e a frase fala da infância."
+                        }
+                      ],
+                      "clue": "\"Quando criança\" e \"todos os verões\": costume que acabou.",
+                      "reveal": "\"Used to + verbo\" para um hábito antigo."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "is looking forward to going back",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to going back",
+                          "correct": false,
+                          "why": "A forma está incompleta e o sentido não combina."
+                        },
+                        {
+                          "text": "ended up going back",
+                          "correct": false,
+                          "why": "A viagem ainda vai acontecer."
+                        },
+                        {
+                          "text": "can't help to go back",
+                          "correct": false,
+                          "why": "Depois de \"can't help\" vem -ing, e a ideia aqui é expectativa, não reação."
+                        }
+                      ],
+                      "clue": "\"Em julho vai finalmente voltar\": a viagem está no futuro.",
+                      "reveal": "Expectativa positiva pelo reencontro."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "Trabalho em casa",
+                  "text": "Antes da pandemia, Jun {1} trabalhar em casa e detestava a ideia. Hoje está acostumado, e no mês que vem, quando o escritório reabrir, ele {2}.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "didn't use to like",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "didn't used to like",
+                          "correct": false,
+                          "why": "Na negativa o \"d\" sai de used: didn't use to."
+                        },
+                        {
+                          "text": "isn't used to liking",
+                          "correct": false,
+                          "why": "É presente, e a frase fala de antes da pandemia."
+                        },
+                        {
+                          "text": "wasn't looking forward to like",
+                          "correct": false,
+                          "why": "A forma está errada e muda a ideia."
+                        }
+                      ],
+                      "clue": "\"Antes da pandemia\" e \"hoje\": um contraste de tempo.",
+                      "reveal": "Passado que mudou: \"didn't use to like\"."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "is not looking forward to going back",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "is not used to go back",
+                          "correct": false,
+                          "why": "A forma está errada e muda o sentido."
+                        },
+                        {
+                          "text": "is not ending up going back",
+                          "correct": false,
+                          "why": "Não expressa o sentimento sobre o futuro."
+                        },
+                        {
+                          "text": "is not looking forward to go back",
+                          "correct": false,
+                          "why": "Depois de \"to\", o verbo vai para -ing."
+                        }
+                      ],
+                      "clue": "Ele já se acostumou com casa e não quer voltar ao escritório.",
+                      "reveal": "A negação com looking forward to: não quer que chegue."
+                    }
+                  ]
+                }
+              ],
+              "feedback": {
+                "anchor": "Na vida real ninguém pergunta qual é a regra: a situação é que pede a expressão. Quem lê a cena inteira (tempo, intenção e consequência) escolhe sem precisar adivinhar.",
+                "usageDetail": "Antes de escolher, pergunte: já aconteceu ou vai acontecer? foi planejado ou escapou? é um costume antigo ou uma reação do momento?"
               }
             }
           ],
@@ -1376,7 +3673,7 @@
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios.",
+              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios. A cada jogada, 2 desafios de cada bloco são sorteados de uma biblioteca maior.",
               "question": "Resolva um desafio por vez. Cada resposta traz o raciocínio e o porquê das outras opções.",
               "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR (REAÇÃO INVOLUNTÁRIA)",
               "passRate": 0.8,
@@ -1820,8 +4117,638 @@
                   ],
                   "feedback": "Correto! O contraste entre \"I'm supposed to\" e \"I just smile and pick him up\" mostra o mesmo sentido de \"can't help smiling\" sem usar a expressão.",
                   "skill": "Transferir a compreensão do significado para uma situação em que a expressão-alvo não aparece."
+                },
+                {
+                  "block": "b1",
+                  "id": "ch-11",
+                  "title": "A FESTA-SURPRESA",
+                  "level": 1,
+                  "tags": [
+                    "festa"
+                  ],
+                  "situation": "Paula conta como reagiu à festa-surpresa.",
+                  "lines": [
+                    {
+                      "who": "Paula",
+                      "text": "When everyone shouted \"Surprise!\", I couldn't help screaming. I almost dropped the cake!"
+                    }
+                  ],
+                  "question": "O que Paula expressa?",
+                  "options": [
+                    {
+                      "text": "Ela gritou por reflexo, sem conseguir evitar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela gritou de propósito para chamar atenção.",
+                      "correct": false,
+                      "why": "Nada indica propósito: foi reação ao susto."
+                    },
+                    {
+                      "text": "Ela pediu que a ajudassem a gritar.",
+                      "correct": false,
+                      "why": "\"Couldn't help screaming\" não é pedir ajuda; é não conseguir evitar."
+                    },
+                    {
+                      "text": "Ela não reagiu.",
+                      "correct": false,
+                      "why": "Ela diz que gritou."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Couldn't help + -ing\" descreve uma reação que escapa sem controle.",
+                  "skill": "Reconhecer reação involuntária."
+                },
+                {
+                  "block": "b1",
+                  "id": "ch-12",
+                  "title": "A MÚSICA NO RÁDIO",
+                  "level": 1,
+                  "tags": [
+                    "música"
+                  ],
+                  "situation": "Teo está dirigindo com um amigo.",
+                  "lines": [
+                    {
+                      "who": "Teo",
+                      "text": "Sorry, every time this song comes on, I can't help dancing in my seat."
+                    }
+                  ],
+                  "question": "Qual é a melhor interpretação?",
+                  "options": [
+                    {
+                      "text": "A música o faz dançar sem que ele consiga se controlar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele não pode ajudar o amigo a dançar.",
+                      "correct": false,
+                      "why": "\"Can't help dancing\" não é sobre ajudar alguém."
+                    },
+                    {
+                      "text": "Ele decidiu dançar para treinar.",
+                      "correct": false,
+                      "why": "Não há ideia de treino: é impulso."
+                    },
+                    {
+                      "text": "Ele odeia dançar.",
+                      "correct": false,
+                      "why": "A reação mostra o contrário."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Can't help dancing\" mostra um impulso que o corpo segue sozinho.",
+                  "skill": "Reconhecer reação involuntária."
+                },
+                {
+                  "block": "b1",
+                  "id": "ch-13",
+                  "title": "O BEBÊ DA VIZINHA",
+                  "level": 1,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Lia e a mãe olham o bebê da vizinha.",
+                  "lines": [
+                    {
+                      "who": "Lia",
+                      "text": "Look at those little hands! I can't help smiling at him."
+                    }
+                  ],
+                  "question": "O que Lia expressa?",
+                  "options": [
+                    {
+                      "text": "O sorriso vem sem que ela consiga evitar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ela não consegue ajudar o bebê.",
+                      "correct": false,
+                      "why": "Aqui o verbo depois de \"help\" é -ing: não é ajudar alguém."
+                    },
+                    {
+                      "text": "Ela está forçando um sorriso educado.",
+                      "correct": false,
+                      "why": "\"Can't help\" indica o involuntário, o oposto de forçar."
+                    },
+                    {
+                      "text": "Ela está proibida de sorrir.",
+                      "correct": false,
+                      "why": "Não há proibição no texto."
+                    }
+                  ],
+                  "feedback": "Muito bem! O sorriso é espontâneo: ela não consegue evitá-lo.",
+                  "skill": "Reconhecer reação involuntária."
+                },
+                {
+                  "block": "b2",
+                  "id": "ch-14",
+                  "title": "RIR DO DESENHO",
+                  "level": 2,
+                  "tags": [
+                    "amigos"
+                  ],
+                  "situation": "Dois amigos olham um desenho.",
+                  "lines": [
+                    {
+                      "who": "Nora",
+                      "text": "Why are you laughing at my drawing?"
+                    },
+                    {
+                      "who": "Sam",
+                      "text": "I'm sorry! I can't help laughing. Your cat looks like a potato."
+                    }
+                  ],
+                  "question": "O que \"can't help laughing\" indica?",
+                  "options": [
+                    {
+                      "text": "Sam ri sem conseguir se controlar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Sam não pode ajudar Nora a rir.",
+                      "correct": false,
+                      "why": "O verbo depois de \"help\" está em -ing: é reação, não ajuda."
+                    },
+                    {
+                      "text": "Sam ri porque Nora pediu.",
+                      "correct": false,
+                      "why": "Nora pergunta por que ele ri; ela não pediu."
+                    },
+                    {
+                      "text": "Sam nunca ri.",
+                      "correct": false,
+                      "why": "Ele está rindo agora."
+                    }
+                  ],
+                  "feedback": "Correto! A risada escapou, e ele pede desculpas por isso.",
+                  "skill": "Diferenciar reação involuntária de ajuda."
+                },
+                {
+                  "block": "b2",
+                  "id": "ch-15",
+                  "title": "O BOLO SUMIU",
+                  "level": 2,
+                  "tags": [
+                    "casa"
+                  ],
+                  "situation": "Ana descobre que o bolo acabou.",
+                  "lines": [
+                    {
+                      "who": "Ana",
+                      "text": "Did you eat the whole cake?"
+                    },
+                    {
+                      "who": "Caio",
+                      "text": "Yes... I couldn't help it. It smelled so good."
+                    }
+                  ],
+                  "question": "O que \"I couldn't help it\" mostra?",
+                  "options": [
+                    {
+                      "text": "Ele comeu sem conseguir resistir e se desculpa.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele não quis ajudar a comer o bolo.",
+                      "correct": false,
+                      "why": "\"Couldn't help it\" é não ter conseguido evitar."
+                    },
+                    {
+                      "text": "Ele planejou comer tudo.",
+                      "correct": false,
+                      "why": "Ele diz que não conseguiu evitar, ou seja, não foi planejado."
+                    },
+                    {
+                      "text": "Ele não comeu o bolo.",
+                      "correct": false,
+                      "why": "Ele confirma que comeu."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"I couldn't help it\" é a forma curta de dizer que não deu para evitar.",
+                  "skill": "Entender a forma curta \"can't help it\"."
+                },
+                {
+                  "block": "b2",
+                  "id": "ch-16",
+                  "title": "AS MEIAS DIFERENTES",
+                  "level": 2,
+                  "tags": [
+                    "casa"
+                  ],
+                  "situation": "Mia nota um detalhe no amigo.",
+                  "lines": [
+                    {
+                      "who": "Mia",
+                      "text": "I can't help but notice you're wearing two different socks."
+                    },
+                    {
+                      "who": "Zé",
+                      "text": "Oh no! I got dressed in the dark."
+                    }
+                  ],
+                  "question": "O que \"I can't help but notice\" indica?",
+                  "options": [
+                    {
+                      "text": "Mia não conseguiu deixar de notar; foi natural.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Mia quer ajudar a escolher meias.",
+                      "correct": false,
+                      "why": "\"Can't help but + verbo\" é outra forma de dizer que não deu para evitar."
+                    },
+                    {
+                      "text": "Mia não notou nada.",
+                      "correct": false,
+                      "why": "Ela notou e comentou."
+                    },
+                    {
+                      "text": "Mia está proibida de notar.",
+                      "correct": false,
+                      "why": "Não há proibição."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Can't help but + verbo\" tem o mesmo sentido de \"can't help + -ing\".",
+                  "skill": "Reconhecer uma variação da expressão."
+                },
+                {
+                  "block": "b3",
+                  "id": "ch-17",
+                  "title": "REAÇÃO INVOLUNTÁRIA?",
+                  "level": 1,
+                  "tags": [
+                    "dia a dia"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Qual frase mostra uma reação que a pessoa não consegue evitar?",
+                  "options": [
+                    {
+                      "text": "\"I can't help yawning when I see someone else yawn.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I decided to yawn so he would leave.\"",
+                      "correct": false,
+                      "why": "É escolha, não reação."
+                    },
+                    {
+                      "text": "\"I can't help you with the yawning exercise.\"",
+                      "correct": false,
+                      "why": "Aqui \"help you\" é ajudar alguém."
+                    },
+                    {
+                      "text": "\"I never yawn in meetings.\"",
+                      "correct": false,
+                      "why": "Nega o bocejo."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Can't help yawning\" descreve o bocejo que escapa.",
+                  "skill": "Distinguir reação involuntária de escolha e de ajuda."
+                },
+                {
+                  "block": "b3",
+                  "id": "ch-18",
+                  "title": "CAN'T HELP X CAN'T STOP",
+                  "level": 3,
+                  "tags": [
+                    "comida"
+                  ],
+                  "situation": "Rui fala sobre chocolate.",
+                  "lines": [
+                    {
+                      "who": "Rui",
+                      "text": "I can't help eating chocolate when I see it. Once I start, I can't stop eating it."
+                    }
+                  ],
+                  "question": "Qual a diferença entre \"can't help\" e \"can't stop\" aqui?",
+                  "options": [
+                    {
+                      "text": "\"Can't help\" é o impulso de começar; \"can't stop\" é não conseguir parar depois de começar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Os dois significam exatamente o mesmo.",
+                      "correct": false,
+                      "why": "Parecidos, mas um fala do impulso inicial e o outro de continuar."
+                    },
+                    {
+                      "text": "\"Can't stop\" é sobre ajudar alguém.",
+                      "correct": false,
+                      "why": "Não: é sobre continuar fazendo algo."
+                    },
+                    {
+                      "text": "\"Can't help\" fala do passado.",
+                      "correct": false,
+                      "why": "Aqui os dois estão no presente."
+                    }
+                  ],
+                  "feedback": "Muito bem! A nuance: começar sem conseguir evitar x continuar sem conseguir parar.",
+                  "skill": "Diferenciar expressões parecidas."
+                },
+                {
+                  "block": "b3",
+                  "id": "ch-19",
+                  "title": "NEGAÇÃO ENGANOSA",
+                  "level": 2,
+                  "tags": [
+                    "dia a dia"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Em qual frase a pessoa NÃO fala de uma reação involuntária?",
+                  "options": [
+                    {
+                      "text": "\"I can't help my sister with her math homework tonight.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I can't help crying at sad movies.\"",
+                      "correct": false,
+                      "why": "É reação involuntária."
+                    },
+                    {
+                      "text": "\"She can't help yawning in class.\"",
+                      "correct": false,
+                      "why": "É reação involuntária."
+                    },
+                    {
+                      "text": "\"We can't help laughing at his jokes.\"",
+                      "correct": false,
+                      "why": "É reação involuntária."
+                    }
+                  ],
+                  "feedback": "Muito bem! Quando depois de \"help\" vem uma pessoa, o sentido é ajudar, não evitar.",
+                  "skill": "Distinguir os dois sentidos de can't help."
+                },
+                {
+                  "block": "b4",
+                  "id": "ch-20",
+                  "title": "A PADARIA, DE NOVO",
+                  "level": 2,
+                  "tags": [
+                    "comida"
+                  ],
+                  "situation": "Vi fala da dieta.",
+                  "lines": [
+                    {
+                      "who": "Vi",
+                      "text": "I'm on a strict diet, so I don't keep sweets at home. But yesterday I walked past the bakery and I couldn't help buying two donuts."
+                    }
+                  ],
+                  "question": "Qual trecho cria o contraste que mostra a falta de controle?",
+                  "options": [
+                    {
+                      "text": "\"I'm on a strict diet\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I walked past the bakery\"",
+                      "correct": false,
+                      "why": "Explica como aconteceu, mas o contraste está na dieta."
+                    },
+                    {
+                      "text": "\"two donuts\"",
+                      "correct": false,
+                      "why": "Só diz a quantidade."
+                    },
+                    {
+                      "text": "\"yesterday\"",
+                      "correct": false,
+                      "why": "Só informa quando."
+                    }
+                  ],
+                  "feedback": "Muito bem! A dieta rígida contra os donuts mostra que ela agiu contra a própria vontade.",
+                  "skill": "Achar o contraste que revela o involuntário."
+                },
+                {
+                  "block": "b4",
+                  "id": "ch-21",
+                  "title": "CHORAR POR UM DESENHO",
+                  "level": 2,
+                  "tags": [
+                    "cinema"
+                  ],
+                  "situation": "Dois amigos saem do cinema.",
+                  "lines": [
+                    {
+                      "who": "Gui",
+                      "text": "Why did you cry at the end? It was just a cartoon!"
+                    },
+                    {
+                      "who": "Lu",
+                      "text": "I know, I know. The dog waited for him for years. I couldn't help it."
+                    }
+                  ],
+                  "question": "Qual informação explica por que Lu não conseguiu evitar chorar?",
+                  "options": [
+                    {
+                      "text": "O cachorro esperou por ele durante anos.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Era um desenho animado.",
+                      "correct": false,
+                      "why": "Gui usa isso para estranhar o choro; não é a causa."
+                    },
+                    {
+                      "text": "Gui fez uma pergunta.",
+                      "correct": false,
+                      "why": "É só a pergunta."
+                    },
+                    {
+                      "text": "O filme acabou.",
+                      "correct": false,
+                      "why": "Só informa o momento."
+                    }
+                  ],
+                  "feedback": "Muito bem! A causa emocional está na história do cachorro.",
+                  "skill": "Achar a causa da reação."
+                },
+                {
+                  "block": "b4",
+                  "id": "ch-22",
+                  "title": "O BILHETE DO PROFESSOR",
+                  "level": 3,
+                  "tags": [
+                    "escola"
+                  ],
+                  "situation": "Um professor escreve aos pais de um aluno.",
+                  "lines": [
+                    {
+                      "who": "Professor",
+                      "text": "Dear parents, Tomás is a bright student, but he talks all the time. I ask him to be quiet, and he agrees, but a minute later he can't help whispering to his neighbor again."
+                    }
+                  ],
+                  "question": "Qual trecho é a pista mais forte de que ele não faz isso de propósito?",
+                  "options": [
+                    {
+                      "text": "\"he agrees, but a minute later\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"he talks all the time\"",
+                      "correct": false,
+                      "why": "Descreve o hábito, mas não mostra que é involuntário."
+                    },
+                    {
+                      "text": "\"Tomás is a bright student\"",
+                      "correct": false,
+                      "why": "É um elogio, não uma pista."
+                    },
+                    {
+                      "text": "\"Dear parents\"",
+                      "correct": false,
+                      "why": "É só o cumprimento."
+                    }
+                  ],
+                  "feedback": "Muito bem! Ele concorda em ficar quieto e logo volta a cochichar: a falta de controle fica clara.",
+                  "skill": "Inferir o involuntário pelo comportamento."
+                },
+                {
+                  "block": "b5",
+                  "id": "ch-23",
+                  "title": "O SHOW",
+                  "level": 2,
+                  "tags": [
+                    "música"
+                  ],
+                  "situation": "Uma mensagem sobre um show.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Hi, Bia! Remember the concert? When the band played our old favorite, I couldn't help singing at the top of my lungs. The guy next to me gave me a look, but my friends couldn't help joining in. We probably ruined his night!"
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a mensagem?",
+                  "options": [
+                    {
+                      "text": "A pessoa cantou sem conseguir se segurar, e os amigos também entraram na cantoria.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "A pessoa foi proibida de cantar.",
+                      "correct": false,
+                      "why": "Ninguém a proibiu: só um vizinho olhou torto."
+                    },
+                    {
+                      "text": "A pessoa não pôde ajudar os amigos a cantar.",
+                      "correct": false,
+                      "why": "O verbo depois de \"help\" é -ing: reação, não ajuda."
+                    },
+                    {
+                      "text": "A pessoa ficou em silêncio o show inteiro.",
+                      "correct": false,
+                      "why": "Ela diz que cantou."
+                    }
+                  ],
+                  "feedback": "Muito bem! Duas vezes \"couldn't help\": a pessoa e os amigos cantaram por impulso.",
+                  "skill": "Interpretar uma mensagem com a expressão repetida."
+                },
+                {
+                  "block": "b5",
+                  "id": "ch-24",
+                  "title": "SEM A EXPRESSÃO: A NOITE DO CELULAR",
+                  "level": 3,
+                  "tags": [
+                    "rotina"
+                  ],
+                  "situation": "Uma pessoa conta sobre as noites dela:",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "I tell myself every night I'll go to bed early. Then I open my phone \"just to check one thing\", and suddenly it's 2 a.m. and I'm watching videos of ducks."
+                    }
+                  ],
+                  "question": "Mesmo sem usar \"can't help\", qual atitude a pessoa demonstra?",
+                  "options": [
+                    {
+                      "text": "Faz o que não pretendia, sem conseguir se controlar.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Dorme cedo todos os dias.",
+                      "correct": false,
+                      "why": "Ela diz que promete dormir cedo, mas não consegue."
+                    },
+                    {
+                      "text": "Planeja ficar acordada até tarde.",
+                      "correct": false,
+                      "why": "O plano dela era dormir cedo."
+                    },
+                    {
+                      "text": "Não tem celular.",
+                      "correct": false,
+                      "why": "O celular é o centro da história."
+                    }
+                  ],
+                  "feedback": "Muito bem! O texto mostra o ciclo de intenção e impulso que \"can't help\" descreve.",
+                  "skill": "Inferir a ideia sem a expressão."
+                },
+                {
+                  "block": "b5",
+                  "id": "ch-25",
+                  "title": "DOIS SENTIDOS NA MESMA CONVERSA",
+                  "level": 3,
+                  "tags": [
+                    "casa"
+                  ],
+                  "situation": "Uma conversa entre irmãos.",
+                  "lines": [
+                    {
+                      "who": "Jo",
+                      "text": "Mom asked me to help Grandpa with his phone, but I can't help you two at the same time."
+                    },
+                    {
+                      "who": "Ben",
+                      "text": "Fine, help him first. I can wait."
+                    },
+                    {
+                      "who": "Jo",
+                      "text": "Thanks. Honestly, I can't help laughing every time he says \"the internet is broken\" when the Wi-Fi is off."
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a conversa?",
+                  "options": [
+                    {
+                      "text": "Jo não pode ajudar os dois ao mesmo tempo e ri, sem conseguir evitar, das frases do avô.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Jo não consegue evitar ajudar os dois.",
+                      "correct": false,
+                      "why": "\"Can't help you two\" é não poder ajudar, porque depois de help vêm as pessoas."
+                    },
+                    {
+                      "text": "Jo nunca ri do avô.",
+                      "correct": false,
+                      "why": "Ele admite que ri toda vez."
+                    },
+                    {
+                      "text": "Ben se recusa a esperar.",
+                      "correct": false,
+                      "why": "Ben diz que pode esperar."
+                    }
+                  ],
+                  "feedback": "Muito bem! Na mesma conversa a expressão aparece com dois sentidos: \"can't help you\" (ajudar) e \"can't help laughing\" (evitar).",
+                  "skill": "Distinguir os dois sentidos na mesma conversa."
                 }
-              ]
+              ],
+              "drawPerBlock": 2
             },
             {
               "type": "sentence",
@@ -1956,131 +4883,1812 @@
               }
             },
             {
-              "type": "choice",
-              "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+              "type": "rephrase",
+              "tag": "🔁 FASE 8: MESMA IDEIA",
               "showBreakdown": false,
               "showEmailMockup": false,
               "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "isFlash": true,
-              "flashSeconds": 4,
-              "flashText": "\"I <b>can't help laughing</b> at his jokes.\"",
-              "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa quis dizer.",
-              "question": "O que a pessoa quer dizer?",
+              "context": "Não basta a frase estar correta: ela precisa continuar dizendo o que se queria dizer. São 5 desafios, um de cada tipo. Atenção: algumas respostas são parecidas, mas só uma é exata.",
+              "question": "Preserve a ideia.",
               "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
-              "options": [
+              "passRate": 0.7,
+              "modes": {
+                "reformule": {
+                  "title": "Reformule sem mudar",
+                  "icon": "🔁",
+                  "prompt": "Qual alternativa preserva a ideia original?",
+                  "goal": "Escolher uma frase equivalente em significado."
+                },
+                "corrija": {
+                  "title": "Corrija sem alterar a intenção",
+                  "icon": "🛠️",
+                  "prompt": "Qual versão corrige o erro e continua dizendo o que a pessoa quis dizer?",
+                  "goal": "Reparar a gramática mantendo a intenção."
+                },
+                "intrusa": {
+                  "title": "Encontre a intrusa",
+                  "icon": "🕵️",
+                  "prompt": "Três frases dizem a mesma coisa. Qual delas muda o sentido?",
+                  "goal": "Identificar a opção que muda sutilmente o significado."
+                },
+                "duas": {
+                  "title": "Duas formas, mesma ideia",
+                  "icon": "↔️",
+                  "prompt": "Qual frase comunica a mesma ideia de outro jeito?",
+                  "goal": "Reconhecer formas diferentes que comunicam uma ideia semelhante."
+                },
+                "contexto": {
+                  "title": "Preservação contextual",
+                  "icon": "🎭",
+                  "prompt": "Qual reescrita mantém a intenção e se encaixa no tom pedido?",
+                  "goal": "Reescrever uma fala sem perder o tom nem a intenção."
+                }
+              },
+              "rounds": [
                 {
-                  "text": "Ri das piadas dele sem conseguir se conter",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Reação involuntária."
+                  "mode": "reformule",
+                  "originalMeaning": "Não consigo evitar rir.",
+                  "originalSentence": "I can't help laughing.",
+                  "acceptedAnswers": [
+                    "I can't stop myself from laughing.",
+                    "I can't keep from laughing.",
+                    "I can't hold back my laughter."
+                  ],
+                  "options": [
+                    {
+                      "text": "I can't stop myself from laughing.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I can't stop laughing.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: “can't stop” fala de não conseguir parar de rir, enquanto “can't help” é o impulso que escapa. A nuance muda."
+                    },
+                    {
+                      "text": "I can't help you with that.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Aqui “help” vira ajudar alguém: o sentido muda por completo."
+                    },
+                    {
+                      "text": "I don't laugh at all.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Nega a risada; a frase original diz que ela escapa."
+                    }
+                  ],
+                  "note": "O que importa é a reação involuntária.",
+                  "skill": "Separar equivalência exata de aproximada."
                 },
                 {
-                  "text": "Não pode ajudar a rir",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Tradução palavra por palavra.",
-                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar: em \"can't help laughing\" ele quer dizer evitar, conter-se.",
-                  "errType": "literal"
+                  "mode": "reformule",
+                  "originalMeaning": "Ela não conseguiu evitar chorar.",
+                  "originalSentence": "She couldn't help crying.",
+                  "acceptedAnswers": [
+                    "She couldn't keep herself from crying.",
+                    "She couldn't hold back her tears."
+                  ],
+                  "options": [
+                    {
+                      "text": "She couldn't keep herself from crying.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "She couldn't stop crying.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: fala de continuar chorando, não de não conseguir se segurar."
+                    },
+                    {
+                      "text": "She cried because she wanted to.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Inverte a ideia: aqui foi escolha, não impulso."
+                    },
+                    {
+                      "text": "She never cries.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Contradiz a cena."
+                    }
+                  ],
+                  "note": "Mesma ideia: foi mais forte do que ela.",
+                  "skill": "Separar equivalência exata de aproximada."
                 },
                 {
-                  "text": "Não ri das piadas dele",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Sentido contrário.",
-                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> O riso acontece, mesmo sem querer.",
-                  "errType": "sentido"
+                  "mode": "reformule",
+                  "originalMeaning": "Não consigo evitar me preocupar.",
+                  "originalSentence": "I can't help worrying.",
+                  "acceptedAnswers": [
+                    "I can't stop myself from worrying.",
+                    "I can't keep from worrying."
+                  ],
+                  "options": [
+                    {
+                      "text": "I can't stop myself from worrying.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I worry all the time.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: fala de frequência, mas não diz que não há controle sobre isso."
+                    },
+                    {
+                      "text": "I'm not worried at all.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Nega a preocupação."
+                    },
+                    {
+                      "text": "I decided to worry.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Inverte a ideia: é escolha, não impulso."
+                    }
+                  ],
+                  "note": "A chave é a falta de controle.",
+                  "skill": "Separar equivalência exata de aproximada."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Não consigo evitar sorrir.",
+                  "originalSentence": "I can't help to smile.",
+                  "acceptedAnswers": [
+                    "I can't help smiling.",
+                    "I can't help but smile."
+                  ],
+                  "options": [
+                    {
+                      "text": "I can't help smiling.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I can't stop smiling.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: gramática certa, mas o sentido muda de impulso para continuar sorrindo."
+                    },
+                    {
+                      "text": "I couldn't help smiling.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Corrige a forma, mas passa para o passado."
+                    },
+                    {
+                      "text": "I can't help you smile.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Com uma pessoa depois de help, vira “não posso te ajudar a sorrir”."
+                    }
+                  ],
+                  "note": "Depois de can't help vem -ing, sem “to”.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Ele não conseguiu evitar encarar.",
+                  "originalSentence": "He couldn't helped staring.",
+                  "acceptedAnswers": [
+                    "He couldn't help staring.",
+                    "He couldn't help but stare."
+                  ],
+                  "options": [
+                    {
+                      "text": "He couldn't help staring.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "He couldn't stop staring.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: gramática certa, mas muda a nuance para continuar encarando."
+                    },
+                    {
+                      "text": "He can't help staring.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca o passado pelo presente."
+                    },
+                    {
+                      "text": "He couldn't help to stare.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Continua errada: depois de help vem -ing."
+                    }
+                  ],
+                  "note": "Depois de um modal (couldn't), o verbo fica na forma base: help.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Nós não conseguimos evitar comentar.",
+                  "originalSentence": "We can't help comment.",
+                  "acceptedAnswers": [
+                    "We can't help commenting.",
+                    "We can't help but comment."
+                  ],
+                  "options": [
+                    {
+                      "text": "We can't help commenting.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We can't stop commenting.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: gramática certa, mas a nuance muda."
+                    },
+                    {
+                      "text": "We can't help you comment.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Com uma pessoa depois de help, vira “não podemos te ajudar a comentar”."
+                    },
+                    {
+                      "text": "We don't help commenting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca o sentido e a forma continua errada."
+                    }
+                  ],
+                  "note": "O verbo depois de can't help precisa de -ing.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Não conseguir evitar rir.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "I can't help laughing.",
+                    "I can't stop myself from laughing.",
+                    "I can't keep from laughing."
+                  ],
+                  "options": [
+                    {
+                      "text": "I don't mind laughing.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: “não me importo” é sobre aceitar, não sobre não conseguir evitar."
+                    },
+                    {
+                      "text": "I can't help laughing.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I can't stop myself from laughing.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I can't keep from laughing.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Aceitar rir não é o mesmo que não conseguir evitar.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Reação involuntária ao filme.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "I couldn't help crying at the movie.",
+                    "I couldn't stop myself from crying at the movie.",
+                    "I couldn't hold back my tears at the movie."
+                  ],
+                  "options": [
+                    {
+                      "text": "I felt like crying at the movie.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: “felt like” é vontade; não garante que chorou."
+                    },
+                    {
+                      "text": "I couldn't help crying at the movie.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I couldn't stop myself from crying at the movie.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I couldn't hold back my tears at the movie.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Vontade de chorar e chorar sem controle são coisas diferentes.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Não conseguir deixar de comentar.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "He can't help commenting.",
+                    "He can't keep himself from commenting.",
+                    "He can't resist commenting."
+                  ],
+                  "options": [
+                    {
+                      "text": "He can't help us comment.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: com “us” depois de help, vira “ele não pode nos ajudar a comentar”."
+                    },
+                    {
+                      "text": "He can't help commenting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "He can't keep himself from commenting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "He can't resist commenting.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Uma pessoa depois de help muda o sentido do verbo.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Eu sorrio sem querer quando a vejo.",
+                  "originalSentence": "I can't help smiling when I see her.",
+                  "acceptedAnswers": [
+                    "I smile automatically whenever I see her.",
+                    "I always end up smiling when I see her."
+                  ],
+                  "options": [
+                    {
+                      "text": "I smile automatically whenever I see her.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I like smiling when I see her.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: mostra que sorrir é bom, mas não que é involuntário."
+                    },
+                    {
+                      "text": "I can't help her when I see her.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca o sentido: agora é ajudar."
+                    },
+                    {
+                      "text": "I don't smile when I see her.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Nega a reação."
+                    }
+                  ],
+                  "note": "A ideia central é a reação sem controle.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Ela interrompeu porque não se segurou.",
+                  "originalSentence": "She couldn't help interrupting.",
+                  "acceptedAnswers": [
+                    "She just had to interrupt.",
+                    "She couldn't resist interrupting."
+                  ],
+                  "options": [
+                    {
+                      "text": "She just had to interrupt.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "She wanted to interrupt.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: tem vontade, mas não a força de quem não consegue se segurar."
+                    },
+                    {
+                      "text": "She wasn't allowed to interrupt.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Fala de permissão, não de impulso."
+                    },
+                    {
+                      "text": "She couldn't help me interrupt.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Com “me” depois de help, vira ajudar alguém."
+                    }
+                  ],
+                  "note": "“Just had to” traduz a necessidade de agir.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Ficamos nervosos e não controlamos isso.",
+                  "originalSentence": "We can't help feeling nervous.",
+                  "acceptedAnswers": [
+                    "We feel nervous and can't control it.",
+                    "We just can't stop ourselves from feeling nervous."
+                  ],
+                  "options": [
+                    {
+                      "text": "We feel nervous and can't control it.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We often feel nervous.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: fala de frequência; perde a ideia de falta de controle."
+                    },
+                    {
+                      "text": "We can help with feeling nervous.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca o sentido: agora é poder ajudar."
+                    },
+                    {
+                      "text": "We refuse to feel nervous.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Inverte a ideia."
+                    }
+                  ],
+                  "note": "O foco é a falta de controle.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Pedir desculpa por rir, sem soar debochado.",
+                  "originalSentence": "Sorry, I laughed at your idea.",
+                  "acceptedAnswers": [
+                    "Sorry, I couldn't help laughing. It wasn't personal.",
+                    "Sorry, I just couldn't help myself."
+                  ],
+                  "options": [
+                    {
+                      "text": "Sorry, I couldn't help laughing. It wasn't personal.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Sorry, I think your idea was funny.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: explica a risada, mas soa debochado."
+                    },
+                    {
+                      "text": "I laughed because I wanted to.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Assume que foi escolha; piora a situação."
+                    },
+                    {
+                      "text": "Sorry, I can't help you with your idea.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca o sentido: agora é não poder ajudar."
+                    }
+                  ],
+                  "note": "Mostra que foi involuntário e mantém o tom cordial.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Colega, tom leve: você riu numa reunião séria."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Explicar que reagiu por impulso, em tom formal.",
+                  "originalSentence": "I just blurted it out.",
+                  "acceptedAnswers": [
+                    "I apologize; I couldn't help speaking up.",
+                    "I apologize; I spoke on impulse."
+                  ],
+                  "options": [
+                    {
+                      "text": "I apologize; I couldn't help speaking up.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I apologize for speaking up.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: pede desculpa, mas não diz que foi impulso."
+                    },
+                    {
+                      "text": "I spoke because it was my decision.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Inverte a ideia: foi escolha."
+                    },
+                    {
+                      "text": "I can't help you with that matter.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Troca o sentido: ajudar alguém."
+                    }
+                  ],
+                  "note": "Mantém a ideia de impulso num registro formal.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "E-mail formal a um gerente."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Dizer que chorou de emoção, com carinho.",
+                  "originalSentence": "I cried at your wedding.",
+                  "acceptedAnswers": [
+                    "I couldn't help crying. I was so happy for you!",
+                    "I couldn't hold back my tears. I was so happy for you!"
+                  ],
+                  "options": [
+                    {
+                      "text": "I couldn't help crying. I was so happy for you!",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I cried because I was happy.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: explica o choro, mas sem a ideia de emoção que escapa."
+                    },
+                    {
+                      "text": "I cried because I had to.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Muda o sentido: obrigação."
+                    },
+                    {
+                      "text": "I didn't cry at your wedding.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Nega o fato."
+                    }
+                  ],
+                  "note": "Soma o impulso à emoção, que é o que a amiga quer ouvir.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Mensagem calorosa a uma amiga."
                 }
               ],
               "feedback": {
-                "anchor": "Reação que escapa: <strong>can't help laughing</strong>.",
-                "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: é uma reação que escapa do controle."
+                "anchor": "Reformular é trocar a forma sem trocar a intenção. Equivalência <b>exata</b> mantém sentido, tempo e tom; <b>aproximada</b> mantém a ideia geral, mas muda alguma nuance.",
+                "usageDetail": "Antes de escolher, pergunte: o tempo é o mesmo? a emoção é a mesma? o tom combina com a situação?"
               }
             },
             {
-              "type": "choice",
-              "tag": "🔀 FASE 9: OUTRAS FORMAS",
+              "type": "mystery",
+              "tag": "🕵️ FASE 9: INVESTIGUE O TEXTO",
               "showBreakdown": false,
               "showEmailMockup": false,
               "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "context": "O bloco muda de forma: passado, \"it\", \"but\" e formal. Aqui você precisa reconhecer cada uma.",
-              "question": "Qual frase fala de algo que JÁ aconteceu (sem querer)?",
-              "formula": "COULDN'T HELP",
-              "options": [
+              "context": "Aqui você é o investigador. Leia o texto, tire uma conclusão e depois PROVE com um trecho. Acertar por palpite só vale metade: a prova vale a outra metade.",
+              "question": "Resolva os casos.",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "passRate": 0.7,
+              "drawCount": 2,
+              "cases": [
                 {
-                  "text": "I couldn't help laughing at the wedding.",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Não consegui evitar rir no casamento."
+                  "title": "A gravata do Sr. Silva",
+                  "kind": "chat",
+                  "setting": "Mensagens de trabalho, depois da reunião",
+                  "lines": [
+                    {
+                      "who": "Ana",
+                      "text": "Did you see Mr. Silva's tie in the meeting?"
+                    },
+                    {
+                      "who": "Leo",
+                      "text": "Yes! I couldn't help laughing. It was bright orange."
+                    },
+                    {
+                      "who": "Ana",
+                      "text": "Same! I had to stare at my notes."
+                    },
+                    {
+                      "who": "Ana",
+                      "text": "Speaking of notes, can you help me find them?"
+                    },
+                    {
+                      "who": "Leo",
+                      "text": "Sorry, I can't help you right now. I'm on a call."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "Por que o Leo riu na reunião?",
+                      "conclusions": [
+                        {
+                          "text": "Não conseguiu se segurar.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Riu de propósito para zombar.",
+                          "correct": false,
+                          "why": "Nada indica propósito: foi involuntário."
+                        },
+                        {
+                          "text": "Riu porque a Ana mandou.",
+                          "correct": false,
+                          "why": "A Ana não pediu nada."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I couldn't help laughing.",
+                          "correct": true,
+                          "why": "Diz que a risada escapou, sem controle."
+                        },
+                        {
+                          "text": "It was bright orange.",
+                          "correct": false,
+                          "why": "É a causa da graça, mas não diz que foi involuntário."
+                        },
+                        {
+                          "text": "I had to stare at my notes.",
+                          "correct": false,
+                          "why": "É a Ana disfarçando."
+                        },
+                        {
+                          "text": "Did you see Mr. Silva's tie in the meeting?",
+                          "correct": false,
+                          "why": "É a pergunta que abre o assunto."
+                        }
+                      ],
+                      "reveal": "“Couldn't help + -ing” = não conseguiu evitar."
+                    },
+                    {
+                      "ask": "O que Ana fez para disfarçar a vontade de rir?",
+                      "conclusions": [
+                        {
+                          "text": "Olhou fixo para as anotações.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Saiu da sala.",
+                          "correct": false,
+                          "why": "Ela não diz isso."
+                        },
+                        {
+                          "text": "Contou uma piada.",
+                          "correct": false,
+                          "why": "Ela não diz isso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I had to stare at my notes.",
+                          "correct": true,
+                          "why": "Mostra como ela disfarçou."
+                        },
+                        {
+                          "text": "Same!",
+                          "correct": false,
+                          "why": "Mostra que ela também achou graça, mas não como disfarçou."
+                        },
+                        {
+                          "text": "It was bright orange.",
+                          "correct": false,
+                          "why": "Descreve a gravata."
+                        },
+                        {
+                          "text": "Speaking of notes, can you help me find them?",
+                          "correct": false,
+                          "why": "É um pedido posterior."
+                        }
+                      ],
+                      "reveal": "O disfarce foi encarar as anotações."
+                    },
+                    {
+                      "ask": "Neste caso, o que significa “I can't help you right now”?",
+                      "conclusions": [
+                        {
+                          "text": "Leo não pode ajudar agora.",
+                          "correct": true,
+                          "why": "Correto: aqui help é ajudar."
+                        },
+                        {
+                          "text": "Leo não consegue evitar ajudar.",
+                          "correct": false,
+                          "why": "Com “you” depois de help, vira ajudar alguém."
+                        },
+                        {
+                          "text": "Leo ri quando ajuda.",
+                          "correct": false,
+                          "why": "Nada a ver com rir."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho mostra que “help” aqui é ajudar?",
+                      "evidence": [
+                        {
+                          "text": "can you help me find them?",
+                          "correct": true,
+                          "why": "O pedido de ajuda da Ana mostra que help é ajudar."
+                        },
+                        {
+                          "text": "I couldn't help laughing.",
+                          "correct": false,
+                          "why": "Mesma palavra, mas aqui é a expressão de não evitar."
+                        },
+                        {
+                          "text": "I had to stare at my notes.",
+                          "correct": false,
+                          "why": "Não fala de ajuda."
+                        },
+                        {
+                          "text": "It was bright orange.",
+                          "correct": false,
+                          "why": "Descreve a gravata."
+                        }
+                      ],
+                      "reveal": "Com uma pessoa depois de help (“help you”), o sentido é ajudar. Com -ing (“help laughing”), é não evitar."
+                    }
+                  ]
                 },
                 {
-                  "text": "I can't help laughing at weddings.",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Não consigo evitar rir em casamentos.",
-                  "diffReason": "<strong>TEMPO.</strong> \"Can't\" fala do presente ou do hábito, não de um fato único.",
-                  "errType": "tempo"
+                  "title": "Desculpa pela interrupção",
+                  "kind": "email",
+                  "setting": "E-mail a um gerente, segunda de manhã",
+                  "lines": [
+                    {
+                      "who": "Assunto",
+                      "text": "About yesterday"
+                    },
+                    {
+                      "who": "Priya",
+                      "text": "Dear Mr. Grant,"
+                    },
+                    {
+                      "who": "Priya",
+                      "text": "I want to apologize for interrupting your presentation. I was so excited about the results that I couldn't help speaking up."
+                    },
+                    {
+                      "who": "Priya",
+                      "text": "It won't happen again. I'm also sorry I didn't send the report on time; I can't help you with the next steps until I finish it."
+                    },
+                    {
+                      "who": "Priya",
+                      "text": "Kind regards, Priya"
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "Como Priya explica a interrupção?",
+                      "conclusions": [
+                        {
+                          "text": "Foi um impulso causado pela empolgação.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ela quis desafiar o gerente.",
+                          "correct": false,
+                          "why": "Ela se desculpa e fala de empolgação."
+                        },
+                        {
+                          "text": "Ela não percebeu a apresentação.",
+                          "correct": false,
+                          "why": "Ela sabe que interrompeu."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I was so excited about the results that I couldn't help speaking up.",
+                          "correct": true,
+                          "why": "Junta a causa (empolgação) e o impulso (couldn't help)."
+                        },
+                        {
+                          "text": "I want to apologize for interrupting your presentation.",
+                          "correct": false,
+                          "why": "Diz que interrompeu, mas não por quê."
+                        },
+                        {
+                          "text": "It won't happen again.",
+                          "correct": false,
+                          "why": "É a promessa, não a explicação."
+                        },
+                        {
+                          "text": "Kind regards, Priya",
+                          "correct": false,
+                          "why": "É a despedida."
+                        }
+                      ],
+                      "reveal": "Empolgação + “couldn't help speaking up” = não se segurou."
+                    },
+                    {
+                      "ask": "O que Priya promete?",
+                      "conclusions": [
+                        {
+                          "text": "Que não vai se repetir.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Que vai interromper de novo.",
+                          "correct": false,
+                          "why": "O oposto."
+                        },
+                        {
+                          "text": "Que vai pedir demissão.",
+                          "correct": false,
+                          "why": "Nada disso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "It won't happen again.",
+                          "correct": true,
+                          "why": "É a promessa."
+                        },
+                        {
+                          "text": "I want to apologize for interrupting your presentation.",
+                          "correct": false,
+                          "why": "É o pedido de desculpas."
+                        },
+                        {
+                          "text": "I can't help you with the next steps",
+                          "correct": false,
+                          "why": "É sobre o relatório, não a promessa."
+                        },
+                        {
+                          "text": "Dear Mr. Grant,",
+                          "correct": false,
+                          "why": "É o cumprimento."
+                        }
+                      ],
+                      "reveal": "“Won't happen again” é a promessa."
+                    },
+                    {
+                      "ask": "Por que ela não pode ajudar nos próximos passos?",
+                      "conclusions": [
+                        {
+                          "text": "O relatório ainda não está pronto.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ela está de férias.",
+                          "correct": false,
+                          "why": "Nada indica férias."
+                        },
+                        {
+                          "text": "Ela não gosta do projeto.",
+                          "correct": false,
+                          "why": "Nada indica isso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho prova que o relatório ainda está pendente?",
+                      "evidence": [
+                        {
+                          "text": "until I finish it",
+                          "correct": true,
+                          "why": "“Até eu terminá-lo” mostra que ainda não terminou."
+                        },
+                        {
+                          "text": "I didn't send the report on time",
+                          "correct": false,
+                          "why": "Diz que atrasou, mas não que continua pendente."
+                        },
+                        {
+                          "text": "I can't help you with the next steps",
+                          "correct": false,
+                          "why": "Diz que não pode ajudar, mas não o motivo."
+                        },
+                        {
+                          "text": "I couldn't help speaking up.",
+                          "correct": false,
+                          "why": "É sobre a interrupção."
+                        }
+                      ],
+                      "reveal": "Aqui “can't help you” é não poder ajudar (alguém), e o motivo vem depois."
+                    }
+                  ]
                 },
                 {
-                  "text": "I won't help laughing at the wedding.",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Não vou ajudar a rir.",
-                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Won't\" é futuro/recusa, não reação que já aconteceu.",
-                  "errType": "sentido"
+                  "title": "Diário do casamento",
+                  "kind": "notes",
+                  "setting": "Anotações de domingo à noite",
+                  "lines": [
+                    {
+                      "who": "Diário",
+                      "text": "Sunday. Sofia's wedding was beautiful. When she walked in, I couldn't help crying."
+                    },
+                    {
+                      "who": "Diário",
+                      "text": "Even Dad, who never cries, couldn't help smiling the whole time."
+                    },
+                    {
+                      "who": "Diário",
+                      "text": "Mom kept saying she wasn't going to cry — and then she cried first."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "O que aconteceu quando a noiva entrou?",
+                      "conclusions": [
+                        {
+                          "text": "Quem escreve chorou sem se segurar.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Quem escreve saiu da festa.",
+                          "correct": false,
+                          "why": "Ele ficou e chorou."
+                        },
+                        {
+                          "text": "Quem escreve riu da noiva.",
+                          "correct": false,
+                          "why": "Foi choro, não risada."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "When she walked in, I couldn't help crying.",
+                          "correct": true,
+                          "why": "Une o momento (quando ela entrou) e a reação involuntária."
+                        },
+                        {
+                          "text": "Sofia's wedding was beautiful.",
+                          "correct": false,
+                          "why": "É uma opinião geral sobre o casamento."
+                        },
+                        {
+                          "text": "Even Dad, who never cries",
+                          "correct": false,
+                          "why": "É sobre o pai."
+                        },
+                        {
+                          "text": "Mom kept saying",
+                          "correct": false,
+                          "why": "É sobre a mãe."
+                        }
+                      ],
+                      "reveal": "“Couldn't help crying” = chorou sem conseguir evitar."
+                    },
+                    {
+                      "ask": "O que mostra que o pai estava emocionado?",
+                      "conclusions": [
+                        {
+                          "text": "Ele sorriu o tempo todo sem querer.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ele chorou muito.",
+                          "correct": false,
+                          "why": "O texto diz que ele nunca chora."
+                        },
+                        {
+                          "text": "Ele saiu da igreja.",
+                          "correct": false,
+                          "why": "Nada disso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "couldn't help smiling the whole time",
+                          "correct": true,
+                          "why": "Diz que o sorriso era involuntário e constante."
+                        },
+                        {
+                          "text": "who never cries",
+                          "correct": false,
+                          "why": "Diz que ele não chora, mas não prova o sorriso."
+                        },
+                        {
+                          "text": "Even Dad",
+                          "correct": false,
+                          "why": "Só apresenta quem é."
+                        },
+                        {
+                          "text": "Sunday.",
+                          "correct": false,
+                          "why": "É o dia."
+                        }
+                      ],
+                      "reveal": "O pai não chorou, mas não conseguiu parar de sorrir."
+                    },
+                    {
+                      "ask": "Qual é a ironia sobre a mãe?",
+                      "conclusions": [
+                        {
+                          "text": "Disse que não ia chorar, mas foi a primeira a chorar.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Chorou mas escondeu.",
+                          "correct": false,
+                          "why": "O texto diz que ela chorou primeiro."
+                        },
+                        {
+                          "text": "Riu da família.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "she wasn't going to cry — and then she cried first",
+                          "correct": true,
+                          "why": "Mostra a promessa quebrada."
+                        },
+                        {
+                          "text": "Mom kept saying",
+                          "correct": false,
+                          "why": "Só começa a frase; não mostra o desfecho."
+                        },
+                        {
+                          "text": "Even Dad, who never cries",
+                          "correct": false,
+                          "why": "Fala do pai."
+                        },
+                        {
+                          "text": "When she walked in",
+                          "correct": false,
+                          "why": "Fala da noiva."
+                        }
+                      ],
+                      "reveal": "A ironia é o contraste entre o que ela dizia e o que fez."
+                    }
+                  ]
+                },
+                {
+                  "title": "O vídeo do gato",
+                  "kind": "post",
+                  "setting": "Comentários em uma rede social",
+                  "lines": [
+                    {
+                      "who": "Rita",
+                      "text": "Posted a video of my cat trying to catch a laser dot. I can't help watching it again and again!"
+                    },
+                    {
+                      "who": "Marco",
+                      "text": "Same! I've watched it ten times. I couldn't help sharing it with my whole family."
+                    },
+                    {
+                      "who": "Bia",
+                      "text": "I can't help you find the video, sorry — the link is broken."
+                    },
+                    {
+                      "who": "Rita",
+                      "text": "Oops! I'll fix the link now."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "O que a Rita faz com o vídeo?",
+                      "conclusions": [
+                        {
+                          "text": "Assiste várias vezes, sem conseguir parar de querer ver.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Apaga o vídeo.",
+                          "correct": false,
+                          "why": "Ela corrige o link, não apaga."
+                        },
+                        {
+                          "text": "Recusa-se a assisti-lo.",
+                          "correct": false,
+                          "why": "O oposto."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I can't help watching it again and again!",
+                          "correct": true,
+                          "why": "Diz que ela vê de novo e de novo, sem conseguir evitar."
+                        },
+                        {
+                          "text": "Posted a video of my cat",
+                          "correct": false,
+                          "why": "Diz que postou, não que assiste repetidamente."
+                        },
+                        {
+                          "text": "I'll fix the link now.",
+                          "correct": false,
+                          "why": "É sobre o link."
+                        },
+                        {
+                          "text": "Oops!",
+                          "correct": false,
+                          "why": "É só exclamação."
+                        }
+                      ],
+                      "reveal": "“Can't help watching” = não consegue deixar de assistir."
+                    },
+                    {
+                      "ask": "O que o Marco fez depois de ver?",
+                      "conclusions": [
+                        {
+                          "text": "Compartilhou com a família.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Mandou o vídeo para a Bia.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        },
+                        {
+                          "text": "Apagou o link.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I couldn't help sharing it with my whole family.",
+                          "correct": true,
+                          "why": "Diz que compartilhou, e não conseguiu evitar."
+                        },
+                        {
+                          "text": "I've watched it ten times.",
+                          "correct": false,
+                          "why": "Diz quantas vezes assistiu, não que compartilhou."
+                        },
+                        {
+                          "text": "Same!",
+                          "correct": false,
+                          "why": "Só concorda com a Rita."
+                        },
+                        {
+                          "text": "Oops! I'll fix the link now.",
+                          "correct": false,
+                          "why": "É sobre o link, não sobre compartilhar."
+                        }
+                      ],
+                      "reveal": "O Marco assistiu e também compartilhou."
+                    },
+                    {
+                      "ask": "Por que a Bia não pode ajudar a achar o vídeo?",
+                      "conclusions": [
+                        {
+                          "text": "O link está quebrado.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ela não gosta de gatos.",
+                          "correct": false,
+                          "why": "Nada indica isso."
+                        },
+                        {
+                          "text": "Ela está ocupada com outra tarefa.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho dá o motivo?",
+                      "evidence": [
+                        {
+                          "text": "the link is broken",
+                          "correct": true,
+                          "why": "É o motivo dado."
+                        },
+                        {
+                          "text": "I can't help you find the video, sorry",
+                          "correct": false,
+                          "why": "Diz que não pode ajudar, mas o motivo vem depois."
+                        },
+                        {
+                          "text": "I can't help watching it again and again!",
+                          "correct": false,
+                          "why": "É da Rita e tem outro sentido: não consegue evitar."
+                        },
+                        {
+                          "text": "Oops! I'll fix the link now.",
+                          "correct": false,
+                          "why": "É a reação da Rita, depois."
+                        }
+                      ],
+                      "reveal": "“Can't help you + verbo” é não poder ajudar. O motivo costuma vir a seguir."
+                    }
+                  ]
                 }
               ],
               "feedback": {
-                "anchor": "<b>Couldn't help</b> + -ing marca a reação que já aconteceu.",
-                "usageDetail": "Presente: can't help. Passado: couldn't help."
+                "anchor": "Uma boa leitura tem conclusão e prova. Quando você sabe apontar o trecho, para de adivinhar e passa a ler de verdade.",
+                "usageDetail": "Dica de detetive: o trecho que prova é o que diz a coisa com todas as letras. Trechos que só estão por perto, ou usam a mesma palavra com outro sentido, são pistas falsas."
               }
             },
             {
-              "type": "choice",
-              "tag": "🏁 FASE 10: PROVA FINAL",
+              "type": "situation",
+              "tag": "🎬 FASE 10: COMPLETE A SITUAÇÃO",
               "showBreakdown": false,
               "showEmailMockup": false,
-              "showChat": true,
+              "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "chatSender": "Jo",
-              "chatMessage": "Sorry I'm late to the meeting. I stayed to watch the cat video again. I really <b>can't help it</b>.",
-              "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-              "question": "O que a pessoa quis dizer?",
-              "formula": "CAN'T HELP IT",
-              "options": [
+              "context": "Prova final. Nada de regra pronta: você recebe uma situação incompleta e decide qual expressão completa melhor o que aconteceu. No começo as pistas são claras; depois várias opções parecem servir. Leia a cena inteira antes de escolher.",
+              "question": "Complete a situação.",
+              "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
+              "passRate": 0.75,
+              "drawPerTier": {
+                "A": 2,
+                "B": 2,
+                "C": 2
+              },
+              "tiers": {
+                "A": {
+                  "title": "Complete a situação",
+                  "icon": "🎬",
+                  "goal": "Ler a cena e perceber qual expressão combina com o que aconteceu."
+                },
+                "B": {
+                  "title": "Quase certa",
+                  "icon": "⚖️",
+                  "goal": "Várias opções parecem servir. Só uma combina com o tempo, a forma e a intenção."
+                },
+                "C": {
+                  "title": "História em duas lacunas",
+                  "icon": "🧩",
+                  "goal": "Uma história, duas decisões: cada lacuna pede uma ideia diferente."
+                }
+              },
+              "items": [
                 {
-                  "text": "Não conseguiu se conter",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Reação irresistível."
+                  "tier": "A",
+                  "title": "O primo e o espaguete",
+                  "text": "Maya vê o priminho tentando comer espaguete com as mãos. Tem molho no nariz, no cabelo, até no cachorro. A tia pergunta por que ela está rindo. Maya responde: “Eu {1}!”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "can't help laughing",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "am looking forward to laughing",
+                          "correct": false,
+                          "why": "A risada está acontecendo agora, não é uma expectativa."
+                        },
+                        {
+                          "text": "used to laugh",
+                          "correct": false,
+                          "why": "É um hábito antigo, e a cena é do momento."
+                        },
+                        {
+                          "text": "ended up to laugh",
+                          "correct": false,
+                          "why": "A forma está errada e a ideia é de reação."
+                        }
+                      ],
+                      "clue": "A cena é engraçada demais, e a risada escapa agora.",
+                      "reveal": "Reação involuntária: \"can't help + -ing\"."
+                    }
+                  ]
                 },
                 {
-                  "text": "Não conseguiu ajudar no vídeo",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Tradução palavra por palavra.",
-                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar.",
-                  "errType": "literal"
+                  "tier": "A",
+                  "title": "O celular no jantar",
+                  "text": "Bruno prometeu que não olharia o celular durante o jantar. Mas toda vez que ele vibra, a mão se mexe sozinha. A esposa suspira. Bruno diz: “Desculpa, eu {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "can't help checking it",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to check it",
+                          "correct": false,
+                          "why": "É um hábito antigo, e a cena é do momento."
+                        },
+                        {
+                          "text": "am looking forward to checking it",
+                          "correct": false,
+                          "why": "Não é ansiedade pelo futuro, é impulso."
+                        },
+                        {
+                          "text": "ended up to check it",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"A mão se mexe sozinha\": o impulso escapa ao controle.",
+                      "reveal": "Impulso: \"can't help + -ing\"."
+                    }
+                  ]
                 },
                 {
-                  "text": "Não quis se atrasar",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Sentido diferente.",
-                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> O foco é que ele não se conteve diante do vídeo.",
-                  "errType": "sentido"
+                  "tier": "A",
+                  "title": "O cheiro dos biscoitos",
+                  "text": "A casa está em silêncio e as crianças dormem. Lena faz uma dieta rígida, mas os biscoitos no balcão cheiram maravilhosamente. Ela se diz que não, e de repente está mastigando um. Ela ri: “Eu {1} quando cheira tão bem.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "can't help eating them",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to eat them",
+                          "correct": false,
+                          "why": "Fala de um costume antigo, e a cena mostra o que acontece agora sem controle."
+                        },
+                        {
+                          "text": "am looking forward to eating them",
+                          "correct": false,
+                          "why": "Ela já está comendo; não é uma expectativa."
+                        },
+                        {
+                          "text": "ended up to eat them",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"De repente está mastigando\" depois de tentar resistir.",
+                      "reveal": "Impulso mais forte que a vontade."
+                    }
+                  ]
+                },
+                {
+                  "tier": "A",
+                  "title": "A peça da escola",
+                  "text": "Na peça da escola, um menino esquece as falas e começa a dançar. A plateia inteira sorri. Um pai sussurra: “Ele é tão fofo que eu {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "can't help smiling",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to smile",
+                          "correct": false,
+                          "why": "É hábito passado, e a cena é do momento."
+                        },
+                        {
+                          "text": "am looking forward to smile",
+                          "correct": false,
+                          "why": "A forma está errada e a ideia não é de expectativa."
+                        },
+                        {
+                          "text": "ended up to smile",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "O sorriso vem diante do menino dançando.",
+                      "reveal": "Reação espontânea: \"can't help smiling\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "A cadeira do chefe",
+                  "text": "Todos na reunião estavam sérios, mas quando a cadeira do chefe quebrou, Pedro {1}.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help laughing",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "couldn't help to laugh",
+                          "correct": false,
+                          "why": "Depois de \"help\" vem -ing, sem \"to\"."
+                        },
+                        {
+                          "text": "couldn't help you laugh",
+                          "correct": false,
+                          "why": "Com \"you\", o sentido muda: não pôde ajudar alguém a rir."
+                        },
+                        {
+                          "text": "could help laughing",
+                          "correct": false,
+                          "why": "Perde a negação: o sentido vira \"conseguiu se segurar\"."
+                        }
+                      ],
+                      "clue": "A cadeira quebra e a risada escapa, no passado.",
+                      "reveal": "\"Couldn't help + -ing\" no passado."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "A prova da vizinha",
+                  "text": "A vizinha pergunta se Nina pode ajudar a carregar um sofá. Nina responde: “Desculpa, eu {1} agora. Estou no meio de uma prova.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "can't help you",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "can't help laughing",
+                          "correct": false,
+                          "why": "Aqui o pedido é de ajuda, e não uma reação."
+                        },
+                        {
+                          "text": "can't help to you",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "can't helping you",
+                          "correct": false,
+                          "why": "A forma está errada: depois de modal usa-se o verbo base."
+                        }
+                      ],
+                      "clue": "O pedido da vizinha era de ajuda: \"pode ajudar a carregar\".",
+                      "reveal": "\"Can't help you\" significa não poder ajudar alguém."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "A sirene e o cachorro",
+                  "text": "Jade tentava ficar séria quando o cachorro dela começou a uivar junto com a sirene. Ela conta depois: “Eu {1}.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help but laugh",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "couldn't help but laughing",
+                          "correct": false,
+                          "why": "Depois de \"help but\" vem o verbo base."
+                        },
+                        {
+                          "text": "couldn't help laugh",
+                          "correct": false,
+                          "why": "Depois de \"help\" vem -ing, ou \"but + verbo base\"."
+                        },
+                        {
+                          "text": "couldn't stop to laugh",
+                          "correct": false,
+                          "why": "Muda o sentido: parar para rir."
+                        }
+                      ],
+                      "clue": "Variação com \"but\": help but + verbo base.",
+                      "reveal": "\"Can't help but + verbo\" equivale a \"can't help + -ing\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "O casamento",
+                  "text": "Ontem, no casamento, Camila {1} quando o noivo começou a cantar.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help crying",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "can't help crying",
+                          "correct": false,
+                          "why": "O tempo está errado: foi ontem."
+                        },
+                        {
+                          "text": "wasn't looking forward to crying",
+                          "correct": false,
+                          "why": "A cena é de reação, e não de expectativa."
+                        },
+                        {
+                          "text": "didn't use to cry",
+                          "correct": false,
+                          "why": "Fala de um costume antigo, e não de um momento específico."
+                        }
+                      ],
+                      "clue": "\"Ontem\" e \"quando o noivo começou\": uma reação pontual no passado.",
+                      "reveal": "\"Couldn't\" porque a cena é passada."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "O gato na reunião",
+                  "text": "A reunião semanal era séria até o gato do CEO pular na mesa. Todos {1}. A Marta, que antes {2} a séria do time, teve de morder o lábio.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help laughing",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to laugh",
+                          "correct": false,
+                          "why": "Fala de um hábito antigo, e a cena é de um momento específico."
+                        },
+                        {
+                          "text": "were looking forward to laughing",
+                          "correct": false,
+                          "why": "Eles não esperavam; foi uma surpresa."
+                        },
+                        {
+                          "text": "ended up to laugh",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "A cena surpreende todo mundo e a risada escapa.",
+                      "reveal": "Reação involuntária coletiva."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "used to be",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "was used to be",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "ended up being",
+                          "correct": false,
+                          "why": "Descreve um desfecho, e a frase fala de como ela era antes."
+                        },
+                        {
+                          "text": "was looking forward to being",
+                          "correct": false,
+                          "why": "Não é expectativa, é uma característica do passado."
+                        }
+                      ],
+                      "clue": "\"Antes\" marca uma característica que mudou naquele dia.",
+                      "reveal": "\"Used to be\" para um estado do passado."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A picape do pai",
+                  "text": "Todo fim de semana, o pai {1} horas polindo a picape. Agora ela está na garagem, e toda vez que meu irmão passa por ela, ele {2} no volante antigo.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to spend",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "ended up spending",
+                          "correct": false,
+                          "why": "Descreve um desfecho, e a frase fala de um costume repetido."
+                        },
+                        {
+                          "text": "can't help spending",
+                          "correct": false,
+                          "why": "Descreveria um impulso, e o texto fala de um hábito que acabou."
+                        },
+                        {
+                          "text": "was looking forward to spend",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"Todo fim de semana\": costume que acabou.",
+                      "reveal": "\"Used to\" para o hábito antigo."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "can't help touching",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to touch",
+                          "correct": false,
+                          "why": "Fala do passado, e a cena é de toda vez que ele passa agora."
+                        },
+                        {
+                          "text": "is looking forward to touching",
+                          "correct": false,
+                          "why": "Não é expectativa; é impulso."
+                        },
+                        {
+                          "text": "ended up touch",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"Toda vez que passa\": o impulso se repete.",
+                      "reveal": "Impulso recorrente: \"can't help + -ing\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A promoção de ontem",
+                  "text": "Gabi prometeu a si mesma nunca mais comprar online. Ontem, uma promoção de 70% apareceu, e ela {1} clicando em “comprar”. Hoje o pacote chegou, e ela {2} a fatura do cartão.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "didn't use to",
+                          "correct": false,
+                          "why": "Fala de um costume antigo, e a cena é de um momento específico."
+                        },
+                        {
+                          "text": "was looking forward to",
+                          "correct": false,
+                          "why": "Não é expectativa, é um impulso contra a promessa."
+                        },
+                        {
+                          "text": "ended up to",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "A promessa contrasta com o ato impulsivo.",
+                      "reveal": "Impulso contra a vontade: \"couldn't help + -ing\"."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "isn't looking forward to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "Fala de passado, e a fatura ainda vai chegar."
+                        },
+                        {
+                          "text": "can't help to",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Não combina com o que vem depois."
+                        }
+                      ],
+                      "clue": "A fatura vai chegar, e ninguém espera isso com vontade.",
+                      "reveal": "A negação inverte a expectativa."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A casa mal-assombrada",
+                  "text": "Na casa mal-assombrada, Theo {1} gritando toda vez que algo se mexia, mesmo sabendo que eram atores. No final, ele {2} rindo de si mesmo.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "couldn't help",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "Fala de um hábito antigo, e a cena é de um passeio específico."
+                        },
+                        {
+                          "text": "was looking forward to",
+                          "correct": false,
+                          "why": "Ele não queria gritar, o grito escapava."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Descreveria um desfecho, e a cena mostra uma reação a cada susto."
+                        }
+                      ],
+                      "clue": "Ele sabia que eram atores, mas gritava assim mesmo.",
+                      "reveal": "Reação involuntária, a cada susto."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "ended up",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "Fala de um hábito antigo, e a cena é de um desfecho."
+                        },
+                        {
+                          "text": "was looking forward to",
+                          "correct": false,
+                          "why": "Ele não esperava rir de si mesmo."
+                        },
+                        {
+                          "text": "couldn't help to",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"No final\": o resultado da noite, que ele não previa.",
+                      "reveal": "\"Ended up + -ing\" para o desfecho."
+                    }
+                  ]
                 }
               ],
               "feedback": {
-                "anchor": "Você reconheceu <b>can't help it</b> num texto novo.",
-                "usageDetail": "Sem verbo depois, o \"it\" fecha o bloco."
+                "anchor": "Na vida real ninguém pergunta qual é a regra: a situação é que pede a expressão. Quem lê a cena inteira (tempo, intenção e consequência) escolhe sem precisar adivinhar.",
+                "usageDetail": "Antes de escolher, pergunte: já aconteceu ou vai acontecer? foi planejado ou escapou? é um costume antigo ou uma reação do momento?"
               }
             }
           ],
@@ -2317,7 +6925,7 @@
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios.",
+              "context": "Você é o detetive: leia cada situação, ache as pistas e escolha a melhor interpretação. São 5 blocos de desafios. A cada jogada, 2 desafios de cada bloco são sorteados de uma biblioteca maior.",
               "question": "Resolva um desafio por vez. Cada resposta traz o raciocínio e o porquê das outras opções.",
               "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
               "passRate": 0.8,
@@ -2761,8 +7369,630 @@
                   ],
                   "feedback": "Correto! \"Back then\" e \"Now\" carregam a mesma ideia de \"used to\": era assim, hoje não é mais.",
                   "skill": "Transferir a compreensão do significado para uma situação em que a expressão-alvo não aparece."
+                },
+                {
+                  "block": "b1",
+                  "id": "ut-11",
+                  "title": "O BAIRRO ANTIGO",
+                  "level": 1,
+                  "tags": [
+                    "infância"
+                  ],
+                  "situation": "Rosa fala da infância.",
+                  "lines": [
+                    {
+                      "who": "Rosa",
+                      "text": "When I was a kid, we used to play outside until the streetlights came on."
+                    }
+                  ],
+                  "question": "O que Rosa expressa?",
+                  "options": [
+                    {
+                      "text": "Um hábito da infância que já não acontece.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Algo que ela faz hoje todos os dias.",
+                      "correct": false,
+                      "why": "\"Used to\" fala do passado."
+                    },
+                    {
+                      "text": "Um plano para o futuro.",
+                      "correct": false,
+                      "why": "\"When I was a kid\" aponta para o passado."
+                    },
+                    {
+                      "text": "Algo que ela fez uma única vez.",
+                      "correct": false,
+                      "why": "\"Used to\" descreve hábito, não um fato isolado."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to play\" descreve um hábito do passado.",
+                  "skill": "Reconhecer hábito passado."
+                },
+                {
+                  "block": "b1",
+                  "id": "ut-12",
+                  "title": "O NOVO ANO",
+                  "level": 1,
+                  "tags": [
+                    "saúde"
+                  ],
+                  "situation": "Henri fala da alimentação.",
+                  "lines": [
+                    {
+                      "who": "Henri",
+                      "text": "I used to eat fast food every day, but I stopped last year."
+                    }
+                  ],
+                  "question": "Qual é a melhor interpretação?",
+                  "options": [
+                    {
+                      "text": "Ele tinha esse hábito, mas não o tem mais.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele ainda come fast food todos os dias.",
+                      "correct": false,
+                      "why": "\"But I stopped\" mostra que acabou."
+                    },
+                    {
+                      "text": "Ele está se acostumando com fast food.",
+                      "correct": false,
+                      "why": "\"Used to + verbo\" é hábito passado; estar acostumado é \"be used to\"."
+                    },
+                    {
+                      "text": "Ele nunca comeu fast food.",
+                      "correct": false,
+                      "why": "Ele diz que comia."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to eat\" mais \"but I stopped\" fecham o contraste entre antes e hoje.",
+                  "skill": "Reconhecer hábito passado."
+                },
+                {
+                  "block": "b1",
+                  "id": "ut-13",
+                  "title": "O CABELO COMPRIDO",
+                  "level": 1,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Um pai mostra uma foto antiga.",
+                  "lines": [
+                    {
+                      "who": "Pai",
+                      "text": "Look at this photo. I used to have long hair!"
+                    }
+                  ],
+                  "question": "O que ele expressa?",
+                  "options": [
+                    {
+                      "text": "Antes tinha cabelo comprido; hoje não tem.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Hoje ele tem cabelo comprido.",
+                      "correct": false,
+                      "why": "\"Used to have\" é passado."
+                    },
+                    {
+                      "text": "Ele quer deixar o cabelo crescer.",
+                      "correct": false,
+                      "why": "Não há desejo futuro na frase."
+                    },
+                    {
+                      "text": "Ele está se acostumando a ter cabelo comprido.",
+                      "correct": false,
+                      "why": "\"Used to have\" não fala de se acostumar."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to have\" mostra um estado do passado que mudou.",
+                  "skill": "Reconhecer estado passado."
+                },
+                {
+                  "block": "b2",
+                  "id": "ut-14",
+                  "title": "AGORA JÁ ESTÁ ACOSTUMADO",
+                  "level": 2,
+                  "tags": [
+                    "rotina"
+                  ],
+                  "situation": "Dois colegas falam de rotina.",
+                  "lines": [
+                    {
+                      "who": "Kim",
+                      "text": "Wow, you wake up at 5 every day?"
+                    },
+                    {
+                      "who": "Dev",
+                      "text": "I didn't use to, but now I'm used to it."
+                    }
+                  ],
+                  "question": "O que a frase de Dev mostra?",
+                  "options": [
+                    {
+                      "text": "Antes não acordava cedo, mas hoje já se acostumou.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele sempre acordou às 5.",
+                      "correct": false,
+                      "why": "\"Didn't use to\" diz que antes não era assim."
+                    },
+                    {
+                      "text": "Ele ainda não se acostumou.",
+                      "correct": false,
+                      "why": "\"Now I'm used to it\" diz que já se acostumou."
+                    },
+                    {
+                      "text": "Ele acorda tarde.",
+                      "correct": false,
+                      "why": "Ele fala de acordar às 5."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Didn't use to\" (passado) e \"am used to\" (hoje) aparecem juntos.",
+                  "skill": "Distinguir used to de be used to."
+                },
+                {
+                  "block": "b2",
+                  "id": "ut-15",
+                  "title": "O ÔNIBUS",
+                  "level": 2,
+                  "tags": [
+                    "transporte"
+                  ],
+                  "situation": "Dois colegas falam do caminho para o trabalho.",
+                  "lines": [
+                    {
+                      "who": "Nina",
+                      "text": "Do you take the bus to work?"
+                    },
+                    {
+                      "who": "Ivo",
+                      "text": "I used to take the bus, but now I ride my bike."
+                    }
+                  ],
+                  "question": "O que \"used to take the bus\" indica?",
+                  "options": [
+                    {
+                      "text": "Antes ele ia de ônibus; agora vai de bicicleta.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele vai de ônibus hoje.",
+                      "correct": false,
+                      "why": "\"Now I ride my bike\" mostra que mudou."
+                    },
+                    {
+                      "text": "Ele está se acostumando ao ônibus.",
+                      "correct": false,
+                      "why": "\"Used to take\" não é se acostumar."
+                    },
+                    {
+                      "text": "Ele nunca usou ônibus.",
+                      "correct": false,
+                      "why": "Ele usava."
+                    }
+                  ],
+                  "feedback": "Correto! \"Used to\" mais \"now\" mostram claramente a mudança.",
+                  "skill": "Usar o contraste antes/agora."
+                },
+                {
+                  "block": "b2",
+                  "id": "ut-16",
+                  "title": "A LETRA MELHOROU",
+                  "level": 2,
+                  "tags": [
+                    "escola"
+                  ],
+                  "situation": "Uma professora elogia a letra de uma aluna.",
+                  "lines": [
+                    {
+                      "who": "Professora",
+                      "text": "Your handwriting is neater than before."
+                    },
+                    {
+                      "who": "Lu",
+                      "text": "Thanks! I used to write really messily."
+                    }
+                  ],
+                  "question": "O que se conclui sobre a letra da Lu?",
+                  "options": [
+                    {
+                      "text": "Melhorou: antes era bagunçada, agora é mais organizada.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Continua bagunçada.",
+                      "correct": false,
+                      "why": "A professora elogia e Lu diz que \"used to\" ser bagunçada."
+                    },
+                    {
+                      "text": "Piorou.",
+                      "correct": false,
+                      "why": "A professora diz que está mais organizada."
+                    },
+                    {
+                      "text": "Ela nunca escreveu à mão.",
+                      "correct": false,
+                      "why": "Ela fala da própria letra."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to write messily\" é o estado antigo, que mudou.",
+                  "skill": "Inferir a mudança."
+                },
+                {
+                  "block": "b3",
+                  "id": "ut-17",
+                  "title": "HÁBITO QUE ACABOU",
+                  "level": 1,
+                  "tags": [
+                    "lazer"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Qual frase fala de um hábito que não existe mais?",
+                  "options": [
+                    {
+                      "text": "\"We used to visit the lake every weekend.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"We are used to the cold weather by the lake.\"",
+                      "correct": false,
+                      "why": "Fala de estar acostumado hoje."
+                    },
+                    {
+                      "text": "\"We visited the lake yesterday.\"",
+                      "correct": false,
+                      "why": "É um fato isolado, não um hábito."
+                    },
+                    {
+                      "text": "\"We are going to visit the lake.\"",
+                      "correct": false,
+                      "why": "É futuro."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to + verbo\" fala de hábito do passado.",
+                  "skill": "Distinguir hábito passado de outras ideias."
+                },
+                {
+                  "block": "b3",
+                  "id": "ut-18",
+                  "title": "USED TO X WOULD",
+                  "level": 3,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Um avô conta como era antes.",
+                  "lines": [
+                    {
+                      "who": "Vovô",
+                      "text": "We used to live in a small house, and every night we would sit outside and tell stories."
+                    }
+                  ],
+                  "question": "O que \"used to\" e \"would\" mostram juntos?",
+                  "options": [
+                    {
+                      "text": "Os dois falam do passado; \"used to\" serve para estados e hábitos, \"would\" para ações repetidas.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Que a família ainda faz isso.",
+                      "correct": false,
+                      "why": "Ambos falam do passado."
+                    },
+                    {
+                      "text": "Que \"would\" fala do futuro.",
+                      "correct": false,
+                      "why": "Aqui \"would\" descreve hábito passado."
+                    },
+                    {
+                      "text": "Que \"used to\" só serve para ações isoladas.",
+                      "correct": false,
+                      "why": "O contrário: serve para hábitos e estados."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to live\" (estado) e \"would sit\" (ação repetida) pintam o passado.",
+                  "skill": "Comparar used to e would."
+                },
+                {
+                  "block": "b3",
+                  "id": "ut-19",
+                  "title": "USED TO OU BE USED TO?",
+                  "level": 2,
+                  "tags": [
+                    "dia a dia"
+                  ],
+                  "situation": "",
+                  "lines": [],
+                  "question": "Em qual frase \"used to\" fala de um costume ANTIGO (e não de estar acostumado)?",
+                  "options": [
+                    {
+                      "text": "\"He used to drive a taxi.\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"He is used to driving at night.\"",
+                      "correct": false,
+                      "why": "Fala de estar acostumado hoje."
+                    },
+                    {
+                      "text": "\"She is getting used to the new job.\"",
+                      "correct": false,
+                      "why": "Fala de se acostumar."
+                    },
+                    {
+                      "text": "\"They are used to waking up early.\"",
+                      "correct": false,
+                      "why": "Fala de estar acostumado."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Used to + verbo\" é passado; \"be used to + -ing\" é costume atual.",
+                  "skill": "Distinguir as duas estruturas."
+                },
+                {
+                  "block": "b4",
+                  "id": "ut-20",
+                  "title": "O QUE MUDOU",
+                  "level": 2,
+                  "tags": [
+                    "escola"
+                  ],
+                  "situation": "Oto fala do avô.",
+                  "lines": [
+                    {
+                      "who": "Oto",
+                      "text": "My grandfather used to walk five miles to school. Nowadays kids complain if the bus is two minutes late!"
+                    }
+                  ],
+                  "question": "Qual trecho mostra que a situação de hoje é diferente?",
+                  "options": [
+                    {
+                      "text": "\"Nowadays kids complain if the bus is two minutes late\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"walk five miles\"",
+                      "correct": false,
+                      "why": "Mostra o passado, não a diferença de hoje."
+                    },
+                    {
+                      "text": "\"to school\"",
+                      "correct": false,
+                      "why": "Só informa o destino."
+                    },
+                    {
+                      "text": "\"My grandfather\"",
+                      "correct": false,
+                      "why": "Só diz quem é."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Nowadays\" abre o contraste com o passado.",
+                  "skill": "Achar a pista de contraste."
+                },
+                {
+                  "block": "b4",
+                  "id": "ut-21",
+                  "title": "O CACHORRO NOVO",
+                  "level": 2,
+                  "tags": [
+                    "lazer"
+                  ],
+                  "situation": "Dois amigos se encontram.",
+                  "lines": [
+                    {
+                      "who": "Fay",
+                      "text": "You're so tan! Do you still go to the beach every weekend?"
+                    },
+                    {
+                      "who": "Zed",
+                      "text": "No, I used to, but then I got a puppy and now weekends are for the dog park."
+                    }
+                  ],
+                  "question": "Qual informação explica por que Zed deixou o hábito?",
+                  "options": [
+                    {
+                      "text": "Ele arrumou um cachorro.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele ficou bronzeado.",
+                      "correct": false,
+                      "why": "Isso é o que a Fay notou, não o motivo."
+                    },
+                    {
+                      "text": "Fay perguntou do bronzeado.",
+                      "correct": false,
+                      "why": "É só o comentário dela."
+                    },
+                    {
+                      "text": "A praia fechou.",
+                      "correct": false,
+                      "why": "Não aparece no texto."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Then I got a puppy\" é a causa da mudança de rotina.",
+                  "skill": "Achar a causa da mudança."
+                },
+                {
+                  "block": "b4",
+                  "id": "ut-22",
+                  "title": "A FOTO AOS DEZ ANOS",
+                  "level": 3,
+                  "tags": [
+                    "infância"
+                  ],
+                  "situation": "Uma pessoa mostra uma foto antiga.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "In this photo I'm ten. I used to wear glasses, but I had surgery at fifteen. I hated those frames, to be honest."
+                    }
+                  ],
+                  "question": "Qual trecho é a pista de que o hábito terminou?",
+                  "options": [
+                    {
+                      "text": "\"I had surgery at fifteen\"",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "\"I'm ten\"",
+                      "correct": false,
+                      "why": "Só informa a idade na foto."
+                    },
+                    {
+                      "text": "\"I hated those frames\"",
+                      "correct": false,
+                      "why": "Mostra um sentimento, não o fim do hábito."
+                    },
+                    {
+                      "text": "\"In this photo\"",
+                      "correct": false,
+                      "why": "Só situa a foto."
+                    }
+                  ],
+                  "feedback": "Muito bem! A cirurgia explica por que ela parou de usar óculos.",
+                  "skill": "Achar a pista de fim de hábito."
+                },
+                {
+                  "block": "b5",
+                  "id": "ut-23",
+                  "title": "A CASA NA ÁRVORE",
+                  "level": 2,
+                  "tags": [
+                    "infância"
+                  ],
+                  "situation": "Uma mensagem a um amigo de infância.",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Hi, Jules! I found our old tree house photos. Remember how we used to spend whole summers up there? We used to swap comics and eat warm sandwiches. Now I live in the city and I'm used to loud traffic, but sometimes I miss the quiet."
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a mensagem?",
+                  "options": [
+                    {
+                      "text": "Ele lembra os verões da infância e, hoje, já se acostumou ao barulho da cidade, mas sente saudade da calma.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Ele ainda passa os verões na casa da árvore.",
+                      "correct": false,
+                      "why": "\"Used to spend\" fala do passado."
+                    },
+                    {
+                      "text": "Ele ainda não se acostumou ao barulho da cidade.",
+                      "correct": false,
+                      "why": "\"I'm used to loud traffic\" diz que se acostumou."
+                    },
+                    {
+                      "text": "Ele nunca morou perto de uma casa na árvore.",
+                      "correct": false,
+                      "why": "Ele conta que passavam verões lá."
+                    }
+                  ],
+                  "feedback": "Muito bem! O texto mistura \"used to\" (passado) e \"am used to\" (hoje) para contrastar infância e vida atual.",
+                  "skill": "Reunir pistas de dois usos diferentes."
+                },
+                {
+                  "block": "b5",
+                  "id": "ut-24",
+                  "title": "SEM A EXPRESSÃO: OS DOMINGOS",
+                  "level": 3,
+                  "tags": [
+                    "família"
+                  ],
+                  "situation": "Uma pessoa lembra dos domingos em família:",
+                  "lines": [
+                    {
+                      "who": "Texto",
+                      "text": "Ten years ago, the whole family gathered at my grandma's every Sunday. Today everyone is busy, and we only meet at weddings and funerals."
+                    }
+                  ],
+                  "question": "Mesmo sem usar \"used to\", qual ideia a pessoa expressa?",
+                  "options": [
+                    {
+                      "text": "Um costume familiar do passado que acabou.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Uma rotina atual.",
+                      "correct": false,
+                      "why": "\"Today everyone is busy\" mostra que não é mais assim."
+                    },
+                    {
+                      "text": "Uma promessa futura.",
+                      "correct": false,
+                      "why": "O texto fala do passado e do presente."
+                    },
+                    {
+                      "text": "Um acontecimento de um dia só.",
+                      "correct": false,
+                      "why": "\"Every Sunday\" mostra repetição."
+                    }
+                  ],
+                  "feedback": "Muito bem! \"Ten years ago ... every Sunday\" e \"Today\" desenham o antes e o depois.",
+                  "skill": "Inferir hábito passado sem a expressão."
+                },
+                {
+                  "block": "b5",
+                  "id": "ut-25",
+                  "title": "TRÊS TEMPOS NA MESMA FALA",
+                  "level": 3,
+                  "tags": [
+                    "rotina"
+                  ],
+                  "situation": "Pam fala da rotina dela e do colega de quarto.",
+                  "lines": [
+                    {
+                      "who": "Pam",
+                      "text": "I used to hate mornings. Now I'm used to getting up at six, and it doesn't bother me anymore. My roommate didn't use to wake up before nine, but he's getting used to my alarm."
+                    }
+                  ],
+                  "question": "Qual resumo representa melhor a fala?",
+                  "options": [
+                    {
+                      "text": "Pam odiava as manhãs e hoje já se acostumou; o colega antes dormia até mais tarde e está se acostumando.",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "Pam ainda odeia manhãs.",
+                      "correct": false,
+                      "why": "\"It doesn't bother me anymore\" diz o contrário."
+                    },
+                    {
+                      "text": "O colega sempre acordou cedo.",
+                      "correct": false,
+                      "why": "\"Didn't use to wake up before nine\" diz que antes não acordava."
+                    },
+                    {
+                      "text": "Pam nunca acordou cedo.",
+                      "correct": false,
+                      "why": "Ela acorda às seis."
+                    }
+                  ],
+                  "feedback": "Muito bem! Três estruturas: \"used to\" (antes), \"am used to\" (já acostumada) e \"getting used to\" (acostumando).",
+                  "skill": "Distinguir used to, be used to e get used to."
                 }
-              ]
+              ],
+              "drawPerBlock": 2
             },
             {
               "type": "sentence",
@@ -2902,131 +8132,1803 @@
               }
             },
             {
-              "type": "choice",
-              "tag": "👀 FASE 8: LEITURA RELÂMPAGO",
+              "type": "rephrase",
+              "tag": "🔁 FASE 8: MESMA IDEIA",
               "showBreakdown": false,
               "showEmailMockup": false,
               "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "isFlash": true,
-              "flashSeconds": 4,
-              "flashText": "\"I <b>used to hate</b> coffee. Now I can't live without it.\"",
-              "context": "A frase vai aparecer por 4 segundos e sumir. Leia rápido e responda o que a pessoa quis dizer.",
-              "question": "O que mudou?",
+              "context": "Não basta a frase estar correta: ela precisa continuar dizendo o que se queria dizer. São 5 desafios, um de cada tipo. Atenção: algumas respostas são parecidas, mas só uma é exata.",
+              "question": "Preserve a ideia.",
               "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
-              "options": [
+              "passRate": 0.7,
+              "modes": {
+                "reformule": {
+                  "title": "Reformule sem mudar",
+                  "icon": "🔁",
+                  "prompt": "Qual alternativa preserva a ideia original?",
+                  "goal": "Escolher uma frase equivalente em significado."
+                },
+                "corrija": {
+                  "title": "Corrija sem alterar a intenção",
+                  "icon": "🛠️",
+                  "prompt": "Qual versão corrige o erro e continua dizendo o que a pessoa quis dizer?",
+                  "goal": "Reparar a gramática mantendo a intenção."
+                },
+                "intrusa": {
+                  "title": "Encontre a intrusa",
+                  "icon": "🕵️",
+                  "prompt": "Três frases dizem a mesma coisa. Qual delas muda o sentido?",
+                  "goal": "Identificar a opção que muda sutilmente o significado."
+                },
+                "duas": {
+                  "title": "Duas formas, mesma ideia",
+                  "icon": "↔️",
+                  "prompt": "Qual frase comunica a mesma ideia de outro jeito?",
+                  "goal": "Reconhecer formas diferentes que comunicam uma ideia semelhante."
+                },
+                "contexto": {
+                  "title": "Preservação contextual",
+                  "icon": "🎭",
+                  "prompt": "Qual reescrita mantém a intenção e se encaixa no tom pedido?",
+                  "goal": "Reescrever uma fala sem perder o tom nem a intenção."
+                }
+              },
+              "rounds": [
                 {
-                  "text": "Odiava antes; hoje adora",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Mudança de gosto."
+                  "mode": "reformule",
+                  "originalMeaning": "Eu costumava morar perto da praia.",
+                  "originalSentence": "I used to live near the beach.",
+                  "acceptedAnswers": [
+                    "I lived near the beach back then, but not anymore.",
+                    "I used to live by the beach."
+                  ],
+                  "options": [
+                    {
+                      "text": "I lived near the beach back then, but not anymore.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I lived near the beach once.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: situa no passado, mas não deixa claro o estado que durou e mudou."
+                    },
+                    {
+                      "text": "I'm used to living near the beach.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: estou acostumado, e não é mais passado."
+                    },
+                    {
+                      "text": "I live near the beach.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: ainda moro lá."
+                    }
+                  ],
+                  "note": "“Used to” já carrega o contraste com hoje.",
+                  "skill": "Separar equivalência exata de aproximada."
                 },
                 {
-                  "text": "Odeia hoje, como sempre",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Continua igual.",
-                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> \"Now I can't live without it\" mostra que mudou.",
-                  "errType": "sentido"
+                  "mode": "reformule",
+                  "originalMeaning": "Ele costumava jogar futebol toda semana.",
+                  "originalSentence": "He used to play soccer every week.",
+                  "acceptedAnswers": [
+                    "He played soccer every week back then, but he doesn't now.",
+                    "He used to play soccer weekly."
+                  ],
+                  "options": [
+                    {
+                      "text": "He played soccer every week back then, but he doesn't now.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "He played soccer last week.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: fala de um jogo no passado, mas perde o hábito."
+                    },
+                    {
+                      "text": "He is used to playing soccer every week.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: já está acostumado."
+                    },
+                    {
+                      "text": "He is going to play soccer every week.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Futuro: ainda não aconteceu."
+                    }
+                  ],
+                  "note": "O hábito é a chave.",
+                  "skill": "Separar equivalência exata de aproximada."
                 },
                 {
-                  "text": "Está se acostumando a odiar",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Processo.",
-                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Used to hate\" é um estado do passado, não um processo.",
-                  "errType": "sentido"
+                  "mode": "reformule",
+                  "originalMeaning": "Nós não costumávamos gostar de café.",
+                  "originalSentence": "We didn't use to like coffee.",
+                  "acceptedAnswers": [
+                    "We didn't like coffee in the past, but that has changed.",
+                    "We never used to like coffee."
+                  ],
+                  "options": [
+                    {
+                      "text": "We didn't like coffee in the past, but that has changed.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We don't like coffee.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: nega o gosto, mas no presente, sem o contraste com o passado."
+                    },
+                    {
+                      "text": "We aren't used to coffee.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: não estamos acostumados."
+                    },
+                    {
+                      "text": "We didn't drink coffee yesterday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Fato isolado: não é um hábito."
+                    }
+                  ],
+                  "note": "Na negativa, “didn't use to” (sem o d).",
+                  "skill": "Separar equivalência exata de aproximada."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Eu costumava morar na cidade.",
+                  "originalSentence": "I use to live in the city.",
+                  "acceptedAnswers": [
+                    "I used to live in the city.",
+                    "I lived in the city back then."
+                  ],
+                  "options": [
+                    {
+                      "text": "I used to live in the city.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I lived in the city.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: situa no passado, mas perde o ar de hábito ou estado que mudou."
+                    },
+                    {
+                      "text": "I'm used to living in the city.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumado."
+                    },
+                    {
+                      "text": "I used to living in the city.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Continua errada: depois de used to vem o verbo base."
+                    }
+                  ],
+                  "note": "Faltava o “d” de used.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Ela não costumava ser tímida.",
+                  "originalSentence": "She didn't used to be shy.",
+                  "acceptedAnswers": [
+                    "She didn't use to be shy.",
+                    "She never used to be shy."
+                  ],
+                  "options": [
+                    {
+                      "text": "She didn't use to be shy.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "She wasn't shy.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: nega, mas sem o contraste com o presente."
+                    },
+                    {
+                      "text": "She isn't used to being shy.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: troca o sentido."
+                    },
+                    {
+                      "text": "She doesn't use to be shy.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Continua errada: o passado precisa de didn't."
+                    }
+                  ],
+                  "note": "Na negativa, o “d” sai de used.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "corrija",
+                  "originalMeaning": "Eles costumavam jogar bola depois da aula.",
+                  "originalSentence": "They used to playing ball after class.",
+                  "acceptedAnswers": [
+                    "They used to play ball after class.",
+                    "They played ball after class back then."
+                  ],
+                  "options": [
+                    {
+                      "text": "They used to play ball after class.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "They played ball after class.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: situa no passado, mas perde o hábito."
+                    },
+                    {
+                      "text": "They are used to playing ball after class.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumados."
+                    },
+                    {
+                      "text": "They use to playing ball after class.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Continua errada."
+                    }
+                  ],
+                  "note": "Depois de used to vem o verbo na forma base.",
+                  "skill": "Corrigir forma sem mexer na intenção."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Um hábito que acabou.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "I used to run every morning.",
+                    "I ran every morning back then.",
+                    "I would run every morning when I was young."
+                  ],
+                  "options": [
+                    {
+                      "text": "I'm used to running every morning.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: fala de estar acostumado no presente, não de um hábito que acabou."
+                    },
+                    {
+                      "text": "I used to run every morning.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I ran every morning back then.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "I would run every morning when I was young.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Be used to e used to são estruturas diferentes.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Um estado que mudou.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "She used to be shy.",
+                    "She was shy back then, but not anymore.",
+                    "She was shy as a kid, but she isn't now."
+                  ],
+                  "options": [
+                    {
+                      "text": "She has always been shy.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: diz que nunca mudou."
+                    },
+                    {
+                      "text": "She used to be shy.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "She was shy back then, but not anymore.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "She was shy as a kid, but she isn't now.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "O contraste com hoje faz parte do sentido.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "intrusa",
+                  "originalMeaning": "Um costume antigo.",
+                  "originalSentence": "",
+                  "acceptedAnswers": [
+                    "We used to eat there every Friday.",
+                    "We ate there every Friday back then.",
+                    "We would eat there every Friday."
+                  ],
+                  "options": [
+                    {
+                      "text": "We ate there last Friday.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": "É a intrusa: fala de um dia só, não de um costume."
+                    },
+                    {
+                      "text": "We used to eat there every Friday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "We ate there every Friday back then.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    },
+                    {
+                      "text": "We would eat there every Friday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Diz a mesma ideia da original. A intrusa é a que muda o sentido."
+                    }
+                  ],
+                  "note": "Hábito não é fato isolado.",
+                  "skill": "Notar mudança sutil de sentido."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Eu fumava, mas parei.",
+                  "originalSentence": "I used to smoke.",
+                  "acceptedAnswers": [
+                    "I smoked in the past, but I quit.",
+                    "I was a smoker, but I quit."
+                  ],
+                  "options": [
+                    {
+                      "text": "I smoked in the past, but I quit.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I smoked once.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: foi uma vez; perde o hábito."
+                    },
+                    {
+                      "text": "I'm used to smoking.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumado."
+                    },
+                    {
+                      "text": "I'm going to smoke.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Futuro."
+                    }
+                  ],
+                  "note": "O contraste com o presente é parte da ideia.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Eles moravam ao lado, mas se mudaram.",
+                  "originalSentence": "They used to live next door.",
+                  "acceptedAnswers": [
+                    "They lived next door back then, but they moved.",
+                    "They were our neighbors before they moved."
+                  ],
+                  "options": [
+                    {
+                      "text": "They lived next door back then, but they moved.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "They lived next door for a year.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: dá um período, mas perde a ideia de que mudou."
+                    },
+                    {
+                      "text": "They are used to living next door.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumados."
+                    },
+                    {
+                      "text": "They will live next door.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Futuro."
+                    }
+                  ],
+                  "note": "Used to já diz que acabou.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "duas",
+                  "originalMeaning": "Antes ele não usava óculos, agora usa.",
+                  "originalSentence": "He didn't use to wear glasses.",
+                  "acceptedAnswers": [
+                    "He didn't wear glasses back then, but he does now.",
+                    "He never used to wear glasses."
+                  ],
+                  "options": [
+                    {
+                      "text": "He didn't wear glasses back then, but he does now.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "He doesn't wear glasses.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: nega, mas no presente."
+                    },
+                    {
+                      "text": "He isn't used to wearing glasses.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: ainda não se acostumou."
+                    },
+                    {
+                      "text": "He wore glasses yesterday.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Fato isolado."
+                    }
+                  ],
+                  "note": "Mantém o contraste entre antes e agora.",
+                  "skill": "Reconhecer a mesma ideia em outra forma."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Falar de uma experiência antiga, de forma profissional.",
+                  "originalSentence": "I did customer service stuff before.",
+                  "acceptedAnswers": [
+                    "I used to work in customer service before joining my current company.",
+                    "I previously worked in customer service."
+                  ],
+                  "options": [
+                    {
+                      "text": "I used to work in customer service before joining my current company.",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "I worked in customer service once.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: situa no passado, mas é vaga e pouco profissional."
+                    },
+                    {
+                      "text": "I'm used to customer service.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumado, não é experiência anterior."
+                    },
+                    {
+                      "text": "I will work in customer service.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Futuro."
+                    }
+                  ],
+                  "note": "Mostra o passado e mantém o tom profissional.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Entrevista de emprego."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Lembrar do passado, com nostalgia.",
+                  "originalSentence": "We hung out at that park a lot.",
+                  "acceptedAnswers": [
+                    "We used to hang out at that park all the time. Good times!",
+                    "We hung out at that park all the time back then. Good times!"
+                  ],
+                  "options": [
+                    {
+                      "text": "We used to hang out at that park all the time. Good times!",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "We hung out at that park yesterday.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: situa no passado, mas é um fato recente, não nostálgico."
+                    },
+                    {
+                      "text": "We're used to hanging out at that park.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumados."
+                    },
+                    {
+                      "text": "We should hang out at that park.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Sugestão: não é lembrança."
+                    }
+                  ],
+                  "note": "Combina o hábito antigo com o tom nostálgico.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Conversa com um amigo, tom nostálgico."
+                },
+                {
+                  "mode": "contexto",
+                  "originalMeaning": "Notar com educação que o vizinho mudou.",
+                  "originalSentence": "You were quiet before.",
+                  "acceptedAnswers": [
+                    "You used to be much quieter. Is everything okay?",
+                    "You were quieter before. Is everything okay?"
+                  ],
+                  "options": [
+                    {
+                      "text": "You used to be much quieter. Is everything okay?",
+                      "fit": "E",
+                      "correct": true,
+                      "why": ""
+                    },
+                    {
+                      "text": "You were quiet.",
+                      "fit": "P",
+                      "correct": false,
+                      "why": "Próxima: fala do passado, mas sem mostrar a mudança."
+                    },
+                    {
+                      "text": "You are used to being quiet.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Presente: acostumado."
+                    },
+                    {
+                      "text": "You will be quiet.",
+                      "fit": "",
+                      "correct": false,
+                      "why": "Futuro."
+                    }
+                  ],
+                  "note": "Usa o contraste e mantém o tom educado.",
+                  "skill": "Adaptar o tom sem perder a intenção.",
+                  "context": "Conversa educada com um vizinho."
                 }
               ],
               "feedback": {
-                "anchor": "O \"now\" em seguida é a pista: o ódio acabou.",
-                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be): é um hábito ou estado do passado que acabou."
+                "anchor": "Reformular é trocar a forma sem trocar a intenção. Equivalência <b>exata</b> mantém sentido, tempo e tom; <b>aproximada</b> mantém a ideia geral, mas muda alguma nuance.",
+                "usageDetail": "Antes de escolher, pergunte: o tempo é o mesmo? a emoção é a mesma? o tom combina com a situação?"
               }
             },
             {
-              "type": "choice",
-              "tag": "🔀 FASE 9: OUTRAS FORMAS",
+              "type": "mystery",
+              "tag": "🕵️ FASE 9: INVESTIGUE O TEXTO",
               "showBreakdown": false,
               "showEmailMockup": false,
               "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "context": "O bloco muda de forma: estado, hoje, processo e \"would\". Aqui você precisa reconhecer cada uma.",
-              "question": "Em qual frase \"used to\" fala de um ESTADO do passado (não de uma ação)?",
-              "formula": "USED TO + BE/HAVE/LIVE (ESTADO)",
-              "options": [
+              "context": "Aqui você é o investigador. Leia o texto, tire uma conclusão e depois PROVE com um trecho. Acertar por palpite só vale metade: a prova vale a outra metade.",
+              "question": "Resolva os casos.",
+              "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
+              "passRate": 0.7,
+              "drawCount": 2,
+              "cases": [
                 {
-                  "text": "He used to be a lawyer.",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Ele era advogado antes."
+                  "title": "Saudade do mar",
+                  "kind": "chat",
+                  "setting": "Conversa entre dois amigos",
+                  "lines": [
+                    {
+                      "who": "Tom",
+                      "text": "Do you still live in Recife?"
+                    },
+                    {
+                      "who": "Ana",
+                      "text": "No, I moved to São Paulo in 2019. I used to live near the beach, so I miss the sea."
+                    },
+                    {
+                      "who": "Tom",
+                      "text": "I'm used to living far from the sea, so I don't miss it much."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "Ana ainda mora em Recife?",
+                      "conclusions": [
+                        {
+                          "text": "Não: mudou-se.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Sim, ainda mora lá.",
+                          "correct": false,
+                          "why": "Ela diz “No”."
+                        },
+                        {
+                          "text": "Mora, mas está viajando.",
+                          "correct": false,
+                          "why": "Ela diz que se mudou."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "I moved to São Paulo in 2019.",
+                          "correct": true,
+                          "why": "Diz com todas as letras que se mudou."
+                        },
+                        {
+                          "text": "I used to live near the beach",
+                          "correct": false,
+                          "why": "Mostra o passado, mas não diz que se mudou nem para onde."
+                        },
+                        {
+                          "text": "Do you still live in Recife?",
+                          "correct": false,
+                          "why": "É a pergunta do Tom."
+                        },
+                        {
+                          "text": "so I miss the sea",
+                          "correct": false,
+                          "why": "É consequência, não a mudança."
+                        }
+                      ],
+                      "reveal": "“Moved” prova a mudança. “Used to” mostra o passado."
+                    },
+                    {
+                      "ask": "Quem sente mais falta do mar?",
+                      "conclusions": [
+                        {
+                          "text": "Ana.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Tom.",
+                          "correct": false,
+                          "why": "Ele diz que não sente muita falta."
+                        },
+                        {
+                          "text": "Os dois igualmente.",
+                          "correct": false,
+                          "why": "Tom diz o contrário."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "so I miss the sea",
+                          "correct": true,
+                          "why": "Diz que Ana sente falta."
+                        },
+                        {
+                          "text": "I'm used to living far from the sea, so I don't miss it much.",
+                          "correct": false,
+                          "why": "É o Tom, que sente pouca falta."
+                        },
+                        {
+                          "text": "No, I moved to São Paulo in 2019.",
+                          "correct": false,
+                          "why": "Informa a mudança, não a saudade."
+                        },
+                        {
+                          "text": "Do you still live in Recife?",
+                          "correct": false,
+                          "why": "É a pergunta do Tom."
+                        }
+                      ],
+                      "reveal": "Ana sente falta; Tom não."
+                    },
+                    {
+                      "ask": "O que “I'm used to living far from the sea” revela sobre o Tom?",
+                      "conclusions": [
+                        {
+                          "text": "Que ele já se acostumou, hoje.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Que ele morava longe do mar antes.",
+                          "correct": false,
+                          "why": "“Be used to” fala do presente, não de um hábito antigo."
+                        },
+                        {
+                          "text": "Que ele quer se mudar.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho mostra a consequência desse costume?",
+                      "evidence": [
+                        {
+                          "text": "so I don't miss it much",
+                          "correct": true,
+                          "why": "Mostra o efeito de estar acostumado: sente pouca falta."
+                        },
+                        {
+                          "text": "I used to live near the beach",
+                          "correct": false,
+                          "why": "É da Ana, e “used to” é outra estrutura."
+                        },
+                        {
+                          "text": "Do you still live in Recife?",
+                          "correct": false,
+                          "why": "É só a pergunta."
+                        },
+                        {
+                          "text": "I moved to São Paulo in 2019.",
+                          "correct": false,
+                          "why": "É da Ana."
+                        }
+                      ],
+                      "reveal": "“Be used to + -ing” = estar acostumado (hoje). “Used to + verbo” = costumava (antes)."
+                    }
+                  ]
                 },
                 {
-                  "text": "He's used to being a lawyer.",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Ele está acostumado a ser advogado.",
-                  "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Be used to\" fala de hoje, não de antes.",
-                  "errType": "sentido"
+                  "title": "De volta ao clube",
+                  "kind": "email",
+                  "setting": "E-mail do treinador",
+                  "lines": [
+                    {
+                      "who": "Assunto",
+                      "text": "Welcome back!"
+                    },
+                    {
+                      "who": "Dana",
+                      "text": "Hi Pedro, great to see you back!"
+                    },
+                    {
+                      "who": "Dana",
+                      "text": "I know you used to play every Saturday, but our schedule changed. Practice is now on Sundays at 8 a.m."
+                    },
+                    {
+                      "who": "Dana",
+                      "text": "I'm sure you'll get used to the early start. See you there!"
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "O que mudou no clube?",
+                      "conclusions": [
+                        {
+                          "text": "O treino passou a ser aos domingos.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "O treino passou a ser aos sábados.",
+                          "correct": false,
+                          "why": "Sábado era o dia antigo."
+                        },
+                        {
+                          "text": "O clube fechou.",
+                          "correct": false,
+                          "why": "Nada disso."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "Practice is now on Sundays at 8 a.m.",
+                          "correct": true,
+                          "why": "Diz o novo dia e hora."
+                        },
+                        {
+                          "text": "you used to play every Saturday",
+                          "correct": false,
+                          "why": "Fala do dia antigo, não do novo."
+                        },
+                        {
+                          "text": "great to see you back!",
+                          "correct": false,
+                          "why": "É boas-vindas."
+                        },
+                        {
+                          "text": "See you there!",
+                          "correct": false,
+                          "why": "É despedida."
+                        }
+                      ],
+                      "reveal": "“Now” marca o novo horário; “used to” marca o antigo."
+                    },
+                    {
+                      "ask": "O que o “used to play every Saturday” revela sobre o Pedro?",
+                      "conclusions": [
+                        {
+                          "text": "Antes ele jogava aos sábados, hoje não.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ele joga todo sábado hoje.",
+                          "correct": false,
+                          "why": "“Used to” é passado."
+                        },
+                        {
+                          "text": "Ele nunca jogou.",
+                          "correct": false,
+                          "why": "Ele jogava."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "you used to play every Saturday",
+                          "correct": true,
+                          "why": "É a própria frase com o hábito do passado."
+                        },
+                        {
+                          "text": "our schedule changed",
+                          "correct": false,
+                          "why": "Fala da mudança do clube, não do hábito dele."
+                        },
+                        {
+                          "text": "great to see you back!",
+                          "correct": false,
+                          "why": "Só dá boas-vindas."
+                        },
+                        {
+                          "text": "at 8 a.m.",
+                          "correct": false,
+                          "why": "É só o horário."
+                        }
+                      ],
+                      "reveal": "“Used to” = hábito que não existe mais."
+                    },
+                    {
+                      "ask": "O que a Dana espera do Pedro sobre o horário cedo?",
+                      "conclusions": [
+                        {
+                          "text": "Que ele se acostume.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Que ele reclame.",
+                          "correct": false,
+                          "why": "Ela espera o contrário."
+                        },
+                        {
+                          "text": "Que ele chegue tarde.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "you'll get used to the early start",
+                          "correct": true,
+                          "why": "Diz que ela acha que ele vai se acostumar."
+                        },
+                        {
+                          "text": "Practice is now on Sundays at 8 a.m.",
+                          "correct": false,
+                          "why": "Informa o horário, não a expectativa."
+                        },
+                        {
+                          "text": "I know you used to play every Saturday",
+                          "correct": false,
+                          "why": "É o passado."
+                        },
+                        {
+                          "text": "See you there!",
+                          "correct": false,
+                          "why": "É despedida."
+                        }
+                      ],
+                      "reveal": "“Get used to” = ir se acostumando."
+                    }
+                  ]
                 },
                 {
-                  "text": "He's getting used to be a lawyer.",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Mistura de formas.",
-                  "diffReason": "<strong>FORMA.</strong> Depois de \"get used to\" o verbo leva -ing: being.",
-                  "errType": "forma"
+                  "title": "O recado da vovó",
+                  "kind": "voicemail",
+                  "setting": "Caixa postal, sábado",
+                  "lines": [
+                    {
+                      "who": "Vovó",
+                      "text": "Hi sweetheart, it's Grandma. I found our old photos today."
+                    },
+                    {
+                      "who": "Vovó",
+                      "text": "Remember the red house? We used to spend every summer there."
+                    },
+                    {
+                      "who": "Vovó",
+                      "text": "Your grandpa didn't use to like fishing, but he went with you every morning. Now he fishes every day! Call me when you can."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "O que a família fazia todo verão?",
+                      "conclusions": [
+                        {
+                          "text": "Passava o verão na casa vermelha.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Viajava para a praia.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        },
+                        {
+                          "text": "Ficava em casa.",
+                          "correct": false,
+                          "why": "Eles iam à casa vermelha."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "We used to spend every summer there.",
+                          "correct": true,
+                          "why": "Diz o hábito antigo: passar o verão lá."
+                        },
+                        {
+                          "text": "I found our old photos today.",
+                          "correct": false,
+                          "why": "Diz que achou as fotos, não o hábito."
+                        },
+                        {
+                          "text": "Remember the red house?",
+                          "correct": false,
+                          "why": "Só apresenta a casa."
+                        },
+                        {
+                          "text": "Call me when you can.",
+                          "correct": false,
+                          "why": "É o pedido final."
+                        }
+                      ],
+                      "reveal": "“Used to” descreve um hábito antigo."
+                    },
+                    {
+                      "ask": "O vovô gostava de pescar no começo?",
+                      "conclusions": [
+                        {
+                          "text": "Não, mas isso mudou.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Sim, sempre gostou.",
+                          "correct": false,
+                          "why": "O texto diz que não gostava."
+                        },
+                        {
+                          "text": "Ele nunca pescou.",
+                          "correct": false,
+                          "why": "Ele foi pescar com o neto."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "Your grandpa didn't use to like fishing",
+                          "correct": true,
+                          "why": "Diz que antes ele não gostava."
+                        },
+                        {
+                          "text": "he went with you every morning",
+                          "correct": false,
+                          "why": "É sobre ir junto, não sobre gostar."
+                        },
+                        {
+                          "text": "Now he fishes every day!",
+                          "correct": false,
+                          "why": "É o presente, a mudança."
+                        },
+                        {
+                          "text": "I found our old photos today.",
+                          "correct": false,
+                          "why": "Não fala do vovô."
+                        }
+                      ],
+                      "reveal": "“Didn't use to like” = antes não gostava."
+                    },
+                    {
+                      "ask": "O que mudou no vovô hoje?",
+                      "conclusions": [
+                        {
+                          "text": "Ele pesca todos os dias.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Ele deixou de pescar.",
+                          "correct": false,
+                          "why": "É o contrário."
+                        },
+                        {
+                          "text": "Ele continua não gostando.",
+                          "correct": false,
+                          "why": "O “now” mostra a mudança."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "Now he fishes every day!",
+                          "correct": true,
+                          "why": "Diz o que acontece hoje."
+                        },
+                        {
+                          "text": "he went with you every morning",
+                          "correct": false,
+                          "why": "É sobre o passado."
+                        },
+                        {
+                          "text": "Your grandpa didn't use to like fishing",
+                          "correct": false,
+                          "why": "Também é passado."
+                        },
+                        {
+                          "text": "Call me when you can.",
+                          "correct": false,
+                          "why": "É o pedido final."
+                        }
+                      ],
+                      "reveal": "O “now” fecha o contraste entre antes e hoje."
+                    }
+                  ]
+                },
+                {
+                  "title": "Reunião da banda",
+                  "kind": "chat",
+                  "setting": "Grupo da banda antiga",
+                  "lines": [
+                    {
+                      "who": "Maya",
+                      "text": "Guys, remember when we used to practice in Jake's garage?"
+                    },
+                    {
+                      "who": "Jake",
+                      "text": "Of course! The neighbors hated us."
+                    },
+                    {
+                      "who": "Leo",
+                      "text": "I'm not used to playing loud anymore. My ears can't take it."
+                    },
+                    {
+                      "who": "Maya",
+                      "text": "Haha. Let's have a reunion show in June?"
+                    },
+                    {
+                      "who": "Jake",
+                      "text": "I'm in. I haven't touched my guitar in years."
+                    }
+                  ],
+                  "investigations": [
+                    {
+                      "ask": "Onde a banda ensaiava antes?",
+                      "conclusions": [
+                        {
+                          "text": "Na garagem do Jake.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Na casa do Leo.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        },
+                        {
+                          "text": "Em um estúdio profissional.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "we used to practice in Jake's garage",
+                          "correct": true,
+                          "why": "Diz o lugar do hábito antigo."
+                        },
+                        {
+                          "text": "The neighbors hated us.",
+                          "correct": false,
+                          "why": "Fala dos vizinhos."
+                        },
+                        {
+                          "text": "I haven't touched my guitar in years.",
+                          "correct": false,
+                          "why": "É sobre a guitarra."
+                        },
+                        {
+                          "text": "Let's have a reunion show in June?",
+                          "correct": false,
+                          "why": "É a proposta de reencontro."
+                        }
+                      ],
+                      "reveal": "“Used to practice” = ensaiavam (antes)."
+                    },
+                    {
+                      "ask": "Leo está acostumado a tocar alto, como antes?",
+                      "conclusions": [
+                        {
+                          "text": "Não, perdeu o costume.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Sim, como sempre.",
+                          "correct": false,
+                          "why": "Ele diz “anymore”."
+                        },
+                        {
+                          "text": "Ele nunca tocou.",
+                          "correct": false,
+                          "why": "Ele tocava com a banda."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho diz que ele perdeu o costume?",
+                      "evidence": [
+                        {
+                          "text": "I'm not used to playing loud anymore.",
+                          "correct": true,
+                          "why": "Diz com todas as letras."
+                        },
+                        {
+                          "text": "My ears can't take it.",
+                          "correct": false,
+                          "why": "É a consequência, não o costume."
+                        },
+                        {
+                          "text": "Of course!",
+                          "correct": false,
+                          "why": "É fala do Jake."
+                        },
+                        {
+                          "text": "Haha.",
+                          "correct": false,
+                          "why": "É a Maya rindo."
+                        }
+                      ],
+                      "reveal": "“Not used to … anymore” = não está mais acostumado."
+                    },
+                    {
+                      "ask": "O que a Maya propõe?",
+                      "conclusions": [
+                        {
+                          "text": "Um show de reencontro em junho.",
+                          "correct": true,
+                          "why": "Correto."
+                        },
+                        {
+                          "text": "Acabar com a banda.",
+                          "correct": false,
+                          "why": "O oposto."
+                        },
+                        {
+                          "text": "Mudar de garagem.",
+                          "correct": false,
+                          "why": "Não aparece."
+                        }
+                      ],
+                      "evidenceAsk": "Qual trecho comprova sua conclusão?",
+                      "evidence": [
+                        {
+                          "text": "Let's have a reunion show in June?",
+                          "correct": true,
+                          "why": "É a proposta."
+                        },
+                        {
+                          "text": "I'm in.",
+                          "correct": false,
+                          "why": "É a resposta do Jake."
+                        },
+                        {
+                          "text": "Haha.",
+                          "correct": false,
+                          "why": "É só risada."
+                        },
+                        {
+                          "text": "remember when we used to practice",
+                          "correct": false,
+                          "why": "É a lembrança."
+                        }
+                      ],
+                      "reveal": "A proposta vem depois da lembrança."
+                    }
+                  ]
                 }
               ],
               "feedback": {
-                "anchor": "<b>Used to be</b> descreve como alguém ou algo era antes.",
-                "usageDetail": "Used to serve para ações (play) e estados (be, have, live)."
+                "anchor": "Uma boa leitura tem conclusão e prova. Quando você sabe apontar o trecho, para de adivinhar e passa a ler de verdade.",
+                "usageDetail": "Dica de detetive: o trecho que prova é o que diz a coisa com todas as letras. Trechos que só estão por perto, ou usam a mesma palavra com outro sentido, são pistas falsas."
               }
             },
             {
-              "type": "choice",
-              "tag": "🏁 FASE 10: PROVA FINAL",
+              "type": "situation",
+              "tag": "🎬 FASE 10: COMPLETE A SITUAÇÃO",
               "showBreakdown": false,
               "showEmailMockup": false,
-              "showChat": true,
+              "showChat": false,
               "showThoughtBubble": false,
               "showTimeline": false,
               "isResponseBuilder": false,
-              "chatSender": "Nico",
-              "chatMessage": "I <b>used to commute</b> two hours a day. Now I work ten minutes from home.",
-              "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-              "question": "O que a pessoa quis dizer?",
+              "context": "Prova final. Nada de regra pronta: você recebe uma situação incompleta e decide qual expressão completa melhor o que aconteceu. No começo as pistas são claras; depois várias opções parecem servir. Leia a cena inteira antes de escolher.",
+              "question": "Complete a situação.",
               "formula": "USED TO + VERBO = COSTUMAVA (JÁ NÃO É MAIS)",
-              "options": [
+              "passRate": 0.75,
+              "drawPerTier": {
+                "A": 2,
+                "B": 2,
+                "C": 2
+              },
+              "tiers": {
+                "A": {
+                  "title": "Complete a situação",
+                  "icon": "🎬",
+                  "goal": "Ler a cena e perceber qual expressão combina com o que aconteceu."
+                },
+                "B": {
+                  "title": "Quase certa",
+                  "icon": "⚖️",
+                  "goal": "Várias opções parecem servir. Só uma combina com o tempo, a forma e a intenção."
+                },
+                "C": {
+                  "title": "História em duas lacunas",
+                  "icon": "🧩",
+                  "goal": "Uma história, duas decisões: cada lacuna pede uma ideia diferente."
+                }
+              },
+              "items": [
                 {
-                  "text": "Fazia o trajeto antes; hoje não mais",
-                  "correct": true,
-                  "engMeaning": "",
-                  "ptMeaning": "Hábito que acabou."
+                  "tier": "A",
+                  "title": "A fazenda do vovô",
+                  "text": "O vovô agora mora num apartamento pequeno na cidade. Mas, quando era jovem, vivia numa fazenda com cavalos e galinhas. Ele conta ao neto: “Eu {1} numa fazenda quando tinha a sua idade.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to live",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "am looking forward to living",
+                          "correct": false,
+                          "why": "Fala de expectativa do futuro, e a frase é sobre a juventude."
+                        },
+                        {
+                          "text": "can't help living",
+                          "correct": false,
+                          "why": "Não é uma reação involuntária."
+                        },
+                        {
+                          "text": "ended up living",
+                          "correct": false,
+                          "why": "Descreve um desfecho, e a frase mostra só como era a vida dele."
+                        }
+                      ],
+                      "clue": "\"Quando tinha a sua idade\": um tempo que acabou.",
+                      "reveal": "Estado do passado: \"used to live\"."
+                    }
+                  ]
                 },
                 {
-                  "text": "Faz duas horas de trajeto hoje",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Estado de hoje.",
-                  "diffReason": "<strong>SENTIDO OPOSTO.</strong> \"Now I work ten minutes from home\" mostra que mudou.",
-                  "errType": "sentido"
+                  "tier": "A",
+                  "title": "O hambúrguer",
+                  "text": "Lara não come mais carne. Cinco anos atrás, o churrasco da família era a refeição favorita dela. Um amigo oferece um hambúrguer. Ela responde: “Não, obrigada. Eu {1} amar hambúrguer, mas hoje não.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "am looking forward to",
+                          "correct": false,
+                          "why": "Não é expectativa."
+                        },
+                        {
+                          "text": "can't help",
+                          "correct": false,
+                          "why": "Não é impulso, é um gosto que mudou."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Descreveria um desfecho."
+                        }
+                      ],
+                      "clue": "\"Mas hoje não\": o gosto antigo mudou.",
+                      "reveal": "Hábito ou estado que não é mais assim."
+                    }
+                  ]
                 },
                 {
-                  "text": "Usava duas horas como ferramenta",
-                  "correct": false,
-                  "engMeaning": "",
-                  "ptMeaning": "Tradução palavra por palavra.",
-                  "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"used\" não é \"usar\".",
-                  "errType": "literal"
+                  "tier": "A",
+                  "title": "O cinema da Rua Elm",
+                  "text": "O antigo cinema da Rua Elm virou supermercado. Um turista pergunta sobre o prédio. O morador responde: “Aquele prédio {1} um cinema.”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to be",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "ended up being",
+                          "correct": false,
+                          "why": "Descreveria um desfecho inesperado, e a frase mostra só o que o prédio era antes."
+                        },
+                        {
+                          "text": "is looking forward to being",
+                          "correct": false,
+                          "why": "Prédios não têm expectativa."
+                        },
+                        {
+                          "text": "can't help being",
+                          "correct": false,
+                          "why": "Não faz sentido para um prédio."
+                        }
+                      ],
+                      "clue": "\"Virou supermercado\": o cinema é passado.",
+                      "reveal": "\"Used to be\" para algo que já não é."
+                    }
+                  ]
+                },
+                {
+                  "tier": "A",
+                  "title": "O quarto do irmão",
+                  "text": "O irmão adolescente da Nina nunca arruma o quarto. Anos atrás, ele era obcecado por ordem: alinhava brinquedos por cor e chorava se algo saísse do lugar. Ela suspira: “Ele {1} tão organizado!”",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to be",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "ended up being",
+                          "correct": false,
+                          "why": "Descreveria um resultado inesperado, e a frase mostra como ele era antes."
+                        },
+                        {
+                          "text": "can't help being",
+                          "correct": false,
+                          "why": "Não é reação, é um traço que mudou."
+                        },
+                        {
+                          "text": "is looking forward to being",
+                          "correct": false,
+                          "why": "Não é expectativa."
+                        }
+                      ],
+                      "clue": "\"Anos atrás\" e \"nunca arruma\": o contraste entre antes e agora.",
+                      "reveal": "Um estado do passado que mudou."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "O metrô de São Paulo",
+                  "text": "Antes de se mudar para São Paulo, Caio {1} o metrô. Agora ele o pega todos os dias.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "didn't use to take",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "didn't used to take",
+                          "correct": false,
+                          "why": "Na negativa o \"d\" sai de used: didn't use to."
+                        },
+                        {
+                          "text": "wasn't used to take",
+                          "correct": false,
+                          "why": "A forma está errada: \"be used to\" pede -ing e tem outro sentido."
+                        },
+                        {
+                          "text": "isn't used to taking",
+                          "correct": false,
+                          "why": "É presente, e a frase fala de antes da mudança."
+                        }
+                      ],
+                      "clue": "\"Antes de se mudar\" e \"agora\": um contraste.",
+                      "reveal": "Negativa de \"used to\": didn't use to."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "O calor do Brasil",
+                  "text": "Depois de dez anos no Brasil, Emma {1} o calor. Ela nem percebe mais.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "is used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "\"Used to\" pede um verbo depois; aqui é \"used to + o calor\", o que não funciona."
+                        },
+                        {
+                          "text": "is looking forward to",
+                          "correct": false,
+                          "why": "Ela nem percebe o calor, não o espera."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Não combina com o calor."
+                        }
+                      ],
+                      "clue": "\"Dez anos\" e \"nem percebe\": estar acostumada, hoje.",
+                      "reveal": "\"Be used to + algo\" é estar acostumado, no presente."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "A vila pequena",
+                  "text": "Minha cidade {1} uma vila minúscula, com uma única loja.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to be",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "would be",
+                          "correct": false,
+                          "why": "\"Would\" não descreve bem um estado do passado desse jeito."
+                        },
+                        {
+                          "text": "was used to be",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "is used to be",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "Fala de como a cidade era e já não é.",
+                      "reveal": "\"Used to be\" para um estado do passado."
+                    }
+                  ]
+                },
+                {
+                  "tier": "B",
+                  "title": "O medo de cachorro",
+                  "text": "A Mia {1} ter medo de cachorros, mas agora tem dois em casa.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "is used to",
+                          "correct": false,
+                          "why": "Falaria de estar acostumada, e a frase fala de um medo que acabou."
+                        },
+                        {
+                          "text": "was used to",
+                          "correct": false,
+                          "why": "A forma está errada e muda o sentido."
+                        },
+                        {
+                          "text": "uses to",
+                          "correct": false,
+                          "why": "\"Used to\" não existe no presente."
+                        }
+                      ],
+                      "clue": "\"Mas agora tem dois\": o medo é passado.",
+                      "reveal": "\"Used to\" mostra o contraste com hoje."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "A padaria da esquina",
+                  "text": "O velho Sr. Silva {1} uma padaria nesta esquina. Hoje está aposentado, mas continua acordando às 4 da manhã, porque o corpo dele {2}.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to own",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "is used to own",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "ended up owning",
+                          "correct": false,
+                          "why": "Descreveria um desfecho inesperado, e aqui a frase fala de um passado estável."
+                        },
+                        {
+                          "text": "can't help owning",
+                          "correct": false,
+                          "why": "Não é uma reação."
+                        }
+                      ],
+                      "clue": "\"Hoje está aposentado\": a padaria é passado.",
+                      "reveal": "Passado que já não é."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "is used to it",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to it",
+                          "correct": false,
+                          "why": "Falta o verbo be: \"is used to it\"."
+                        },
+                        {
+                          "text": "is looking forward to it",
+                          "correct": false,
+                          "why": "Não é expectativa, é hábito."
+                        },
+                        {
+                          "text": "ended up it",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"Continua acordando\": o corpo já se acostumou.",
+                      "reveal": "\"Be used to\": estar acostumado hoje."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "O professor tímido",
+                  "text": "Quando era criança, Ben {1} nervoso diante de plateias. Hoje, como professor, ele {2} falar para centenas de alunos.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to get",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "was used to get",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "ended up getting",
+                          "correct": false,
+                          "why": "Descreveria um desfecho."
+                        },
+                        {
+                          "text": "can't help get",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        }
+                      ],
+                      "clue": "\"Quando era criança\": um estado antigo.",
+                      "reveal": "Estado do passado."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "is used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "Falaria do passado, e a frase fala de hoje."
+                        },
+                        {
+                          "text": "is looking forward to speak",
+                          "correct": false,
+                          "why": "A forma está errada e o sentido é outro."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Não combina com o presente."
+                        }
+                      ],
+                      "clue": "\"Hoje, como professor\": ele já está acostumado.",
+                      "reveal": "\"Is used to + -ing\"."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "O jantar da família",
+                  "text": "A mãe {1} cozinhar todas as noites, mas agora trabalha até tarde, então o pai {2} cozinhando também.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "was used to",
+                          "correct": false,
+                          "why": "Muda o sentido: estar acostumada."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Descreveria um desfecho."
+                        },
+                        {
+                          "text": "is looking forward to",
+                          "correct": false,
+                          "why": "Não é expectativa."
+                        }
+                      ],
+                      "clue": "\"Mas agora\": o costume antigo mudou.",
+                      "reveal": "\"Used to\" para o costume antigo."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "ended up",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "Descreveria um costume antigo do pai, não o resultado da nova rotina."
+                        },
+                        {
+                          "text": "is looking forward to",
+                          "correct": false,
+                          "why": "Não combina com o resultado."
+                        },
+                        {
+                          "text": "can't help",
+                          "correct": false,
+                          "why": "Não é uma reação."
+                        }
+                      ],
+                      "clue": "\"Então\": a consequência da mudança.",
+                      "reveal": "\"Ended up + -ing\" para o desfecho."
+                    }
+                  ]
+                },
+                {
+                  "tier": "C",
+                  "title": "O despertador da padaria",
+                  "text": "O Tom {1} odiar acordar cedo. No mês passado, ele começou a trabalhar numa padaria e, aos poucos, {2} acordar às 4 da manhã.",
+                  "gaps": [
+                    {
+                      "options": [
+                        {
+                          "text": "used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "is used to",
+                          "correct": false,
+                          "why": "Falaria de estar acostumado, e a frase fala de um passado."
+                        },
+                        {
+                          "text": "was used to",
+                          "correct": false,
+                          "why": "A forma está errada."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Descreveria um desfecho."
+                        }
+                      ],
+                      "clue": "\"No mês passado\" mostra a mudança; antes ele odiava.",
+                      "reveal": "\"Used to\" para o passado que mudou."
+                    },
+                    {
+                      "options": [
+                        {
+                          "text": "is getting used to",
+                          "correct": true,
+                          "why": ""
+                        },
+                        {
+                          "text": "is used to",
+                          "correct": false,
+                          "why": "\"Aos poucos\" mostra que ele ainda está se adaptando."
+                        },
+                        {
+                          "text": "used to",
+                          "correct": false,
+                          "why": "Não é passado."
+                        },
+                        {
+                          "text": "ended up",
+                          "correct": false,
+                          "why": "Não descreve o processo de adaptação."
+                        }
+                      ],
+                      "clue": "\"Aos poucos\": ele ainda está se adaptando.",
+                      "reveal": "\"Get used to\": o processo de se acostumar."
+                    }
+                  ]
                 }
               ],
               "feedback": {
-                "anchor": "Você reconheceu <b>used to</b> pelo contraste com o \"now\".",
-                "usageDetail": "Depois de <b>used to</b> o verbo fica na forma base (play, live, be): é um hábito ou estado do passado que acabou."
+                "anchor": "Na vida real ninguém pergunta qual é a regra: a situação é que pede a expressão. Quem lê a cena inteira (tempo, intenção e consequência) escolhe sem precisar adivinhar.",
+                "usageDetail": "Antes de escolher, pergunte: já aconteceu ou vai acontecer? foi planejado ou escapou? é um costume antigo ou uma reação do momento?"
               }
             }
           ],

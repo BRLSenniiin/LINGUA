@@ -2821,9 +2821,22 @@
         cc.dtIdx = 0;
         cc.dtPicks = [];
         cc.dtShuffled = null;
+        cc.dtDraw = null;
         cc.selectedBlocks = [];
+        cc.rpDraw = null;
+        cc.rpIdx = 0;
+        cc.rpPicks = [];
+        cc.rpShuffled = null;
         cc.matchRightShuffled = null;
+        cc.mysDraw = null;
+        cc.mysIdx = 0;
+        cc.mysPicks = {};
+        cc.mysShuffled = null;
         cc.matchedIds = [];
+        cc.stDraw = null;
+        cc.stIdx = 0;
+        cc.stPicks = {};
+        cc.stShuffled = null;
         cc.matchSelectedLeftId = null;
         cc.matchWrongFlashId = null;
         cc.matchMsg = null;
@@ -2909,14 +2922,47 @@
             }
           } else if (scene.type === 'detective') {
             row.ok = !!(a && a.correct);
-            row.right = 'Meta: ' + Math.round((scene.passRate || 0.8) * 100) + '% de acertos nos ' + scene.challenges.length + ' desafios';
+            row.right = 'Meta: ' + Math.round((scene.passRate || 0.8) * 100) + '% de acertos nos ' + ((a && a.total) || (scene.drawPerBlock ? scene.blocks.length * scene.drawPerBlock : scene.challenges.length)) + ' desafios';
             if (!row.ok) {
-              row.mine = 'Acertou ' + ((a && a.hits) || 0) + ' de ' + scene.challenges.length;
+              row.mine = 'Acertou ' + ((a && a.hits) || 0) + ' de ' + ((a && a.total) || scene.challenges.length);
               const dgd = ciCCDiagnose(scene, a);
               const kd = CC_ERR_TIPOS[dgd.kind] || CC_ERR_TIPOS.geral;
               row.kind = kd.icon + ' ' + kd.title;
               row.delta = dgd.delta;
               row.why = dgd.why;
+            }
+          } else if (scene.type === 'rephrase') {
+            row.ok = !!(a && a.correct);
+            row.right = 'Meta: ' + Math.round((scene.passRate || 0.7) * 100) + '% dos pontos (exata = 1, aproximada = 0,5)';
+            if (!row.ok) {
+              row.mine = 'Somou ' + ciCCRpNum((a && a.pts) || 0) + ' de ' + ((a && a.total) || 5) + ' pontos';
+              const dgr = ciCCDiagnose(scene, a);
+              const kr = CC_ERR_TIPOS[dgr.kind] || CC_ERR_TIPOS.geral;
+              row.kind = kr.icon + ' ' + kr.title;
+              row.delta = dgr.delta;
+              row.why = dgr.why;
+            }
+          } else if (scene.type === 'mystery') {
+            row.ok = !!(a && a.correct);
+            row.right = 'Meta: ' + Math.round((scene.passRate || 0.7) * 100) + '% dos pontos (conclusão 0,5 + prova 0,5 por investigação)';
+            if (!row.ok) {
+              row.mine = 'Somou ' + ciCCRpNum((a && a.pts) || 0) + ' de ' + ((a && a.total) || 0) + ' pontos';
+              const dgm = ciCCDiagnose(scene, a);
+              const km = CC_ERR_TIPOS[dgm.kind] || CC_ERR_TIPOS.geral;
+              row.kind = km.icon + ' ' + km.title;
+              row.delta = dgm.delta;
+              row.why = dgm.why;
+            }
+          } else if (scene.type === 'situation') {
+            row.ok = !!(a && a.correct);
+            row.right = 'Meta: ' + Math.round((scene.passRate || 0.75) * 100) + '% das lacunas certas';
+            if (!row.ok) {
+              row.mine = 'Acertou ' + ((a && a.pts) || 0) + ' de ' + ((a && a.total) || 0) + ' lacunas';
+              const dgs = ciCCDiagnose(scene, a);
+              const ks = CC_ERR_TIPOS[dgs.kind] || CC_ERR_TIPOS.geral;
+              row.kind = ks.icon + ' ' + ks.title;
+              row.delta = dgs.delta;
+              row.why = dgs.why;
             }
           } else if (scene.type === 'blocks' || scene.type === 'sentence') {
             row.ok = !!(a && a.correct);
@@ -3134,6 +3180,12 @@
           bodyHtml = ciCCRenderDetective(scene, key, answered);
         } else if (scene.type === 'sentence') {
           bodyHtml = ciCCRenderSentence(scene, key, isAnswered);
+        } else if (scene.type === 'rephrase') {
+          bodyHtml = ciCCRenderRephrase(scene, key, answered);
+        } else if (scene.type === 'mystery') {
+          bodyHtml = ciCCRenderMystery(scene, key, answered);
+        } else if (scene.type === 'situation') {
+          bodyHtml = ciCCRenderSituation(scene, key, answered);
         } else if (scene.type === 'blocks') {
           bodyHtml = ciCCRenderBlocks(scene, key, isAnswered);
         } else if (scene.type === 'matching') {
@@ -3235,12 +3287,29 @@
       // (correct = acertos/total >= scene.passRate). O relatório por bloco é ciCCDetectiveReport.
       // Para acrescentar desafios: some objetos em scene.challenges com "block" apontando para um id de scene.blocks.
       // Os textos de feedback começam com um elogio ("Muito bem!", "Correto!"); quando a pessoa erra, o elogio sai.
+      // Sorteio da fase 'detective': se a cena tem scene.drawPerBlock, cada jogada sorteia esse número de
+      // desafios de CADA bloco (scene.challenges é a biblioteca). cc.dtDraw guarda os índices sorteados
+      // e a resposta final guarda 'draw'. Sem drawPerBlock, todos os desafios entram (comportamento antigo).
+      function ciCCDtList(scene, answered) {
+        if (answered && answered.draw) return answered.draw.map((i) => scene.challenges[i]);
+        if (answered || !scene.drawPerBlock) return scene.challenges;
+        const cc = ciGameState.cc;
+        if (!cc.dtDraw) {
+          cc.dtDraw = [];
+          scene.blocks.forEach((b) => {
+            const idxs = [];
+            scene.challenges.forEach((c, k) => { if (c.block === b.id) idxs.push(k); });
+            shuffleArr(idxs).slice(0, scene.drawPerBlock).forEach((k) => cc.dtDraw.push(k));
+          });
+        }
+        return cc.dtDraw.map((i) => scene.challenges[i]);
+      }
       function ciCCDtFb(c, right) {
         return right ? c.feedback : 'A leitura certa: ' + c.feedback.replace(/^(Muito bem|Correto|Isso mesmo|Excelente)[!.]\s*/, '');
       }
       function ciCCRenderDetective(scene, key, answered) {
         const cc = ciGameState.cc;
-        const list = scene.challenges;
+        const list = ciCCDtList(scene, answered);
         if (answered !== undefined) {
           return `<div style="padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--ink2)">🕵️ Investigação concluída. Veja o relatório abaixo.</div>`;
         }
@@ -3323,36 +3392,39 @@
         const key = cc.conceptId + '-' + cc.phaseIdx;
         const i = cc.dtIdx || 0;
         if (cc.answered[key] !== undefined || !cc.dtPicks || cc.dtPicks[i] === undefined) return;
-        if (i < scene.challenges.length - 1) {
+        const dlist = ciCCDtList(scene);
+        if (i < dlist.length - 1) {
           cc.dtIdx = i + 1;
           renderCIContext();
           return;
         }
-        const total = scene.challenges.length;
-        const hits = scene.challenges.filter((c, k) => c.options[cc.dtPicks[k]] && c.options[cc.dtPicks[k]].correct).length;
-        cc.answered[key] = { detective: true, picks: cc.dtPicks.slice(), hits: hits, total: total, correct: hits / total >= (scene.passRate || 0.8) };
+        const total = dlist.length;
+        const hits = dlist.filter((c, k) => c.options[cc.dtPicks[k]] && c.options[cc.dtPicks[k]].correct).length;
+        cc.answered[key] = { detective: true, draw: cc.dtDraw ? cc.dtDraw.slice() : null, picks: cc.dtPicks.slice(), hits: hits, total: total, correct: hits / total >= (scene.passRate || 0.8) };
         cc.dtPicks = [];
         cc.dtIdx = 0;
         cc.dtShuffled = null;
+        cc.dtDraw = null;
         renderCIContext();
       }
 
       // Relatório final da fase 'detective': placar por bloco + revisão de cada desafio.
       function ciCCDetectiveReport(scene, answered) {
         const picks = (answered && answered.picks) || [];
-        const total = scene.challenges.length;
+        const dl = ciCCDtList(scene, answered);
+        const total = dl.length;
         const hits = (answered && answered.hits) || 0;
         const pct = Math.round((scene.passRate || 0.8) * 100);
         const good = !!(answered && answered.correct);
         const col = good ? 'var(--a1)' : 'var(--red)';
         const blocks = scene.blocks
           .map((b, bi) => {
-            const cs = scene.challenges.map((c, k) => ({ c: c, k: k })).filter((x) => x.c.block === b.id);
+            const cs = dl.map((c, k) => ({ c: c, k: k })).filter((x) => x.c.block === b.id);
             const h = cs.filter((x) => x.c.options[picks[x.k]] && x.c.options[picks[x.k]].correct).length;
             return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink2)"><span>Bloco ${bi + 1} · ${ciCCEsc(b.title)}</span><b style="color:${h === cs.length ? 'var(--a1)' : 'var(--ink)'}">${h}/${cs.length}</b></div>`;
           })
           .join('');
-        const review = scene.challenges
+        const review = dl
           .map((c, k) => {
             const o = c.options[picks[k]] || { text: '—', correct: false };
             const right = c.options.find((x) => x.correct);
@@ -3614,6 +3686,593 @@
         if (cc.answered[key] !== undefined) return;
         cc.answered[key] = -1; // -1 = tempo esgotado, nunca bate com nenhum _origIdx real
         renderCIContext();
+      }
+
+      // ── TIPO 'situation' (Fase "Complete a situação") ─────────────────
+      // A pessoa lê uma situação com lacunas ({1}, {2} no texto) e escolhe, para cada lacuna,
+      // a expressão que completa melhor o que aconteceu. Sem regra pronta: a cena é que pede a expressão.
+      // scene.items é a biblioteca; cada item tem tier ('A' simples, 'B' quase certa, 'C' duas lacunas).
+      // A cada jogada sorteia scene.drawPerTier[tier] itens de cada nível (cc.stDraw) e as opções
+      // de cada lacuna são embaralhadas (cc.stShuffled). 1 ponto por lacuna certa; passa com passRate.
+      // Resposta final: cc.answered[key] = { situation:true, draw, picks:{'slot.gap':índice}, pts, total, byTier, correct }.
+      function ciCCStSteps(draw, scene) {
+        const steps = [];
+        draw.forEach((ii, slot) => {
+          scene.items[ii].gaps.forEach((g, k) => steps.push({ slot: slot, gap: k, id: slot + '.' + k }));
+        });
+        return steps;
+      }
+      // Monta o texto da cena: lacunas já respondidas mostram a resposta certa (verde/vermelho), a atual é um traço dourado.
+      function ciCCStText(item, slot, picks, curGap) {
+        return ciCCEsc(item.text).replace(/\{(\d)\}/g, (m, n) => {
+          const k = Number(n) - 1;
+          const g = item.gaps[k];
+          const p = picks[slot + '.' + k];
+          if (g && p !== undefined) {
+            const ok = g.options[p].correct;
+            const right = g.options.find((o) => o.correct).text;
+            return `<span style="font-weight:700;color:${ok ? 'var(--a1)' : 'var(--red)'};border-bottom:2px solid ${ok ? 'var(--a1)' : 'var(--red)'};padding:0 2px">${ciCCEsc(right)}</span>`;
+          }
+          if (k === curGap) return '<span style="display:inline-block;min-width:70px;border-bottom:2px solid var(--gold);color:var(--gold);font-weight:800;text-align:center">&nbsp;?&nbsp;</span>';
+          return '<span style="display:inline-block;min-width:50px;border-bottom:2px dashed var(--border);color:var(--ink3);text-align:center">&nbsp;…&nbsp;</span>';
+        });
+      }
+      function ciCCRenderSituation(scene, key, answered) {
+        const cc = ciGameState.cc;
+        if (answered !== undefined) {
+          return `<div style="padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--ink2)">🎬 Prova encerrada. Veja o relatório abaixo.</div>`;
+        }
+        if (!cc.stDraw) {
+          cc.stDraw = [];
+          ['A', 'B', 'C'].forEach((t) => {
+            const idxs = [];
+            scene.items.forEach((it, i) => { if (it.tier === t) idxs.push(i); });
+            shuffleArr(idxs).slice(0, (scene.drawPerTier && scene.drawPerTier[t]) || 2).forEach((i) => cc.stDraw.push(i));
+          });
+        }
+        if (!cc.stPicks) cc.stPicks = {};
+        if (!cc.stIdx) cc.stIdx = 0;
+        if (!cc.stShuffled) cc.stShuffled = {};
+        const steps = ciCCStSteps(cc.stDraw, scene);
+        const st = steps[cc.stIdx];
+        const item = scene.items[cc.stDraw[st.slot]];
+        const gap = item.gaps[st.gap];
+        if (!cc.stShuffled[st.id]) cc.stShuffled[st.id] = shuffleArr(gap.options.map((o, k) => ({ ...o, _origIdx: k })));
+        const picked = cc.stPicks[st.id];
+        const tier = scene.tiers[item.tier];
+        const pips = steps
+          .map((s, k) => {
+            const p = cc.stPicks[s.id];
+            const g = scene.items[cc.stDraw[s.slot]].gaps[s.gap];
+            const col = p !== undefined ? (g.options[p].correct ? 'var(--a1)' : 'var(--red)') : k === cc.stIdx ? 'var(--b1)' : 'var(--border)';
+            return `<div style="flex:1;height:5px;border-radius:3px;background:${col}"></div>`;
+          })
+          .join('');
+        const lbl = "font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)";
+        const letters = 'ABCD';
+        const opts = cc.stShuffled[st.id]
+          .map((opt, pos) => {
+            let style = "width:100%;text-align:left;padding:11px 13px;min-height:44px;font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:'Barlow',sans-serif;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;display:block;line-height:1.4;";
+            if (picked !== undefined) {
+              style += 'cursor:default;';
+              if (opt.correct) style += 'background:var(--green-dim);border-color:var(--a1);color:var(--a1);font-weight:700;';
+              else if (opt._origIdx === picked) style += 'background:var(--red-dim);border-color:var(--red);color:var(--red);';
+              else style += 'opacity:0.55;';
+            }
+            const click = picked === undefined ? `ciCCStPick(${opt._origIdx})` : '';
+            return `<button type="button" onclick="${click}" style="${style}"><b style="margin-right:8px">${letters[pos]})</b>${ciCCEsc(opt.text)}</button>`;
+          })
+          .join('');
+        let verdict = '';
+        if (picked !== undefined) {
+          const right = gap.options[picked].correct;
+          const good = gap.options.find((o) => o.correct);
+          const whys = cc.stShuffled[st.id]
+            .map((opt, pos) => (opt.correct || !opt.why || opt._origIdx === picked ? '' : `<li style="margin:3px 0"><b>${letters[pos]})</b> ${ciCCEsc(opt.why)}</li>`))
+            .join('');
+          const msg = (right ? '' : ciCCEsc(gap.options[picked].why || '') + ' <b>O certo era: </b>' + ciCCEsc(good.text) + '. ') + ciCCEsc(gap.reveal || '') + (gap.clue ? ' <b>Pista no texto:</b> ' + ciCCEsc(gap.clue) : '');
+          const last = cc.stIdx === steps.length - 1;
+          const col = right ? 'var(--a1)' : 'var(--red)';
+          verdict = `<div style="margin-top:6px;padding:12px 14px;border-radius:8px;border-left:3px solid ${col};background:${right ? 'var(--green-dim)' : 'var(--red-dim)'}">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${col}">${right ? '✓ Combina com a cena · +1' : '✗ Não combina com a cena · 0'}</div>
+              <div style="font-size:13px;color:var(--ink2);line-height:1.55;margin:6px 0">${msg}</div>
+              ${whys ? `<div style="font-size:12px;color:var(--ink3);margin-top:6px"><b>Sobre as outras opções:</b></div><ul style="margin:4px 0 0 0;padding-left:18px;font-size:12px;color:var(--ink3);line-height:1.5">${whys}</ul>` : ''}
+            </div>
+            <div style="text-align:right;margin-top:10px"><button type="button" onclick="ciCCStNext()" style="background:var(--b1);color:#fff;border:none;padding:10px 18px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-radius:8px;cursor:pointer">${last ? '📋 Ver relatório' : 'Próxima →'}</button></div>`;
+        }
+        return `<div>
+            <div style="display:flex;gap:3px;margin-bottom:10px">${pips}</div>
+            <div style="${lbl}">${tier.icon} Nível ${item.tier}: ${ciCCEsc(tier.title)} · Cena ${st.slot + 1} de ${cc.stDraw.length}${item.gaps.length > 1 ? ' · Lacuna ' + (st.gap + 1) + ' de ' + item.gaps.length : ''}</div>
+            <div style="font-size:12px;color:var(--ink3);margin:4px 0 8px">${ciCCEsc(tier.goal)}</div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--b1);border-radius:8px;padding:12px 14px;margin-bottom:12px">
+              <div style="${lbl}">🎬 ${ciCCEsc(item.title)}</div>
+              <div style="margin-top:6px;font-size:15px;line-height:1.7;color:var(--ink)">${ciCCStText(item, st.slot, cc.stPicks, st.gap)}</div>
+            </div>
+            <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px">Qual expressão completa melhor a situação?</div>
+            ${opts}${verdict}
+          </div>`;
+      }
+
+      function ciCCStPick(origIdx) {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((x) => x.id === cc.conceptId);
+        const scene = ciCCScene(concept, cc.phaseIdx);
+        const key = cc.conceptId + '-' + cc.phaseIdx;
+        if (cc.answered[key] !== undefined || !cc.stDraw) return;
+        const st = ciCCStSteps(cc.stDraw, scene)[cc.stIdx || 0];
+        if (!cc.stPicks) cc.stPicks = {};
+        if (cc.stPicks[st.id] !== undefined) return;
+        cc.stPicks[st.id] = origIdx;
+        renderCIContext();
+      }
+
+      function ciCCStNext() {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((x) => x.id === cc.conceptId);
+        const scene = ciCCScene(concept, cc.phaseIdx);
+        const key = cc.conceptId + '-' + cc.phaseIdx;
+        if (cc.answered[key] !== undefined || !cc.stDraw) return;
+        const steps = ciCCStSteps(cc.stDraw, scene);
+        const i = cc.stIdx || 0;
+        if (cc.stPicks[steps[i].id] === undefined) return;
+        if (i < steps.length - 1) {
+          cc.stIdx = i + 1;
+          renderCIContext();
+          return;
+        }
+        let pts = 0;
+        const byTier = {};
+        steps.forEach((s) => {
+          const it = scene.items[cc.stDraw[s.slot]];
+          const ok = it.gaps[s.gap].options[cc.stPicks[s.id]].correct;
+          if (!byTier[it.tier]) byTier[it.tier] = [0, 0];
+          byTier[it.tier][1]++;
+          if (ok) { pts++; byTier[it.tier][0]++; }
+        });
+        cc.answered[key] = { situation: true, draw: cc.stDraw.slice(), picks: Object.assign({}, cc.stPicks), pts: pts, total: steps.length, byTier: byTier, correct: pts / steps.length >= (scene.passRate || 0.75) };
+        cc.stDraw = null;
+        cc.stPicks = {};
+        cc.stIdx = 0;
+        cc.stShuffled = null;
+        renderCIContext();
+      }
+
+      // Relatório final: pontos por nível e cada cena com a resposta certa preenchida.
+      function ciCCSituationReport(scene, answered) {
+        const draw = (answered && answered.draw) || [];
+        const picks = (answered && answered.picks) || {};
+        const total = (answered && answered.total) || 0;
+        const good = !!(answered && answered.correct);
+        const col = good ? 'var(--a1)' : 'var(--red)';
+        const pct = Math.round((scene.passRate || 0.75) * 100);
+        const bt = (answered && answered.byTier) || {};
+        const tiers = ['A', 'B', 'C']
+          .filter((t) => bt[t])
+          .map((t) => `<div style="flex:1;min-width:110px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)">${scene.tiers[t].icon} ${ciCCEsc(scene.tiers[t].title)}</div><div style="font-size:16px;font-weight:800;color:var(--ink)">${bt[t][0]} / ${bt[t][1]}</div></div>`)
+          .join('');
+        const cases = draw
+          .map((ii, slot) => {
+            const it = scene.items[ii];
+            const marks = it.gaps.map((g, k) => (g.options[picks[slot + '.' + k]] && g.options[picks[slot + '.' + k]].correct ? '✓' : '✗')).join(' ');
+            const rows = it.gaps
+              .map((g, k) => {
+                const p = g.options[picks[slot + '.' + k]];
+                const ok = !!(p && p.correct);
+                return `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink2);line-height:1.5"><b style="color:${ok ? 'var(--a1)' : 'var(--red)'}">${ok ? '✓' : '✗'} Lacuna ${k + 1}</b>: ${ciCCEsc(g.options.find((o) => o.correct).text)}${ok ? '' : ' <span style="color:var(--ink3)">(você escolheu: ' + ciCCEsc(p ? p.text : '—') + ')</span>'}<br><span style="color:var(--ink3)">${ciCCEsc(g.reveal || '')}</span></div>`;
+              })
+              .join('');
+            const full = ciCCEsc(it.text).replace(/\{(\d)\}/g, (m, n) => `<b style="color:var(--a1)">${ciCCEsc(it.gaps[Number(n) - 1].options.find((o) => o.correct).text)}</b>`);
+            return `<details style="margin:6px 0;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px">
+                <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--ink2)">${marks} ${ciCCEsc(it.title)}</summary>
+                <div style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink)">${full}</div>${rows}
+              </details>`;
+          })
+          .join('');
+        return `<div style="margin-top:16px;border:1px solid ${col};border-radius:10px;overflow:hidden">
+            <div style="background:${col};color:#fff;padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${good ? '🎬 Situações completadas!' : '🎬 Algumas cenas pediam outra expressão'} · ${(answered && answered.pts) || 0} de ${total} lacunas</div>
+            <div style="padding:12px 14px;background:var(--surface)">
+              <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">${good ? 'Você leu a cena inteira e escolheu a expressão que ela pedia.' : 'A meta é ' + pct + '% das lacunas. Abra as cenas abaixo e veja qual pista do texto decidia a resposta.'}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${tiers}</div>
+              ${cases}
+            </div>
+          </div>`;
+      }
+
+      // ── TIPO 'mystery' (Fase "Investigue o texto") ────────────────────
+      // A pessoa lê um texto (conversa, e-mail, recado, diário, post) e resolve
+      // INVESTIGAÇÕES de dois passos: 1) tirar uma conclusão; 2) provar a conclusão
+      // escolhendo o trecho do texto que a comprova (os outros trechos são pistas falsas).
+      // Pontos por investigação: conclusão certa 0,5 + prova certa 0,5.
+      // scene.cases é a biblioteca; a cada jogada sorteia scene.drawCount casos (cc.mysDraw).
+      // Cada caso: title, kind, setting, lines[{who,text}], investigations[{ask, conclusions[], evidenceAsk, evidence[], reveal}].
+      // Toda prova ('evidence[].text') é um trecho LITERAL de uma das lines.
+      // Resposta final: cc.answered[key] = { mystery:true, draw, picks, pts, total, proved, guess, correct }.
+      const CC_MYS_KIND = { chat: '💬', email: '✉️', voicemail: '🎙️', notes: '📝', post: '📣' };
+      function ciCCMysSteps(draw, scene) {
+        const steps = [];
+        draw.forEach((ci, slot) => {
+          scene.cases[ci].investigations.forEach((v, j) => {
+            steps.push({ slot: slot, inv: j, phase: 'c', id: slot + '.' + j + '.c' });
+            steps.push({ slot: slot, inv: j, phase: 'e', id: slot + '.' + j + '.e' });
+          });
+        });
+        return steps;
+      }
+      // Escreve a linha do texto marcando os trechos de prova (quotes) em destaque.
+      function ciCCMysLine(text, quotes) {
+        const spans = [];
+        (quotes || []).forEach((q) => {
+          const at = text.indexOf(q);
+          if (at >= 0) spans.push([at, at + q.length]);
+        });
+        spans.sort((a, b) => a[0] - b[0]);
+        let out = '';
+        let pos = 0;
+        spans.forEach((s) => {
+          if (s[0] < pos) return;
+          out += ciCCEsc(text.slice(pos, s[0])) + '<mark style="background:var(--gold-dim);color:var(--ink);padding:0 3px;border-radius:3px;font-weight:700">' + ciCCEsc(text.slice(s[0], s[1])) + '</mark>';
+          pos = s[1];
+        });
+        return out + ciCCEsc(text.slice(pos));
+      }
+      function ciCCMysTranscript(c, quotes) {
+        const lines = c.lines
+          .map((l) => `<div style="margin:5px 0;line-height:1.5;font-size:14px;color:var(--ink)"><b style="color:var(--b1);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px">${ciCCEsc(l.who)}:</b> ${ciCCMysLine(l.text, quotes)}</div>`)
+          .join('');
+        return `<div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--b1);border-radius:8px;padding:10px 14px;margin-bottom:12px">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)">${CC_MYS_KIND[c.kind] || '📄'} ${ciCCEsc(c.title)}${c.setting ? ' · ' + ciCCEsc(c.setting) : ''}</div>
+            ${lines}
+          </div>`;
+      }
+      function ciCCRenderMystery(scene, key, answered) {
+        const cc = ciGameState.cc;
+        if (answered !== undefined) {
+          return `<div style="padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--ink2)">🕵️ Casos encerrados. Veja o dossiê abaixo.</div>`;
+        }
+        if (!cc.mysDraw) {
+          const idxs = scene.cases.map((c, i) => i);
+          cc.mysDraw = shuffleArr(idxs).slice(0, Math.min(scene.drawCount || 2, idxs.length));
+        }
+        if (!cc.mysPicks) cc.mysPicks = {};
+        if (!cc.mysIdx) cc.mysIdx = 0;
+        if (!cc.mysShuffled) cc.mysShuffled = {};
+        const steps = ciCCMysSteps(cc.mysDraw, scene);
+        const st = steps[cc.mysIdx];
+        const c = scene.cases[cc.mysDraw[st.slot]];
+        const v = c.investigations[st.inv];
+        const isC = st.phase === 'c';
+        const list = isC ? v.conclusions : v.evidence;
+        if (!cc.mysShuffled[st.id]) cc.mysShuffled[st.id] = shuffleArr(list.map((o, k) => ({ ...o, _origIdx: k })));
+        const picked = cc.mysPicks[st.id];
+        const pips = steps
+          .map((s, k) => {
+            const p = cc.mysPicks[s.id];
+            const cs = scene.cases[cc.mysDraw[s.slot]].investigations[s.inv];
+            const o = p !== undefined ? (s.phase === 'c' ? cs.conclusions : cs.evidence)[p] : null;
+            const col = o ? (o.correct ? 'var(--a1)' : 'var(--red)') : k === cc.mysIdx ? 'var(--b1)' : 'var(--border)';
+            return `<div style="flex:1;height:5px;border-radius:3px;background:${col}"></div>`;
+          })
+          .join('');
+        const lbl = "font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)";
+        // trecho de prova só é destacado no texto depois de responder a etapa de prova
+        const showProof = !isC && picked !== undefined;
+        const proofQuotes = showProof ? [v.evidence.find((e) => e.correct).text] : [];
+        const letters = 'ABCD';
+        const opts = cc.mysShuffled[st.id]
+          .map((opt, pos) => {
+            let style = "width:100%;text-align:left;padding:11px 13px;min-height:44px;font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:'Barlow',sans-serif;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;display:block;line-height:1.4;";
+            if (picked !== undefined) {
+              style += 'cursor:default;';
+              if (opt.correct) style += 'background:var(--green-dim);border-color:var(--a1);color:var(--a1);font-weight:700;';
+              else if (opt._origIdx === picked) style += 'background:var(--red-dim);border-color:var(--red);color:var(--red);';
+              else style += 'opacity:0.55;';
+            }
+            const click = picked === undefined ? `ciCCMysPick(${opt._origIdx})` : '';
+            const shown = isC ? ciCCEsc(opt.text) : '“' + ciCCEsc(opt.text) + '”';
+            return `<button type="button" onclick="${click}" style="${style}"><b style="margin-right:8px">${letters[pos]})</b>${shown}</button>`;
+          })
+          .join('');
+        let verdict = '';
+        if (picked !== undefined) {
+          const right = list[picked].correct;
+          const whys = cc.mysShuffled[st.id]
+            .map((opt, pos) => (opt.correct || !opt.why || opt._origIdx === picked ? '' : `<li style="margin:3px 0"><b>${letters[pos]})</b> ${ciCCEsc(opt.why)}</li>`))
+            .join('');
+          const good = list.find((o) => o.correct);
+          let msg;
+          if (right) msg = isC ? ciCCEsc(v.reveal || '') : 'Esse é o trecho que prova a conclusão. ' + ciCCEsc(good.why || '');
+          else msg = ciCCEsc(list[picked].why || '') + ' <b>' + (isC ? 'A conclusão certa era: ' : 'A prova era: ') + '</b>' + (isC ? ciCCEsc(good.text) : '“' + ciCCEsc(good.text) + '”') + (isC ? '. ' + ciCCEsc(v.reveal || '') : '');
+          const last = cc.mysIdx === steps.length - 1;
+          const head = isC ? (right ? '✓ Conclusão certa · +0,5' : '✗ Conclusão errada · 0') : right ? '✓ Prova encontrada · +0,5' : '✗ Pista falsa · 0';
+          const col = right ? 'var(--a1)' : 'var(--red)';
+          verdict = `<div style="margin-top:6px;padding:12px 14px;border-radius:8px;border-left:3px solid ${col};background:${right ? 'var(--green-dim)' : 'var(--red-dim)'}">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${col}">${head}</div>
+              <div style="font-size:13px;color:var(--ink2);line-height:1.55;margin:6px 0">${msg}</div>
+              ${whys ? `<div style="font-size:12px;color:var(--ink3);margin-top:6px"><b>Sobre as outras opções:</b></div><ul style="margin:4px 0 0 0;padding-left:18px;font-size:12px;color:var(--ink3);line-height:1.5">${whys}</ul>` : ''}
+            </div>
+            <div style="text-align:right;margin-top:10px"><button type="button" onclick="ciCCMysNext()" style="background:var(--b1);color:#fff;border:none;padding:10px 18px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-radius:8px;cursor:pointer">${last ? '📋 Ver dossiê' : isC ? 'Agora, a prova →' : 'Próxima investigação →'}</button></div>`;
+        }
+        // na etapa de prova, lembra a conclusão certa (a do jogador, se acertou)
+        let concl = '';
+        if (!isC) {
+          const cp = cc.mysPicks[st.slot + '.' + st.inv + '.c'];
+          const rightC = v.conclusions.find((o) => o.correct);
+          const ok = cp !== undefined && v.conclusions[cp].correct;
+          concl = `<div style="font-size:13px;color:var(--ink2);margin-bottom:10px;line-height:1.5"><b>${ok ? 'Sua conclusão' : 'A conclusão certa'}:</b> ${ciCCEsc(rightC.text)}</div>`;
+        }
+        return `<div>
+            <div style="display:flex;gap:3px;margin-bottom:10px">${pips}</div>
+            <div style="${lbl}">Caso ${st.slot + 1} de ${cc.mysDraw.length} · Investigação ${st.inv + 1} de ${c.investigations.length} · ${isC ? 'Conclusão' : 'Prova'}</div>
+            <div style="margin:8px 0">${ciCCMysTranscript(c, proofQuotes)}</div>
+            <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.45">${isC ? '🔎 ' + ciCCEsc(v.ask) : '🧾 ' + ciCCEsc(v.evidenceAsk || 'Qual trecho comprova sua conclusão?')}</div>
+            ${isC ? '' : `<div style="font-size:12px;color:var(--ink3);margin-bottom:6px">${ciCCEsc(v.ask)}</div>`}
+            ${concl}${opts}${verdict}
+          </div>`;
+      }
+
+      function ciCCMysPick(origIdx) {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((x) => x.id === cc.conceptId);
+        const scene = ciCCScene(concept, cc.phaseIdx);
+        const key = cc.conceptId + '-' + cc.phaseIdx;
+        if (cc.answered[key] !== undefined || !cc.mysDraw) return;
+        const st = ciCCMysSteps(cc.mysDraw, scene)[cc.mysIdx || 0];
+        if (!cc.mysPicks) cc.mysPicks = {};
+        if (cc.mysPicks[st.id] !== undefined) return;
+        cc.mysPicks[st.id] = origIdx;
+        renderCIContext();
+      }
+
+      function ciCCMysNext() {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((x) => x.id === cc.conceptId);
+        const scene = ciCCScene(concept, cc.phaseIdx);
+        const key = cc.conceptId + '-' + cc.phaseIdx;
+        if (cc.answered[key] !== undefined || !cc.mysDraw) return;
+        const steps = ciCCMysSteps(cc.mysDraw, scene);
+        const i = cc.mysIdx || 0;
+        if (cc.mysPicks[steps[i].id] === undefined) return;
+        if (i < steps.length - 1) {
+          cc.mysIdx = i + 1;
+          renderCIContext();
+          return;
+        }
+        let pts = 0;
+        let total = 0;
+        let proved = 0;
+        let guess = 0;
+        cc.mysDraw.forEach((ci, slot) => {
+          scene.cases[ci].investigations.forEach((v, j) => {
+            total++;
+            const c = v.conclusions[cc.mysPicks[slot + '.' + j + '.c']];
+            const e = v.evidence[cc.mysPicks[slot + '.' + j + '.e']];
+            if (c && c.correct) pts += 0.5;
+            if (e && e.correct) pts += 0.5;
+            if (c && c.correct && e && e.correct) proved++;
+            if (c && c.correct && !(e && e.correct)) guess++;
+          });
+        });
+        cc.answered[key] = { mystery: true, draw: cc.mysDraw.slice(), picks: Object.assign({}, cc.mysPicks), pts: pts, total: total, proved: proved, guess: guess, correct: pts / total >= (scene.passRate || 0.7) };
+        cc.mysDraw = null;
+        cc.mysPicks = {};
+        cc.mysIdx = 0;
+        cc.mysShuffled = null;
+        renderCIContext();
+      }
+
+      // Dossiê final: pontos, situação de cada investigação e o texto com as provas destacadas.
+      function ciCCMysteryReport(scene, answered) {
+        const draw = (answered && answered.draw) || [];
+        const picks = (answered && answered.picks) || {};
+        const total = (answered && answered.total) || 0;
+        const good = !!(answered && answered.correct);
+        const col = good ? 'var(--a1)' : 'var(--red)';
+        const pct = Math.round((scene.passRate || 0.7) * 100);
+        const cases = draw
+          .map((ci, slot) => {
+            const c = scene.cases[ci];
+            const quotes = [];
+            const rows = c.investigations
+              .map((v, j) => {
+                const cp = v.conclusions[picks[slot + '.' + j + '.c']];
+                const ep = v.evidence[picks[slot + '.' + j + '.e']];
+                const okC = !!(cp && cp.correct);
+                const okE = !!(ep && ep.correct);
+                quotes.push(v.evidence.find((e) => e.correct).text);
+                const st = okC && okE ? ['✓ Provado', 'var(--a1)'] : okC ? ['◐ Palpite certo, sem prova', 'var(--gold)'] : okE ? ['◑ Achou a prova, errou a conclusão', 'var(--gold)'] : ['✗ Não resolvido', 'var(--red)'];
+                return `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink2);line-height:1.5"><b style="color:${st[1] === 'var(--gold)' ? 'var(--ink)' : st[1]}">${st[0]}</b> · ${ciCCEsc(v.ask)}<br><span style="color:var(--ink3)">Conclusão: ${ciCCEsc(v.conclusions.find((o) => o.correct).text)} · Prova: “${ciCCEsc(v.evidence.find((o) => o.correct).text)}”</span></div>`;
+              })
+              .join('');
+            return `<details style="margin:6px 0;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px">
+                <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--ink2)">${CC_MYS_KIND[c.kind] || '📄'} ${ciCCEsc(c.title)}</summary>
+                <div style="margin-top:8px">${ciCCMysTranscript(c, quotes)}${rows}</div>
+              </details>`;
+          })
+          .join('');
+        return `<div style="margin-top:16px;border:1px solid ${col};border-radius:10px;overflow:hidden">
+            <div style="background:${col};color:#fff;padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${good ? '🕵️ Casos resolvidos!' : '🕵️ Faltaram provas'} · ${ciCCRpNum((answered && answered.pts) || 0)} de ${total} pontos</div>
+            <div style="padding:12px 14px;background:var(--surface)">
+              <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">${good ? 'Você tirou conclusões e soube apontar onde estava a prova.' : 'A meta é ' + pct + '% dos pontos. Conclusão vale 0,5 e prova vale 0,5: ' + (answered && answered.guess ? 'em ' + answered.guess + ' investigação(ões) você acertou sem achar a prova. ' : '') + 'Abra os casos abaixo para ver as provas destacadas.'}</div>
+              <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">Provas completas: <b>${(answered && answered.proved) || 0}</b> de ${total}</div>
+              ${cases}
+            </div>
+          </div>`;
+      }
+
+      // ── TIPO 'rephrase' (Fase "Mesma ideia") ──────────────────────────
+      // A pessoa recebe uma ideia (originalMeaning) e uma frase de partida
+      // (originalSentence) e escolhe a alternativa que PRESERVA a intenção.
+      // São 5 modalidades (scene.modes): reformule, corrija, intrusa, duas, contexto.
+      // scene.rounds é a biblioteca: vários desafios por modalidade; a cada jogada o jogo
+      // sorteia UM de cada modalidade (cc.rpDraw guarda os índices sorteados).
+      // Cada desafio traz: originalMeaning, originalSentence, acceptedAnswers (reformulações
+      // naturais aceitas) e opções com nível: fit 'E' = equivalência exata (1 ponto),
+      // fit 'P' = aproximada: parecida, mas muda alguma nuance (0,5 ponto), '' = muda a ideia (0).
+      // Resposta final: cc.answered[key] = { rephrase:true, draw, picks, pts, total, exact, correct }.
+      function ciCCRpNum(n) {
+        return String(n).replace('.', ',');
+      }
+      function ciCCRpPts(opt) {
+        return opt && opt.fit === 'E' ? 1 : opt && opt.fit === 'P' ? 0.5 : 0;
+      }
+      function ciCCRpTag(opt, mode) {
+        if (mode === 'intrusa') return opt.fit === 'E' ? ['✓ Era a intrusa', 'var(--a1)'] : ['= Mesma ideia', 'var(--ink3)'];
+        if (opt.fit === 'E') return ['✓ Exata', 'var(--a1)'];
+        if (opt.fit === 'P') return ['≈ Aproximada', 'var(--gold)'];
+        return ['✗ Muda a ideia', 'var(--red)'];
+      }
+      function ciCCRenderRephrase(scene, key, answered) {
+        const cc = ciGameState.cc;
+        if (answered !== undefined) {
+          return `<div style="padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--ink2)">🔁 Fase concluída. Veja o resultado abaixo.</div>`;
+        }
+        if (!cc.rpDraw) {
+          cc.rpDraw = Object.keys(scene.modes)
+            .map((m) => {
+              const idxs = [];
+              scene.rounds.forEach((r, i) => { if (r.mode === m) idxs.push(i); });
+              return idxs.length ? idxs[Math.floor(Math.random() * idxs.length)] : -1;
+            })
+            .filter((i) => i >= 0);
+        }
+        if (!cc.rpPicks) cc.rpPicks = [];
+        if (!cc.rpIdx) cc.rpIdx = 0;
+        if (!cc.rpShuffled) cc.rpShuffled = {};
+        const i = cc.rpIdx;
+        const total = cc.rpDraw.length;
+        const r = scene.rounds[cc.rpDraw[i]];
+        const mode = scene.modes[r.mode];
+        if (!cc.rpShuffled[i]) cc.rpShuffled[i] = shuffleArr(r.options.map((o, k) => ({ ...o, _origIdx: k })));
+        const picked = cc.rpPicks[i];
+        const pips = cc.rpDraw
+          .map((ri, k) => {
+            const p = cc.rpPicks[k];
+            const o = p !== undefined ? scene.rounds[ri].options[p] : null;
+            const col = o ? (o.fit === 'E' ? 'var(--a1)' : o.fit === 'P' ? 'var(--gold)' : 'var(--red)') : k === i ? 'var(--b1)' : 'var(--border)';
+            return `<div style="flex:1;height:5px;border-radius:3px;background:${col}"></div>`;
+          })
+          .join('');
+        const lbl = "font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)";
+        const letters = 'ABCD';
+        const opts = cc.rpShuffled[i]
+          .map((opt, pos) => {
+            let style = "width:100%;text-align:left;padding:11px 13px;min-height:44px;font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:'Barlow',sans-serif;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;display:block;line-height:1.4;";
+            let tag = '';
+            if (picked !== undefined) {
+              style += 'cursor:default;';
+              const t = ciCCRpTag(opt, r.mode);
+              if (opt.fit === 'E') style += 'background:var(--green-dim);border-color:var(--a1);color:var(--a1);font-weight:700;';
+              else if (opt.fit === 'P') style += 'background:var(--gold-dim);border-color:var(--gold);color:var(--ink);';
+              else if (opt._origIdx === picked) style += 'background:var(--red-dim);border-color:var(--red);color:var(--red);';
+              else style += 'opacity:0.55;';
+              tag = ` <span style="float:right;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.5px;color:${t[1]}">${t[0]}${opt._origIdx === picked ? ' · sua escolha' : ''}</span>`;
+            }
+            const click = picked === undefined ? `ciCCRpPick(${opt._origIdx})` : '';
+            return `<button type="button" onclick="${click}" style="${style}"><b style="margin-right:8px">${letters[pos]})</b>${ciCCEsc(opt.text)}${tag}</button>`;
+          })
+          .join('');
+        let verdict = '';
+        if (picked !== undefined) {
+          const po = r.options[picked];
+          const exact = r.options.find((o) => o.fit === 'E');
+          const col = po.fit === 'E' ? 'var(--a1)' : po.fit === 'P' ? 'var(--gold)' : 'var(--red)';
+          const bg = po.fit === 'E' ? 'var(--green-dim)' : po.fit === 'P' ? 'var(--gold-dim)' : 'var(--red-dim)';
+          const head = r.mode === 'intrusa' ? (po.fit === 'E' ? '✓ Você achou a intrusa' : '✗ Esta não era a intrusa') : po.fit === 'E' ? '✓ Equivalência exata' : po.fit === 'P' ? '≈ Aproximada: próxima, mas não idêntica' : '✗ A ideia mudou';
+          const whys = cc.rpShuffled[i]
+            .map((opt, pos) => (opt.fit === 'E' || !opt.why || opt._origIdx === picked ? '' : `<li style="margin:3px 0"><b>${letters[pos]})</b> ${ciCCEsc(opt.why)}</li>`))
+            .join('');
+          const accepted = (r.acceptedAnswers || []).map((s) => `<span style="display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border:1px solid var(--a1);border-radius:10px;font-size:12px;color:var(--ink)">${ciCCEsc(s)}</span>`).join('');
+          const last = i === total - 1;
+          verdict = `<div style="margin-top:6px;padding:12px 14px;border-radius:8px;border-left:3px solid ${col};background:${bg}">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${col === 'var(--gold)' ? 'var(--ink)' : col}">${head} · ${ciCCRpNum(ciCCRpPts(po))} ponto${ciCCRpPts(po) === 1 ? '' : 's'}</div>
+              <div style="font-size:13px;color:var(--ink2);line-height:1.55;margin:6px 0">${po.fit === 'E' ? ciCCEsc(r.note || '') : ciCCEsc(po.why || '') + ' <b>' + (r.mode === 'intrusa' ? 'A intrusa era: ' : 'A exata era: ') + '</b>' + ciCCEsc(exact.text) + ' ' + ciCCEsc(r.note || '')}</div>
+              ${whys ? `<div style="font-size:12px;color:var(--ink3);margin-top:6px"><b>Sobre as outras opções:</b></div><ul style="margin:4px 0 0 0;padding-left:18px;font-size:12px;color:var(--ink3);line-height:1.5">${whys}</ul>` : ''}
+              ${accepted ? `<div style="font-size:12px;color:var(--ink3);margin-top:8px"><b>Também funcionam:</b><br>${accepted}</div>` : ''}
+              <div style="font-size:11px;color:var(--ink3);margin-top:8px"><b>Habilidade trabalhada:</b> ${ciCCEsc(r.skill || mode.goal)}</div>
+            </div>
+            <div style="text-align:right;margin-top:10px"><button type="button" onclick="ciCCRpNext()" style="background:var(--b1);color:#fff;border:none;padding:10px 18px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-radius:8px;cursor:pointer">${last ? '📋 Ver resultado' : 'Próximo desafio →'}</button></div>`;
+        }
+        return `<div>
+            <div style="display:flex;gap:3px;margin-bottom:10px">${pips}</div>
+            <div style="${lbl}">Desafio ${i + 1} de ${total}</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--ink);margin:2px 0 8px">${mode.icon} ${ciCCEsc(mode.title)}</div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--b1);border-radius:8px;padding:10px 14px;margin-bottom:12px">
+              <div style="${lbl}">Ideia a preservar</div>
+              <div style="font-size:14px;color:var(--ink);margin:2px 0 6px;line-height:1.45">${ciCCEsc(r.originalMeaning)}</div>
+              ${r.context ? `<div style="font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:6px;line-height:1.5">${ciCCEsc(r.context)}</div>` : ''}
+              ${r.originalSentence ? `<div style="font-family:'Libre Caslon Text','Playfair Display',serif;font-size:16px;color:var(--ink);line-height:1.5">“${ciCCEsc(r.originalSentence)}”</div>` : ''}
+            </div>
+            <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.45">${ciCCEsc(mode.prompt)}</div>
+            ${opts}${verdict}
+          </div>`;
+      }
+
+      function ciCCRpPick(origIdx) {
+        const cc = ciGameState.cc;
+        const key = cc.conceptId + '-' + cc.phaseIdx;
+        if (cc.answered[key] !== undefined) return;
+        if (!cc.rpPicks) cc.rpPicks = [];
+        if (cc.rpPicks[cc.rpIdx || 0] !== undefined) return;
+        cc.rpPicks[cc.rpIdx || 0] = origIdx;
+        renderCIContext();
+      }
+
+      function ciCCRpNext() {
+        const cc = ciGameState.cc;
+        const concept = CC_CONCEPTS.find((x) => x.id === cc.conceptId);
+        const scene = ciCCScene(concept, cc.phaseIdx);
+        const key = cc.conceptId + '-' + cc.phaseIdx;
+        const i = cc.rpIdx || 0;
+        if (cc.answered[key] !== undefined || !cc.rpPicks || cc.rpPicks[i] === undefined) return;
+        if (i < cc.rpDraw.length - 1) {
+          cc.rpIdx = i + 1;
+          renderCIContext();
+          return;
+        }
+        const total = cc.rpDraw.length;
+        let pts = 0;
+        let exact = 0;
+        cc.rpDraw.forEach((ri, k) => {
+          const o = scene.rounds[ri].options[cc.rpPicks[k]];
+          pts += ciCCRpPts(o);
+          if (o && o.fit === 'E') exact++;
+        });
+        cc.answered[key] = { rephrase: true, draw: cc.rpDraw.slice(), picks: cc.rpPicks.slice(), pts: pts, total: total, exact: exact, correct: pts / total >= (scene.passRate || 0.7) };
+        cc.rpDraw = null;
+        cc.rpPicks = [];
+        cc.rpIdx = 0;
+        cc.rpShuffled = null;
+        renderCIContext();
+      }
+
+      // Resultado final: pontos, quadro por modalidade e revisão de cada desafio.
+      function ciCCRephraseReport(scene, answered) {
+        const draw = (answered && answered.draw) || [];
+        const picks = (answered && answered.picks) || [];
+        const total = (answered && answered.total) || draw.length;
+        const good = !!(answered && answered.correct);
+        const col = good ? 'var(--a1)' : 'var(--red)';
+        const pct = Math.round((scene.passRate || 0.7) * 100);
+        const rows = draw
+          .map((ri, k) => {
+            const r = scene.rounds[ri];
+            const o = r.options[picks[k]] || { text: '—', fit: '', why: '' };
+            const t = ciCCRpTag(o, r.mode);
+            const exact = r.options.find((x) => x.fit === 'E');
+            return `<details style="margin:6px 0;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--ink2)">
+                <summary style="cursor:pointer;font-weight:700"><span style="color:${t[1] === 'var(--gold)' ? 'var(--ink)' : t[1]}">${t[0]}</span> · ${scene.modes[r.mode].icon} ${ciCCEsc(scene.modes[r.mode].title)}</summary>
+                <div style="margin-top:6px;line-height:1.55"><div><b>Ideia:</b> ${ciCCEsc(r.originalMeaning)}</div>${o.fit === 'E' ? '' : `<div><b>Sua resposta:</b> ${ciCCEsc(o.text)}</div><div style="color:${o.fit === 'P' ? 'var(--ink3)' : 'var(--red)'}">${ciCCEsc(o.why || '')}</div>`}<div><b>${r.mode === 'intrusa' ? 'A intrusa' : 'A exata'}:</b> ${ciCCEsc(exact.text)}</div><div style="margin-top:4px">${ciCCEsc(r.note || '')}</div></div>
+              </details>`;
+          })
+          .join('');
+        return `<div style="margin-top:16px;border:1px solid ${col};border-radius:10px;overflow:hidden">
+            <div style="background:${col};color:#fff;padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase">${good ? '🔁 Ideia preservada!' : '🔁 Quase: revise as nuances'} · ${ciCCRpNum((answered && answered.pts) || 0)} de ${total} pontos</div>
+            <div style="padding:12px 14px;background:var(--surface)">
+              <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">${good ? 'Você manteve a intenção das frases e percebeu quando uma opção só se aproxima.' : 'A meta é ' + pct + '% dos pontos. Equivalência exata vale 1 ponto; aproximada vale 0,5. Revise os desafios abaixo e tente de novo depois.'}</div>
+              <div style="margin-top:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink3)">Revisar desafios</div>
+              ${rows}
+            </div>
+          </div>`;
       }
 
       // ── TIPO 'sentence' (Fase "Construa a frase") ─────────────────────
@@ -4144,13 +4803,56 @@
           const pct = Math.round((scene.passRate || 0.8) * 100);
           d.ok = !!(answered && answered.correct);
           d.rightHtml = 'Meta: ' + pct + '% de acertos';
-          d.mineHtml = 'Você acertou ' + ((answered && answered.hits) || 0) + ' de ' + scene.challenges.length;
+          d.mineHtml = 'Você acertou ' + ((answered && answered.hits) || 0) + ' de ' + ciCCDtList(scene, answered).length;
           d.traps = [];
           if (d.ok) return d;
-          const missed = scene.challenges.filter((c, k) => !(c.options[picks[k]] && c.options[picks[k]].correct));
+          const missed = ciCCDtList(scene, answered).filter((c, k) => !(c.options[picks[k]] && c.options[picks[k]].correct));
           d.kind = 'sentido';
           d.delta = d.mineHtml + '; a meta era ' + pct + '%.';
           d.why = 'Revise: ' + missed.map((c) => '“' + ciCCEsc(c.title) + '”').join(', ');
+          return d;
+        }
+        if (scene.type === 'situation') {
+          const pctS = Math.round((scene.passRate || 0.75) * 100);
+          d.ok = !!(answered && answered.correct);
+          d.rightHtml = 'Meta: ' + pctS + '% das lacunas';
+          d.mineHtml = 'Você acertou ' + ((answered && answered.pts) || 0) + ' de ' + ((answered && answered.total) || 0) + ' lacunas';
+          d.traps = [];
+          if (d.ok) return d;
+          d.kind = 'sentido';
+          d.delta = d.mineHtml + '; a meta era ' + pctS + '%.';
+          d.why = 'Cada situação pede uma ideia: expectativa do que vem, reação que escapa, hábito que acabou ou desfecho. Antes de escolher, descubra qual delas a cena mostra.';
+          return d;
+        }
+        if (scene.type === 'mystery') {
+          const pctM = Math.round((scene.passRate || 0.7) * 100);
+          d.ok = !!(answered && answered.correct);
+          d.rightHtml = 'Meta: ' + pctM + '% dos pontos';
+          d.mineHtml = 'Você somou ' + ciCCRpNum((answered && answered.pts) || 0) + ' de ' + ((answered && answered.total) || 0) + ' pontos';
+          d.traps = [];
+          if (d.ok) return d;
+          const intu = (answered && answered.guess) || 0;
+          d.kind = 'parcial';
+          d.delta = d.mineHtml + '; a meta era ' + pctM + '%.' + (intu ? ' Em ' + intu + (intu === 1 ? ' investigação' : ' investigações') + ' você acertou a conclusão sem achar a prova.' : '');
+          d.why = 'Conclusão sem prova vale só metade. Releia o texto e aponte o trecho que diz a coisa com todas as letras.';
+          return d;
+        }
+        if (scene.type === 'rephrase') {
+          const pctR = Math.round((scene.passRate || 0.7) * 100);
+          const drawR = (answered && answered.draw) || [];
+          const picksR = (answered && answered.picks) || [];
+          d.ok = !!(answered && answered.correct);
+          d.rightHtml = 'Meta: ' + pctR + '% dos pontos';
+          d.mineHtml = 'Você somou ' + ciCCRpNum((answered && answered.pts) || 0) + ' de ' + ((answered && answered.total) || drawR.length) + ' pontos';
+          d.traps = [];
+          if (d.ok) return d;
+          const missedR = drawR.filter((ri, k) => {
+            const o = scene.rounds[ri].options[picksR[k]];
+            return !(o && o.fit === 'E');
+          });
+          d.kind = 'sentido';
+          d.delta = d.mineHtml + '; a meta era ' + pctR + '%.';
+          d.why = 'Revise: ' + missedR.map((ri) => '“' + ciCCEsc(scene.modes[scene.rounds[ri].mode].title) + '”').join(', ');
           return d;
         }
         if (scene.type === 'sentence') {
@@ -4240,6 +4942,9 @@
       }
 
       function ciCCRenderFeedback(scene, key, answered, isLast) {
+        if (scene.type === 'situation') return ciCCSituationReport(scene, answered);
+        if (scene.type === 'mystery') return ciCCMysteryReport(scene, answered);
+        if (scene.type === 'rephrase') return ciCCRephraseReport(scene, answered);
         // Fase "Construa a frase": feedback padrão + painel de explicação peça a peça
         if (scene.type === 'sentence' && !arguments[4]) {
           return ciCCRenderFeedback(scene, key, answered, isLast, true) + ciCCSentenceExplain(scene);
