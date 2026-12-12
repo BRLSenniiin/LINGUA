@@ -1,35 +1,3 @@
-      // ═══════════════════════════════════
-      // MISSING MEANING — SAVE KEY & LOAD
-      // ═══════════════════════════════════
-      const MM_STORE_KEY = 'lingua-mm-v2';
-
-      function mmLoadData() {
-        try {
-          return JSON.parse(localStorage.getItem(MM_STORE_KEY)) || {};
-        } catch (e) {
-          return {};
-        }
-      }
-      function mmSaveData(d) {
-        localStorage.setItem(MM_STORE_KEY, JSON.stringify(d));
-      }
-
-      // mmData structure:
-      // { currentSeason, currentLevel, totalAnswered, totalCorrect,
-      //   mastery: { wordId: { correct, wrong, confidence: [] } },
-      //   discovered: { word: count },
-      //   seasonProgress: { s1: { levelsCompleted, totalAnswered, totalCorrect } }
-      // }
-      let mmData = mmLoadData();
-      if (!mmData.currentSeason) mmData.currentSeason = 's1';
-      if (!mmData.currentLevel) mmData.currentLevel = 1;
-      if (!mmData.totalAnswered) mmData.totalAnswered = 0;
-      if (!mmData.totalCorrect) mmData.totalCorrect = 0;
-      if (!mmData.mastery) mmData.mastery = {};
-      if (!mmData.discovered) mmData.discovered = {};
-      if (!mmData.seasonProgress) mmData.seasonProgress = {};
-      mmSaveData(mmData);
-
       // ── CI minigame state ──
       let ciGameState = {
         gameTab: null, // null = mostra a lista de minigames (hub); só é setado ao clicar num card
@@ -52,17 +20,6 @@
           timeLeft: 0,
           timerId: null,
         },
-        mmView: 'home', // 'home' | 'session' | 'calibration' | 'levelComplete' | 'seasonComplete' | 'expansion'
-        mmSessionItems: [], // items for this session (5 at a time)
-        mmSessionIdx: 0,
-        mmSessionAnswers: {}, // idx -> optionIdx chosen
-        mmSessionShuffled: {}, // idx -> shuffled options array
-        mmConfidence: {}, // idx -> 'guess'|'maybe'|'sure'
-        mmConfidenceAsked: {}, // idx -> bool (shown confidence prompt)
-        mmCalibrationShown: {}, // idx -> bool (calibration panel already completed)
-        mmPendingExpansion: null, // word key to show expansion for
-        mmExpansionStep: 0,
-
         stSetIdx: null,
         stPhase: 0,
         stAnswer: null,

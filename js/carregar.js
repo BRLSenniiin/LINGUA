@@ -25,6 +25,8 @@ const ARQUIVOS_DO_SITE = [
   'js/output-practice.js',
   'dados/missing-meaning-dados.js',
   'js/missing-meaning.js',
+  'dados/missing-meaning-jogo01-dados.js',
+  'js/missing-meaning-jogo01.js',
   'js/word-branches.js',
   'js/minijogos-musicas.js',
   'dados/obras-scenes.js',
