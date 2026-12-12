@@ -9,7 +9,7 @@
 // existe: acrescente uma linha no pool dela. Cada objeto tem:
 //   en    = a palavra em inglês (aparece em maiúsculas na tela)
 //   emoji = a imagem (um emoji que represente UM objeto só, sem ambiguidade)
-//   pt    = a tradução, que só aparece no resultado final
+//   pt    = a tradução EXATA do objeto da imagem; aparece embaixo do nome em inglês quando o jogador acerta e no resultado final
 // Cada partida sorteia 10 objetos do pool. O pool precisa ter 10 ou mais.
 // ═══════════════════════════════════════════════════════════════════
 
@@ -25,7 +25,7 @@ const MMJ_FASES = [
       { en: 'phone', emoji: '📱', pt: 'celular' },
       { en: 'key', emoji: '🔑', pt: 'chave' },
       { en: 'clock', emoji: '🕒', pt: 'relógio de parede' },
-      { en: 'bag', emoji: '🎒', pt: 'mochila' },
+      { en: 'backpack', emoji: '🎒', pt: 'mochila' },
       { en: 'cup', emoji: '☕', pt: 'xícara' },
       { en: 'bulb', emoji: '💡', pt: 'lâmpada' },
       { en: 'pencil', emoji: '✏️', pt: 'lápis' },
@@ -33,13 +33,13 @@ const MMJ_FASES = [
       { en: 'umbrella', emoji: '☂️', pt: 'guarda-chuva' },
       { en: 'scissors', emoji: '✂️', pt: 'tesoura' },
       { en: 'glasses', emoji: '👓', pt: 'óculos' },
-      { en: 'shoe', emoji: '👟', pt: 'tênis' },
+      { en: 'sneaker', emoji: '👟', pt: 'tênis' },
       { en: 'watch', emoji: '⌚', pt: 'relógio de pulso' },
       { en: 'bed', emoji: '🛏️', pt: 'cama' },
       { en: 'door', emoji: '🚪', pt: 'porta' },
       { en: 'window', emoji: '🪟', pt: 'janela' },
       { en: 'ball', emoji: '⚽', pt: 'bola' },
-      { en: 'guitar', emoji: '🎸', pt: 'violão / guitarra' },
+      { en: 'guitar', emoji: '🎸', pt: 'guitarra' },
       { en: 'envelope', emoji: '✉️', pt: 'envelope' },
       { en: 'bell', emoji: '🔔', pt: 'sino' },
       { en: 'candle', emoji: '🕯️', pt: 'vela' },

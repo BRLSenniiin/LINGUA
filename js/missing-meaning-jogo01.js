@@ -44,6 +44,11 @@ function mmjEmbaralhar(lista) {
   return a;
 }
 
+// Primeira letra maiúscula (Chair / Cadeira), sem mexer no resto.
+function mmjCap(t) {
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 function mmjFase() {
   return MMJ_FASES[0];
 }
@@ -231,6 +236,9 @@ function mmjCabecalho() {
   const fase = mmjFase();
   return `
     <div class="mmj-topo">
+      <span class="mmj-deco d1" aria-hidden="true" data-sem-icone>🔍</span>
+      <span class="mmj-deco d2" aria-hidden="true" data-sem-icone>✨</span>
+      <span class="mmj-deco d3" aria-hidden="true" data-sem-icone>🧩</span>
       <div class="mmj-kicker">Missing Meaning — Jogo 01</div>
       <div class="mmj-titulo">Encontre o significado</div>
       <div class="mmj-sub"><span class="mmj-fase">Fase ${String(fase.numero).padStart(2, '0')} · ${fase.titulo}</span><span class="mmj-pares">${fase.pares} associações por partida</span></div>
@@ -263,7 +271,7 @@ function mmjHtmlImagem(posicao, id) {
       onclick="mmjToqueImagem(${id})" ondragover="event.preventDefault()" ondrop="mmjSoltar(event, ${id})">
       <span class="mmj-emoji" data-sem-icone>${p.emoji}</span>
       ${n !== null && !travada ? mmjSelo(n) : ''}
-      ${travada ? `<span class="mmj-legenda">${p.en}</span>` : ''}
+      ${travada ? `<span class="mmj-legenda"><span class="mmj-leg-en">${mmjCap(p.en)}</span><span class="mmj-leg-pt">${mmjCap(p.pt)}</span></span><span class="mmj-check" aria-hidden="true">✓</span>` : ''}
     </button>`;
 }
 
@@ -311,7 +319,9 @@ function mmjTelaPartida() {
       ${mmj.aviso ? `<div class="mmj-aviso">${mmj.aviso}</div>` : ''}
     </div>
     <div class="mmj-barra">
-      <div class="mmj-contagem"><strong>${feitas}</strong> de ${total} associações realizadas ${rodadaTxt}</div>
+      <div class="mmj-contagem"><strong>${feitas}</strong> de ${total} associações realizadas ${rodadaTxt}
+        <div class="mmj-progresso" aria-hidden="true">${mmj.pares.map((p, k) => `<i class="${k < Object.keys(mmj.travadas).length ? 'ok' : k < feitas ? 'on' : ''}"></i>`).join('')}</div>
+      </div>
       <div class="mmj-botoes">
         <button type="button" class="mmj-btn" onclick="mmjReiniciar()">Reiniciar</button>
         <button type="button" class="mmj-btn prim" onclick="mmjFinalizar()" ${prontoParaConferir ? '' : 'disabled'}>Finalizar partida</button>
@@ -342,9 +352,16 @@ function mmjTelaResultado() {
       </div>`
     )
     .join('');
+  const confete = acertos >= 5
+    ? '<div class="mmj-confete" aria-hidden="true" data-sem-icone>' +
+      Array.from({ length: 16 }, (_, k) => `<span style="left:${(k * 6.4 + Math.random() * 4).toFixed(1)}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s">${['🎉', '⭐', '✨', '🎊'][k % 4]}</span>`).join('') +
+      '</div>'
+    : '';
   return `
     ${mmjCabecalho()}
     <div class="mmj-res">
+      ${confete}
+      <div class="mmj-res-trofeu" aria-hidden="true" data-sem-icone>${acertos === total ? '🏆' : acertos >= 5 ? '🎯' : '💪'}</div>
       <div class="mmj-res-kicker">Partida concluída</div>
       <div class="mmj-res-nota"><strong>${acertos}</strong> de ${total} de primeira</div>
       <div class="mmj-res-msg">${msg}</div>
