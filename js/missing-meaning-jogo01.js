@@ -369,7 +369,8 @@ function mmjTelaResultado() {
       <div class="mmj-res-lista">${linhas}</div>
       <div class="mmj-botoes">
         <button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button>
-        <button type="button" class="mmj-btn prim" onclick="mmjReiniciar()">Jogar outra partida</button>
+        <button type="button" class="mmj-btn" onclick="mmjReiniciar()">Jogar outra partida</button>
+        <button type="button" class="mmj-btn prim" onclick="mmjAvancarFase(2)">Avançar para a Fase 02 →</button>
       </div>
     </div>`;
 }
@@ -384,6 +385,14 @@ function mmjTrocarFase(n) {
   if (n === 4 && typeof mmj4Corpo !== 'function') return;
   mmjFaseAtual = n;
   renderCIMissingMeaning();
+}
+
+// Avanço automático entre fases: a tela de resultado de cada fase oferece a próxima (as abas de escolha foram removidas).
+function mmjAvancarFase(n) {
+  if (n === 2 && typeof mmj2NovaPartida === 'function') mmj2NovaPartida();
+  if (n === 3 && typeof mmj3NovaPartida === 'function') mmj3NovaPartida();
+  if (n === 4 && typeof mmj4 !== 'undefined' && mmj4) mmj4.view = 'menu';
+  mmjTrocarFase(n);
 }
 
 function mmjAbasFase() {
@@ -408,5 +417,5 @@ function renderCIMissingMeaning() {
     if (!mmj) mmjNovaPartida();
     corpo = mmj.fim ? mmjTelaResultado() : mmjTelaPartida();
   }
-  container.innerHTML = `<div class="mmj">${mmjAbasFase()}${corpo}</div>`;
+  container.innerHTML = `<div class="mmj">${corpo}</div>`;
 }

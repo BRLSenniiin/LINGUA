@@ -536,7 +536,8 @@ function mmj3TelaResultado() {
       <div class="mmj-res-lista mmj3-res-frases">${frases}</div>
       <div class="mmj-botoes">
         <button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button>
-        <button type="button" class="mmj-btn prim" onclick="mmj3Reiniciar()">Jogar outra cena</button>
+        <button type="button" class="mmj-btn" onclick="mmj3Reiniciar()">Jogar outra cena</button>
+        <button type="button" class="mmj-btn prim" onclick="mmjAvancarFase(4)">Avançar para a Fase 04 →</button>
       </div>
     </div>`;
 }

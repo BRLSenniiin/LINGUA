@@ -343,7 +343,8 @@ function mmj2TelaResultado() {
       <div class="mmj-res-lista">${linhas}</div>
       <div class="mmj-botoes">
         <button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button>
-        <button type="button" class="mmj-btn prim" onclick="mmj2Reiniciar()">Jogar outra partida</button>
+        <button type="button" class="mmj-btn" onclick="mmj2Reiniciar()">Jogar outra partida</button>
+        <button type="button" class="mmj-btn prim" onclick="mmjAvancarFase(3)">Avançar para a Fase 03 →</button>
       </div>
     </div>`;
 }
