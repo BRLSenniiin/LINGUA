@@ -58,6 +58,10 @@ const MMJ_FASES = [
       { en: 'balloon', emoji: '🎈', pt: 'balão' },
       { en: 'gift', emoji: '🎁', pt: 'presente' },
       { en: 'flag', emoji: '🚩', pt: 'bandeira' },
+      // Objetos usados nas frases da Fase 02 (alimentos e bebidas):
+      { en: 'plate', emoji: '🍽️', pt: 'prato' },
+      { en: 'glass', emoji: '🥃', pt: 'copo' },
+      { en: 'bowl', emoji: '🥣', pt: 'tigela' },
     ],
   },
 ];

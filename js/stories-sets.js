@@ -2778,12 +2778,13 @@
           );
         }).join('');
         el.innerHTML = `
-                <div style="margin-bottom:16px">
-                  <div style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:1px;color:var(--ink);margin-bottom:3px">💬 Context Choice</div>
-                  <div style="font-size:13px;color:var(--ink3);line-height:1.7;max-width:600px">Aprenda expressões pelo contexto, não pela tradução. Em cada fase você lê uma situação real (e-mail, chat, pensamento, linha do tempo) e escolhe ou monta a frase que um nativo usaria. Quando erra, o jogo mostra qual foi o erro e por quê. Cada expressão é uma trilha de fases que vai do reconhecimento até a resposta rápida, cronometrada, e termina numa revisão de tudo o que você viu.</div>
+                <div class="cc-hero">
+                  <span class="cc-hero-deco d1" aria-hidden="true" data-sem-icone>💬</span><span class="cc-hero-deco d2" aria-hidden="true" data-sem-icone>✨</span><span class="cc-hero-deco d3" aria-hidden="true" data-sem-icone>🧠</span>
+                  <div class="cc-hero-titulo">Context Choice</div>
+                  <div class="cc-hero-txt">Aprenda expressões pelo contexto, não pela tradução. Em cada fase você lê uma situação real (e-mail, chat, pensamento, linha do tempo) e escolhe ou monta a frase que um nativo usaria. Quando erra, o jogo mostra qual foi o erro e por quê. Cada expressão é uma trilha de fases que vai do reconhecimento até a resposta rápida, cronometrada, e termina numa revisão de tudo o que você viu.</div>
                 </div>
-                <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--b1);padding:10px 15px;margin-bottom:12px;font-size:13px;color:var(--ink2);line-height:1.8"><strong>Regra fundamental:</strong> você nunca é testado em algo que ainda não viu. Cada fase só usa o que as anteriores já apresentaram: primeiro você reconhece o sentido, depois monta a estrutura, em seguida aplica em situações reais e só no fim produz a resposta sozinho, contra o relógio. Nada de adivinhar.</div>
-                <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--a1);padding:10px 15px;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.8"><strong>Nunca é a mesma pergunta:</strong> cada fase tem várias versões, com outras situações, frases e armadilhas. Você responde apenas uma versão por fase e segue em frente, sem ficar preso esperando as outras. O jogo sorteia qual aparece a cada jogada, então as demais surgem quando você repete a trilha, o que treina a expressão de verdade em vez de decorar a resposta.</div>
+                <div class="cc-regra" style="--cc:var(--b1)"><span class="cc-regra-ico" aria-hidden="true" data-sem-icone>📌</span><div class="cc-regra-txt"><strong>Regra fundamental:</strong> você nunca é testado em algo que ainda não viu. Cada fase só usa o que as anteriores já apresentaram: primeiro você reconhece o sentido, depois monta a estrutura, em seguida aplica em situações reais e só no fim produz a resposta sozinho, contra o relógio. Nada de adivinhar.</div></div>
+                <div class="cc-regra" style="--cc:var(--a1);margin-bottom:20px"><span class="cc-regra-ico" aria-hidden="true" data-sem-icone>🎲</span><div class="cc-regra-txt"><strong>Nunca é a mesma pergunta:</strong> cada fase tem várias versões, com outras situações, frases e armadilhas. Você responde apenas uma versão por fase e segue em frente, sem ficar preso esperando as outras. O jogo sorteia qual aparece a cada jogada, então as demais surgem quando você repete a trilha, o que treina a expressão de verdade em vez de decorar a resposta.</div></div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">${cards}</div>`;
       }
 
@@ -3024,8 +3025,14 @@
               ${r.formula ? `<div class="cc-resumo-rev"><em>Revisar:</em> ${r.formula}</div>` : ''}
               <button class="cc-resumo-btn" onclick="ciCCGoPhase(${r.idx})">Rever esta fase</button>
             </div>`).join('');
+        const festa = pct >= 75
+          ? '<div class="cc-confete" aria-hidden="true" data-sem-icone>' + Array.from({ length: 18 }, (_, k) => '<span style="left:' + (k * 5.5 + Math.random() * 3).toFixed(1) + '%;animation-delay:' + (Math.random() * 1.2).toFixed(2) + 's">' + ['🎉', '⭐', '✨', '🎊'][k % 4] + '</span>').join('') + '</div>'
+          : '';
+        const trofeu = miss.length === 0 ? '🏆' : pct >= 75 ? '🎯' : '💪';
         el.innerHTML = `<div class="cc-resumo">
             <div class="cc-resumo-topo">
+              ${festa}
+              <div class="cc-resumo-trofeu" aria-hidden="true" data-sem-icone>${trofeu}</div>
               <div class="cc-resumo-pct">${hit}/${rows.length}</div>
               <div class="cc-resumo-sub">${concept.name || concept.id} · ${pct}% de acerto</div>
               <div class="cc-resumo-msg">${msg}</div>
@@ -3081,7 +3088,7 @@
           .map((_, i) => {
             const d = cc.answered[cc.conceptId + '-' + i] !== undefined;
             const cur = i === cc.phaseIdx;
-            return `<div style="flex:1;height:3px;border-radius:2px;background:${cur ? color : d ? 'var(--a1)' : 'var(--border)'};transition:background 0.3s"></div>`;
+            return `<i class="cc-pip${cur ? ' cur' : d ? ' done' : ''}"></i>`;
           })
           .join('');
 
@@ -3194,15 +3201,16 @@
 
         const feedbackHtml = isAnswered ? ciCCRenderFeedback(scene, key, answered, isLast) : '';
 
-        el.innerHTML = `<div>
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
-                  <button onclick="ciCCExit()" style="background:transparent;border:1px solid var(--border);color:var(--ink3);padding:6px 13px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer" onmouseover="this.style.color='var(--ink)';this.style.borderColor='var(--ink)'" onmouseout="this.style.color='var(--ink3)';this.style.borderColor='var(--border)'">← Conceitos</button>
-                  <div style="flex:1"><div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--ink)">${concept.icon} ${concept.name}</div><div style="font-size:11px;color:var(--ink4);margin-top:1px">chunk: <strong style="color:var(--b1)">${concept.chunk}</strong></div></div>
-                  <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--ink4)">${cc.phaseIdx + 1} / ${total}</div>
+        el.innerHTML = `<div class="cc-fase" style="--cc:${ciCCAccent(concept.id)}">
+                <div class="cc-head">
+                  <button class="cc-back" onclick="ciCCExit()">← Conceitos</button>
+                  <div class="cc-head-art" aria-hidden="true">${ciCCArt(concept)}</div>
+                  <div class="cc-head-main"><div class="cc-head-name">${concept.name}</div><div class="cc-head-chunk">${ciCCChunkHtml(concept)}</div></div>
+                  <div class="cc-head-step"><b>${cc.phaseIdx + 1}</b> / ${total}</div>
                 </div>
-                <div style="display:flex;gap:3px;margin-bottom:14px">${pips}</div>
-                <div style="background:var(--surface);border:1px solid var(--border);padding:16px">
-                  <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;color:${color};text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">${scene.tag || ''}</div>
+                <div class="cc-pips">${pips}</div>
+                <div class="cc-cartao">
+                  <div class="cc-tagfase">${scene.tag || ''}</div>
                   ${imageHtml}
                   ${timelineHtml}
                   ${thoughtHtml}
@@ -3210,19 +3218,19 @@
                   ${emailHtml}
                   ${flashReviewHtml}
                   ${breakdownHtml}
-                  <div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid ${color};border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;font-size:13px;color:var(--ink2);line-height:1.5;font-style:italic">${scene.context || ''}</div>
-                  <div style="font-family:'Libre Caslon Text', 'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.4">${scene.question || ''}</div>
+                  <div class="cc-contexto">${scene.context || ''}</div>
+                  <div class="cc-pergunta">${scene.question || ''}</div>
                   ${bodyHtml}
-                  ${feedbackHtml}
+                  ${feedbackHtml ? `<div class="cc-fb">${feedbackHtml}</div>` : ''}
                 </div>
                 ${
                   isAnswered
-                    ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:13px;flex-wrap:wrap;gap:8px">
-                  <button onclick="ciCCGoPhase(${cc.phaseIdx - 1})" style="background:transparent;border:1px solid var(--border);color:var(--ink3);padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;${cc.phaseIdx === 0 ? 'opacity:0.3;cursor:not-allowed' : ''}" ${cc.phaseIdx === 0 ? 'disabled' : ''}>← Anterior</button>
+                    ? `<div class="cc-acoes">
+                  <button class="cc-btn" onclick="ciCCGoPhase(${cc.phaseIdx - 1})" ${cc.phaseIdx === 0 ? 'disabled' : ''}>← Anterior</button>
                   ${
                     allDone && isLast
-                      ? `<button onclick="ciCCFinish()" style="background:var(--a1);border:none;color:#fff;padding:8px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer">✓ Concluído → Ver resumo</button>`
-                      : `<button onclick="ciCCGoPhase(${cc.phaseIdx + 1})" style="background:${color};border:none;color:#fff;padding:8px 22px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer">${isLast ? 'Finalizar →' : 'Próxima →'}</button>`
+                      ? `<button class="cc-btn cc-btn--ok" onclick="ciCCFinish()">✓ Concluído → Ver resumo</button>`
+                      : `<button class="cc-btn cc-btn--prim" onclick="ciCCGoPhase(${cc.phaseIdx + 1})">${isLast ? 'Finalizar →' : 'Próxima →'}</button>`
                   }
                 </div>`
                     : ''

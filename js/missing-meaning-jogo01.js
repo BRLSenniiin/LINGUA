@@ -232,8 +232,8 @@ function mmjConcluir() {
 
 // ── Desenho da tela ────────────────────────────────────────────────
 
-function mmjCabecalho() {
-  const fase = mmjFase();
+function mmjCabecalho(fase) {
+  fase = fase || mmjFase();
   return `
     <div class="mmj-topo">
       <span class="mmj-deco d1" aria-hidden="true" data-sem-icone>🔍</span>
@@ -241,7 +241,7 @@ function mmjCabecalho() {
       <span class="mmj-deco d3" aria-hidden="true" data-sem-icone>🧩</span>
       <div class="mmj-kicker">Missing Meaning — Jogo 01</div>
       <div class="mmj-titulo">Encontre o significado</div>
-      <div class="mmj-sub"><span class="mmj-fase">Fase ${String(fase.numero).padStart(2, '0')} · ${fase.titulo}</span><span class="mmj-pares">${fase.pares} associações por partida</span></div>
+      <div class="mmj-sub"><span class="mmj-fase">Fase ${String(fase.numero).padStart(2, '0')} · ${fase.titulo}</span><span class="mmj-pares">${fase.rotulo || fase.pares + ' associações por partida'}</span></div>
     </div>`;
 }
 
@@ -374,10 +374,39 @@ function mmjTelaResultado() {
     </div>`;
 }
 
+// Fase aberta no momento (1 ou 2). Cada fase guarda a própria partida, então dá para
+// trocar de aba sem perder o que estava fazendo.
+let mmjFaseAtual = 1;
+
+function mmjTrocarFase(n) {
+  if (n === 2 && typeof mmj2Corpo !== 'function') return;
+  if (n === 3 && typeof mmj3Corpo !== 'function') return;
+  if (n === 4 && typeof mmj4Corpo !== 'function') return;
+  mmjFaseAtual = n;
+  renderCIMissingMeaning();
+}
+
+function mmjAbasFase() {
+  return `<div class="mmj-fases" role="tablist">${MMJ_FASES.map((f) => {
+    const n = f.numero;
+    return `<button type="button" role="tab" aria-selected="${n === mmjFaseAtual}" class="mmj-fase-tab${n === mmjFaseAtual ? ' ativa' : ''}" onclick="mmjTrocarFase(${n})"><b>Fase ${String(n).padStart(2, '0')}</b><span>${f.titulo}</span></button>`;
+  }).join('')}</div>`;
+}
+
 // Chamada pelo menu de Minigames (id 'missingMeaning').
 function renderCIMissingMeaning() {
   const container = document.getElementById('cig-content');
   if (!container) return;
-  if (!mmj) mmjNovaPartida();
-  container.innerHTML = `<div class="mmj">${mmj.fim ? mmjTelaResultado() : mmjTelaPartida()}</div>`;
+  let corpo;
+  if (mmjFaseAtual === 4 && typeof mmj4Corpo === 'function') {
+    corpo = mmj4Corpo();
+  } else if (mmjFaseAtual === 3 && typeof mmj3Corpo === 'function') {
+    corpo = mmj3Corpo();
+  } else if (mmjFaseAtual === 2 && typeof mmj2Corpo === 'function') {
+    corpo = mmj2Corpo();
+  } else {
+    if (!mmj) mmjNovaPartida();
+    corpo = mmj.fim ? mmjTelaResultado() : mmjTelaPartida();
+  }
+  container.innerHTML = `<div class="mmj">${mmjAbasFase()}${corpo}</div>`;
 }
