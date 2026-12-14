@@ -1105,139 +1105,6 @@ const CC_VARIANTS = {
           "usageDetail": "Sob pressão, repita o molde: <em>look forward to + -ING</em>."
         }
       }
-    ],
-
-
-    "9": [
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "candidate@mail.com",
-        "emailSubject": "Your application",
-        "emailBody": "Dear Ms. Reed,<br>Thank you for your interest in the position.<br>We <b>look forward to</b> receiving your application.<br>Sincerely,<br>Northwind HR",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "LOOKING FORWARD TO = ESPERAR COM VONTADE",
-        "options": [
-          {
-            "text": "Aguardam o envio da candidatura",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Tom educado e positivo."
-          },
-          {
-            "text": "Estão desconfiando da candidatura",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Desconfiança.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> O e-mail agradece o interesse; não há desconfiança.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Estão olhando para a frente da empresa",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Em e-mail, o bloco é só uma fórmula de cortesia.",
-            "errType": "literal"
-          }
-        ],
-        "feedback": {
-          "anchor": "Você reconheceu a fórmula de e-mail de empresa: <b>We look forward to</b> + algo = aguardamos com prazer.",
-          "usageDetail": "Repare no que vem depois de <b>to</b>: aqui o <b>to</b> é preposição (como em \"to the party\"), por isso vem substantivo ou verbo com <b>-ing</b>."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": true,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "thoughtText": "Ten more minutes and the boss fight starts. Honestly? <b>Not looking forward to</b> this one.",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "NOT LOOKING FORWARD TO = SEM VONTADE",
-        "options": [
-          {
-            "text": "Está com receio da luta",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Sem vontade de enfrentar."
-          },
-          {
-            "text": "Está animado para a luta",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Expectativa positiva.",
-            "diffReason": "<strong>O \"NOT\" INVERTE.</strong> \"Not looking forward to\" é o oposto da vontade.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Está distraído e nem notou",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Distração.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Ele conta os minutos e diz \"Honestly?\": é uma opinião sincera, não distração.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "O <b>not</b> inverteu tudo: você reconheceu mesmo dentro de um pensamento rápido.",
-          "usageDetail": "Leitura relâmpago na vida real: é exatamente assim que a expressão aparece em legendas e posts."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Tom",
-        "chatMessage": "<b>Are you looking forward to</b> the move?",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que Tom perguntou?",
-        "formula": "ARE YOU LOOKING FORWARD TO...?",
-        "options": [
-          {
-            "text": "Se você está animado com a mudança",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Pergunta sobre a expectativa."
-          },
-          {
-            "text": "Se você vai se mudar para a frente",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> O bloco não fala de direção.",
-            "errType": "literal"
-          },
-          {
-            "text": "Se você quer ajuda com a mudança",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Oferta de ajuda.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Oferta de ajuda seria \"Do you need help with the move?\".",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Você reconheceu a pergunta <b>Are you looking forward to...?</b> em um texto curto.",
-          "usageDetail": "Respostas naturais: \"Yes, I can't wait!\" / \"Honestly, not really.\""
-        }
-      }
     ]
   },
   "cant-help": {
@@ -2292,139 +2159,6 @@ const CC_VARIANTS = {
         ],
         "feedback": {
           "anchor": "Sob pressão, lembre: depois de <strong>can't help</strong> vem sempre V-ing."
-        }
-      }
-    ],
-
-
-    "9": [
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "team@company.com",
-        "emailSubject": "Thank you!",
-        "emailBody": "Dear team,<br>Thank you for the surprise party.<br>I <b>couldn't help getting</b> a little emotional.<br>Best,<br>Hana",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "COULDN'T HELP + V-ING",
-        "options": [
-          {
-            "text": "Não conseguiu evitar ficar emocionada",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Reação involuntária."
-          },
-          {
-            "text": "Não conseguiu ajudar a organizar a festa",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar.",
-            "errType": "literal"
-          },
-          {
-            "text": "Não gostou da festa",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Sentido contrário.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> Ela agradece e se emociona.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Você reconheceu <b>couldn't help getting</b> no passado, em tom de e-mail.",
-          "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: é uma reação que escapa do controle."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": true,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "thoughtText": "Day 3 of my diet. The bakery smells amazing. I <b>can't help going</b> in.",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "CAN'T HELP + V-ING = NÃO CONSEGUIR EVITAR",
-        "options": [
-          {
-            "text": "Não consegue evitar entrar",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Reação irresistível."
-          },
-          {
-            "text": "Não pode ajudar a padaria",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar.",
-            "errType": "literal"
-          },
-          {
-            "text": "Está proibido de entrar",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Proibição.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Não há proibição: é tentação.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Dieta + cheiro bom + \"can't help going\": a tentação vence.",
-          "usageDetail": "Depois de <b>can't help</b> vem o verbo com <b>-ing</b>: é uma reação que escapa do controle."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Sam",
-        "chatMessage": "Honestly, I <b>can't help but admire</b> her.",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "CAN'T HELP BUT + VERBO BASE",
-        "options": [
-          {
-            "text": "Não consegue deixar de admirá-la",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Admiração inevitável."
-          },
-          {
-            "text": "Não pode ajudá-la a admirar",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Tradução palavra por palavra.",
-            "diffReason": "<strong>TRADUÇÃO LITERAL.</strong> Aqui \"help\" não é ajudar.",
-            "errType": "literal"
-          },
-          {
-            "text": "Não a admira",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Sentido contrário.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> \"Can't help but\" afirma o sentimento.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Você reconheceu a versão formal, <b>can't help but</b> + verbo base.",
-          "usageDetail": "Em conversa informal: can't help admiring."
         }
       }
     ]
@@ -3513,139 +3247,6 @@ const CC_VARIANTS = {
           "anchor": "A pergunta é no presente e o hábito é atual, então <b>be used to</b> + V-ing."
         }
       }
-    ],
-
-
-    "9": [
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": true,
-        "showChat": false,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "emailTo": "team@company.com",
-        "emailSubject": "New software",
-        "emailBody": "Hi team,<br>I'm still <b>getting used to</b> the new software, so please bear with me.<br>Thanks,<br>Dani",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "GET USED TO = PROCESSO",
-        "options": [
-          {
-            "text": "Ainda está se acostumando, aos poucos",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Processo em andamento."
-          },
-          {
-            "text": "Já está totalmente acostumado",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Estado de hoje.",
-            "diffReason": "<strong>SENTIDO OPOSTO.</strong> \"Still\" e \"bear with me\" mostram que ainda não está.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Costumava usar o software",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Hábito do passado.",
-            "diffReason": "<strong>CONFUSÃO COM \"USED TO\".</strong> O \"getting\" indica processo, não hábito antigo.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "\"Still\" + \"getting used to\" = processo ainda em andamento.",
-          "usageDetail": "Depois de get used to vem substantivo ou -ing."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": false,
-        "showThoughtBubble": true,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "thoughtText": "Night shifts again. Honestly, I'm <b>used to</b> it by now.",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que a pessoa quis dizer?",
-        "formula": "BE USED TO = ACOSTUMADO (HOJE)",
-        "options": [
-          {
-            "text": "Já está acostumado",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Estado de hoje."
-          },
-          {
-            "text": "Fazia turno da noite, mas parou",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Hábito do passado.",
-            "diffReason": "<strong>CONFUSÃO COM \"USED TO\".</strong> O \"'m\" (am) antes de used to mostra que é hoje.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Está começando a se acostumar",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Processo.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"By now\" mostra que o processo já terminou.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "\"By now\" + \"I'm used to it\": já acostumado.",
-          "usageDetail": "Be used to = estado de hoje."
-        }
-      },
-      {
-        "type": "choice",
-        "tag": "🏁 FASE 10: PROVA FINAL",
-        "showBreakdown": false,
-        "showEmailMockup": false,
-        "showChat": true,
-        "showThoughtBubble": false,
-        "showTimeline": false,
-        "isResponseBuilder": false,
-        "chatSender": "Tom",
-        "chatMessage": "<b>Did you use to</b> play chess?",
-        "context": "Texto novo, sem dica. Mostre o que você já reconhece da expressão.",
-        "question": "O que Tom perguntou?",
-        "formula": "DID YOU USE TO...?",
-        "options": [
-          {
-            "text": "Se você jogava xadrez antes",
-            "correct": true,
-            "engMeaning": "",
-            "ptMeaning": "Pergunta sobre o passado."
-          },
-          {
-            "text": "Se você está acostumado a jogar",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Estado de hoje.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> \"Did\" marca o passado.",
-            "errType": "sentido"
-          },
-          {
-            "text": "Se você quer jogar xadrez",
-            "correct": false,
-            "engMeaning": "",
-            "ptMeaning": "Convite.",
-            "diffReason": "<strong>SENTIDO DIFERENTE.</strong> Não é convite, é pergunta sobre o passado.",
-            "errType": "sentido"
-          }
-        ],
-        "feedback": {
-          "anchor": "Você reconheceu a pergunta <b>Did you use to...?</b>.",
-          "usageDetail": "O \"-d\" já está no \"did\"."
-        }
-      }
     ]
   }
 };
@@ -3662,55 +3263,55 @@ const CC_VARIANTS = {
 const CC_IMAGENS_FASE1 = {
   "looking-forward": [
     {
-      "desc": "Pessoa em casa, de pé diante do celular sobre a mesa, com a mão no peito, esperando uma notícia importante; luz do fim de tarde.",
+      "desc": "Cena da conversa da Dani (resultado que sai às 6). Uma mulher jovem, a Dani, sentada no sofá da sala no fim da tarde, segurando o celular com as duas mãos junto ao peito e olhando para a tela com os olhos bem abertos, um meio sorriso e o lábio mordido (animada e um pouco nervosa ao mesmo tempo). Na parede atrás dela, um relógio de ponteiros marcando perto das 6. Sobre a mesinha, uma xícara de chá. Não mostrar calendário, contagem de dias nem texto legível na tela do celular.",
       "url": ""
     },
     {
-      "desc": "Mala aberta sobre a cama, passaporte e passagem ao lado e, na parede, um calendário com os dias riscados até a viagem.",
+      "desc": "Cena do e-mail para o Marco (voo de sexta). Uma pessoa adulta sentada numa mesa de trabalho em casa, digitando num notebook cuja tela mostra só o desenho de um e-mail aberto, sem texto legível. Ela sorri de lado, com o corpo inclinado para a frente, animada. Pela janela, um avião pequeno cruzando o céu. Sobre a mesa, uma caneca e um fone de ouvido. Não mostrar mala, passaporte nem calendário.",
       "url": ""
     },
     {
-      "desc": "Torcedor no sofá, de camisa do time, olhando o celular de madrugada; bandeira e ingresso da final sobre a mesinha.",
+      "desc": "Cena da conversa do Tomás (final amanhã às 8). Dois rapazes, os irmãos, sentados lado a lado num sofá, de noite, os dois com a mesma camisa de time. O Tomás segura dois ingressos e os observa sorrindo; o irmão balança a perna e esfrega as mãos de empolgação. Na parede, um relógio marcando quase meia-noite, e um cobertor dobrado no braço do sofá, sem ser usado (nenhum deles vai dormir). Não mostrar texto legível nos ingressos.",
       "url": ""
     },
     {
-      "desc": "Pessoa sozinha numa plataforma de estação olhando o relógio, com a expressão de quem espera reencontrar um velho amigo.",
+      "desc": "Cena da conversa da Rita (trem da Lena). Uma mulher adulta, a Rita, em pé na plataforma de uma estação de trem, na ponta dos pés, com um pequeno buquê de flores nas mãos, olhando para os trilhos onde um trem aparece ao longe. Ela está sorrindo de orelha a orelha e com os olhos brilhando. Está sozinha na imagem: a amiga ainda não desceu do trem. Não mostrar texto legível no relógio nem em placas.",
       "url": ""
     }
   ],
   "cant-help": [
     {
-      "desc": "Grupo de amigos em volta de uma mesa; um deles aperta os lábios e cobre a boca com a mão, tentando segurar o riso.",
+      "desc": "Cena da conversa da Nina (história da cabra). Uma sala de reunião: o Dave, homem, em pé ao lado de um quadro branco com o desenho simples de uma cabra, gesticulando animado com as duas mãos enquanto conta a história. A Nina, mulher, sentada à mesa, tapa a boca com uma das mãos, com os ombros tremendo e os olhos apertados de tanto rir, tentando manter o rosto sério sem conseguir. Os outros colegas aparecem ao fundo, sorrindo. Não mostrar slides nem notebook com apresentação.",
       "url": ""
     },
     {
-      "desc": "Sala de aula: o professor se recompõe ao lado de um cabo no chão e, na última fileira, um aluno cobre a boca com a mão.",
+      "desc": "Cena do e-mail para o Prof. Costa. Um aluno jovem sentado diante do notebook em casa, à noite, com uma das mãos cobrindo a boca e um sorriso que escapa, as sobrancelhas levantadas em ar de culpa. Em um balão de pensamento acima da cabeça dele, uma lembrança simples: um professor de camisa e gravata tropeçando num cabo estendido no chão de uma sala de aula. A tela do notebook mostra só um e-mail em branco, sem texto legível.",
       "url": ""
     },
     {
-      "desc": "Cachorro pulando de alegria na porta de casa e o dono agachado, tentando fazer cara séria enquanto o sorriso escapa.",
+      "desc": "Cena da conversa da Bia (cachorro na porta). Uma mulher, a Bia, acabou de entrar em casa: a porta está aberta atrás dela e a bolsa ainda está no ombro. Ela está agachada, com uma das mãos com a palma virada para baixo num gesto de calma, e a outra mão quase tocando o cachorro, que pula de alegria com a língua de fora e o rabo agitado. A boca da Bia tenta ficar séria, mas um sorriso escapa nos cantos.",
       "url": ""
     },
     {
-      "desc": "Escritório: um colega acaba de chegar com o cabelo totalmente novo e outro o observa de canto de olho, disfarçando.",
+      "desc": "Cena da conversa do Caio (cabelo azul do Mark). Um escritório com baias. Ao fundo, o Mark, homem, acaba de chegar com o cabelo azul bem forte e está em pé ao lado da própria mesa. Colegas em volta olham para as telas, fingindo que está tudo normal. Em primeiro plano, o Caio, homem, de lado, com a boca um pouco aberta, encarando o cabelo do Mark sem conseguir desviar o olhar. Não mostrar a Rita nem relatório.",
       "url": ""
     }
   ],
   "used-to": [
     {
-      "desc": "Crianças brincando de bola num campinho de terra, em tom de foto antiga, levemente desbotada.",
+      "desc": "Cena da conversa do Vô Tonho (foto antiga). Um senhor idoso, o Vô Tonho, de bengala, parado numa calçada, segurando com as duas mãos uma fotografia antiga em tom sépia. Na foto dá para ver meninos jogando bola num campinho de terra no fim da tarde. Ele olha para a foto com ternura e um sorriso saudoso. O fundo é só uma calçada desfocada, sem destacar nada.",
       "url": ""
     },
     {
-      "desc": "Homem de meia-idade numa varanda, mexendo num isqueiro antigo ao lado de uma churrasqueira apagada.",
+      "desc": "Cena da conversa do Pai (isqueiro antigo). Um homem de meia-idade, o Pai, sentado numa varanda, segurando na palma da mão um isqueiro antigo de metal e olhando para ele com expressão pensativa, de leve sorriso. Ao lado dele, uma churrasqueira apagada com carvão ainda dentro. Não mostrar cigarros, maço nem fumaça.",
       "url": ""
     },
     {
-      "desc": "Sala de aula antiga, com carteiras de madeira e a professora ao quadro-negro, no estilo de uma foto de álbum.",
+      "desc": "Cena do e-mail para o Beto (foto da turma). Uma pessoa adulta em casa, de manhã cedo, segurando uma fotografia antiga de turma: crianças enfileiradas numa sala de aula e, ao lado, uma professora de cabelo preso e óculos, de braços cruzados. A pessoa sorri com saudade. Ao lado dela, um notebook com um e-mail aberto, sem texto legível, e na parede um relógio marcando 6 horas, com a luz fraca da manhã na janela.",
       "url": ""
     },
     {
-      "desc": "Tênis e garrafa de água sobre um banco numa academia vazia, com ar de rotina que ficou para trás.",
+      "desc": "Cena da conversa do Raul (tênis de academia). Um homem, o Raul, acabou de chegar em casa à noite, de camisa social, com a gravata frouxa e uma mochila de notebook no ombro. Ao lado da porta, no chão, um par de tênis de treino já empoeirados, esquecidos. O Raul olha para os tênis com um meio sorriso de saudade. Não mostrar academia, halteres nem garrafa de água.",
       "url": ""
     }
   ]

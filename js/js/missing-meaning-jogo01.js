@@ -384,6 +384,7 @@ function mmjTrocarFase(n) {
   if (n === 3 && typeof mmj3Corpo !== 'function') return;
   if (n === 4 && typeof mmj4Corpo !== 'function') return;
   if (n === 5 && typeof mmj5Corpo !== 'function') return;
+  if (n === 6 && typeof mmj6Corpo !== 'function') return;
   mmjFaseAtual = n;
   renderCIMissingMeaning();
 }
@@ -394,6 +395,7 @@ function mmjAvancarFase(n) {
   if (n === 3 && typeof mmj3NovaPartida === 'function') mmj3NovaPartida();
   if (n === 4 && typeof mmj4 !== 'undefined' && mmj4) mmj4.view = 'menu';
   if (n === 5 && typeof mmj5 !== 'undefined' && mmj5) mmj5.view = 'menu';
+  if (n === 6 && typeof mmj6 !== 'undefined' && mmj6) mmj6.view = 'menu';
   mmjTrocarFase(n);
 }
 
@@ -409,7 +411,9 @@ function renderCIMissingMeaning() {
   const container = document.getElementById('cig-content');
   if (!container) return;
   let corpo;
-  if (mmjFaseAtual === 5 && typeof mmj5Corpo === 'function') {
+  if (mmjFaseAtual === 6 && typeof mmj6Corpo === 'function') {
+    corpo = mmj6Corpo();
+  } else if (mmjFaseAtual === 5 && typeof mmj5Corpo === 'function') {
     corpo = mmj5Corpo();
   } else if (mmjFaseAtual === 4 && typeof mmj4Corpo === 'function') {
     corpo = mmj4Corpo();

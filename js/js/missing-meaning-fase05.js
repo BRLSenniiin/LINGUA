@@ -813,6 +813,9 @@ function mmj5TelaMenu() {
       <div class="mmj-rotulo"><span class="mmj-letra">6</span> Oficina de descrições</div>
       <div class="mmj-instrucao">Aqui o que você aprendeu vira descrição. <strong>Construção:</strong> monte uma ideia e enriqueça-a. <strong>Expressão:</strong> escreva com as suas palavras, com cada vez menos apoio.</div>
       <div class="mmj4-modos dois">${['6a', '6b'].map(card).join('')}</div>
+    </div>
+    <div class="mmj-botoes mmj4-avancar">
+      <button type="button" class="mmj-btn prim" onclick="mmjAvancarFase(6)">Avançar para a Fase 06 →</button>
     </div>`;
 }
 

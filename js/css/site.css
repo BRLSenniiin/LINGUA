@@ -8829,3 +8829,44 @@
 .mmj5-slot-pecas em { font-size: 12px; color: var(--ink4); }
 .mmj4-avancar { margin-top: 14px; justify-content: flex-end; }
 .mmj5-pecas .mmj-palavra:disabled { opacity: .3; cursor: default; box-shadow: none; transform: none; }
+
+
+/* ── Missing Meaning · Fase 06 (compreensão e comunicação através de imagens) ───── */
+.mmj6-cena { max-width: 640px; margin-bottom: 10px; }
+.mmj6-els { margin: 6px 0 6px 18px; padding: 0; }
+.mmj6-els li { margin: 3px 0; padding: 2px 6px; border-radius: 6px; }
+.mmj6-els li.dest { background: var(--gold-dim); outline: 2px solid var(--gold); }
+.mmj6-quadros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0 12px; }
+.mmj6-quadro { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 2px dashed var(--border); border-radius: 12px; background: var(--surface); }
+.mmj6-quadro.dest { border-color: var(--gold); background: var(--gold-dim); }
+.mmj6-quadro-topo { display: flex; align-items: center; gap: 8px; }
+.mmj6-letra { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 14px; }
+.mmj6-balao { position: relative; margin-top: 4px; padding: 8px 12px; border: 2px solid var(--ink3); border-radius: 14px; background: var(--bg); font-size: 14px; line-height: 1.4; }
+.mmj6-balao small { display: block; margin-top: 2px; color: var(--ink3); font-size: 12px; }
+.mmj6-texto { margin: 4px 0 8px; padding: 8px 12px; border-left: 4px solid var(--ink4); border-radius: 0 10px 10px 0; background: var(--surface); font-size: 15px; line-height: 1.5; }
+.mmj6-frase { margin: 4px 0 8px; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.mmj6-dialogo { margin: 4px 0 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.mmj6-fala { margin: 3px 0; font-size: 15px; }
+.mmj6-fala b { display: inline-block; min-width: 52px; color: var(--ink3); font-size: 13px; }
+.mmj6-relogio-cx { display: flex; justify-content: center; margin: 4px 0 10px; color: var(--ink); }
+.mmj6-relogio { width: 120px; height: 120px; }
+.mmj6-mini .mmj6-relogio { width: 56px; height: 56px; }
+.mmj6-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mmj6-colunas .mmj-banco { align-content: flex-start; }
+.mmj6-vazio { display: inline-block; padding: 8px 10px; border: 2px dashed var(--border); border-radius: 12px; color: var(--ink4); font-size: 13px; }
+.mmj-palavra.mmj6-sel { border-color: var(--gold); background: var(--gold-dim); }
+.mmj6-itens { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.mmj6-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg); text-align: left; font: inherit; color: var(--ink); }
+.mmj6-item small { color: var(--ink3); font-size: 13px; }
+.mmj6-item.clic { cursor: pointer; }
+.mmj6-item.dest { border-color: var(--gold); background: var(--gold-dim); }
+.mmj6-livre { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 10px 12px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; resize: vertical; }
+.mmj6-ficha { margin-top: 12px; font-size: 13px; color: var(--ink2); }
+.mmj6-ficha summary { cursor: pointer; color: var(--ink3); }
+.mmj6-ficha dt { margin-top: 6px; font-weight: 700; }
+.mmj6-ficha dd { margin: 0; }
+@media (max-width: 560px) {
+  .mmj6-quadros { grid-template-columns: 1fr; }
+  .mmj6-colunas { grid-template-columns: 1fr; }
+  .mmj6-frase { font-size: 18px; }
+}
