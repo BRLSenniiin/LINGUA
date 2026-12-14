@@ -304,6 +304,19 @@ function mmj5M6b() {
 
 // ── Navegação ─────────────────────────────────────────────────────
 
+// Ordem fixa das modalidades: terminou uma, a próxima vem em seguida; depois da última, a próxima fase.
+const MMJ5_ORDEM = ['1', '2', '3', '4', '5', '6a', '6b'];
+function mmj5Continuar() {
+  const k = MMJ5_ORDEM.indexOf(mmj5.modo);
+  if (k >= 0 && k + 1 < MMJ5_ORDEM.length) mmj5Abrir(MMJ5_ORDEM[k + 1]);
+  else mmjAvancarFase(6);
+}
+function mmj5BtnContinuar() {
+  const k = MMJ5_ORDEM.indexOf(mmj5.modo);
+  const ha = k >= 0 && k + 1 < MMJ5_ORDEM.length;
+  const rot = ha ? 'Continuar: ' + MMJ5_MODOS[MMJ5_ORDEM[k + 1]].nome : 'Avançar para a Fase 06';
+  return `<button type="button" class="mmj-btn prim" onclick="mmj5Continuar()">${rot} →</button>`;
+}
 function mmj5Menu() {
   mmj5Descarregar();
   mmj5 = { view: 'menu', regs: [] };
@@ -739,7 +752,7 @@ function mmj5TelaJogo() {
   const bol = mmj5.ds.map((x, k) => `<i class="${k < mmj5.idx ? 'ok' : k === mmj5.idx ? 'on' : ''}"></i>`).join('');
   return `
     ${mmjCabecalho(MMJ_FASES[4])}
-    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="mmj5Menu()">← Modalidades</button><div class="mmj4-topo-nome"><b>${m.num}</b> ${m.nome}</div></div>
+    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button><div class="mmj4-topo-nome"><b>${m.num}</b> ${m.nome}</div></div>
     <div class="mmj-bloco">
       <div class="mmj-rotulo"><span class="mmj-letra">${m.num}</span> ${t.rot}</div>
       ${t.corpo}
@@ -771,8 +784,8 @@ function mmj5TelaResultado() {
       <div class="mmj-res-meta">melhor resultado: ${Math.max(((salvo.modos || {})[mmj5.modo] || {}).melhor || 0, p)}/${total}</div>
       ${lista}
       <div class="mmj-botoes">
-        <button type="button" class="mmj-btn" onclick="mmj5Menu()">← Modalidades</button>
-        <button type="button" class="mmj-btn prim" onclick="mmj5Jogar()">Jogar de novo</button>
+        <button type="button" class="mmj-btn" onclick="mmj5Jogar()">Jogar de novo</button>
+        ${mmj5BtnContinuar()}
       </div>
     </div>`;
 }
@@ -821,7 +834,7 @@ function mmj5TelaMenu() {
 
 // Corpo da Fase 5 (as fases avançam pelos botões das telas de resultado, em renderCIMissingMeaning).
 function mmj5Corpo() {
-  if (!mmj5) mmj5 = { view: 'menu', regs: [] };
+  if (!mmj5 || mmj5.view === 'menu') mmj5NovaPartida(MMJ5_ORDEM[0]); // fase contínua: abre direto na 1ª modalidade, sem menu de escolha
   if (mmj5.view === 'jogo') return mmj5TelaJogo();
   if (mmj5.view === 'fim') return mmj5TelaResultado();
   return mmj5TelaMenu();

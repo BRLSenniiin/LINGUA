@@ -563,7 +563,7 @@ function m6TelaJogo() {
   const bol = mmj6.rs.map((x, k) => `<i class="${k < mmj6.i ? 'ok' : k === mmj6.i ? 'on' : ''}"></i>`).join('');
   return `
     ${mmjCabecalho(MMJ_FASES[5])}
-    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="mmj6Menu()">← Minijogos</button><div class="mmj4-topo-nome"><b>${j.num}</b> ${j.nome}</div></div>
+    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button><div class="mmj4-topo-nome"><b>${j.num}</b> ${j.nome}</div></div>
     <div class="mmj-bloco">
       <div class="mmj-rotulo"><span class="mmj-letra">${j.num}</span> ${m6Rot(c)}</div>
       ${corpo}
@@ -594,7 +594,7 @@ function m6TelaLicao() {
   const ficha = mmj6.slide === 0 ? `<details class="mmj6-ficha"><summary>Ficha pedagógica deste minijogo</summary><dl>${Object.keys(j.ficha).map((k) => `<dt>${k}</dt><dd>${j.ficha[k]}</dd>`).join('')}</dl></details>` : '';
   return `
     ${mmjCabecalho(MMJ_FASES[5])}
-    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="mmj6Menu()">← Minijogos</button><div class="mmj4-topo-nome"><b>${j.num}</b> ${j.nome}</div></div>
+    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button><div class="mmj4-topo-nome"><b>${j.num}</b> ${j.nome}</div></div>
     <div class="mmj-bloco">
       <div class="mmj-rotulo"><span class="mmj-letra">${j.num}</span> Aprenda antes de jogar · ${mmj6.slide + 1} de ${j.licao.length}</div>
       <div class="mmj-instrucao"><strong>${s.tit}</strong></div>
@@ -635,10 +635,9 @@ function m6TelaResultado() {
       <div class="mmj-res-meta">melhor resultado: ${melhor}/${total}</div>
       ${erros ? `<div class="mmj-res-lista"><div class="mmj4-nota">Para rever:</div>${erros}</div>` : ''}
       <div class="mmj-botoes">
-        <button type="button" class="mmj-btn" onclick="mmj6Menu()">← Minijogos</button>
         <button type="button" class="mmj-btn" onclick="mmj6Abrir('${mmj6.id}')">Ver a lição de novo</button>
         <button type="button" class="mmj-btn prim" onclick="mmj6Comecar()">Jogar de novo</button>
-        ${nx ? `<button type="button" class="mmj-btn prim" onclick="mmj6Abrir('${nx}')">Próximo: ${MMJ6_JOGOS[nx].num} ${MMJ6_JOGOS[nx].nome} →</button>` : ''}
+        ${nx ? `<button type="button" class="mmj-btn prim" onclick="mmj6Abrir('${nx}')">Próximo: ${MMJ6_JOGOS[nx].num} ${MMJ6_JOGOS[nx].nome} →</button>` : `<button type="button" class="mmj-btn prim" onclick="setCIGameTab(null)">← Jogos</button>`}
       </div>
     </div>`;
 }
@@ -676,7 +675,7 @@ function m6TelaMenu() {
 
 // Corpo da Fase 6 (chamado por renderCIMissingMeaning).
 function mmj6Corpo() {
-  if (!mmj6) mmj6 = { view: 'menu', regs: [] };
+  if (!mmj6 || mmj6.view === 'menu') mmj6 = { view: 'licao', id: Object.keys(MMJ6_JOGOS)[0], slide: 0, dest: null, regs: [], aviso: '' }; // fase contínua: abre direto no 1º minijogo, sem menu de escolha
   if (mmj6.view === 'licao') return m6TelaLicao();
   if (mmj6.view === 'jogo') return m6TelaJogo();
   if (mmj6.view === 'fim') return m6TelaResultado();

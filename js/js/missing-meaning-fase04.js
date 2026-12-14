@@ -275,6 +275,19 @@ function mmj4M6b() {
 
 // ── Navegação ─────────────────────────────────────────────────────
 
+// Ordem fixa das modalidades: terminou uma, a próxima vem em seguida; depois da última, a próxima fase.
+const MMJ4_ORDEM = ['1', '2', '3', '4', '5', '6a', '6b'];
+function mmj4Continuar() {
+  const k = MMJ4_ORDEM.indexOf(mmj4.modo);
+  if (k >= 0 && k + 1 < MMJ4_ORDEM.length) mmj4Abrir(MMJ4_ORDEM[k + 1]);
+  else mmjAvancarFase(5);
+}
+function mmj4BtnContinuar() {
+  const k = MMJ4_ORDEM.indexOf(mmj4.modo);
+  const ha = k >= 0 && k + 1 < MMJ4_ORDEM.length;
+  const rot = ha ? 'Continuar: ' + MMJ4_MODOS[MMJ4_ORDEM[k + 1]].nome : 'Avançar para a Fase 05';
+  return `<button type="button" class="mmj-btn prim" onclick="mmj4Continuar()">${rot} →</button>`;
+}
 function mmj4Menu() {
   mmj4Descarregar();
   mmj4 = { view: 'menu', regs: [] };
@@ -481,16 +494,22 @@ function mmj4M4Norm(t) {
   s = s.replace(/^(a|an|the|to) /, '');
   return s;
 }
-function mmj4M4Aceita(d, t) {
+// Devolve a resposta aceita que corresponde ao que foi digitado (ou null).
+function mmj4M4Casada(d, t) {
   const n = mmj4M4Norm(t);
-  if (!n) return false;
+  if (!n) return null;
   const cand = [n, n.replace(/s$/, ''), n.replace(/es$/, '')];
-  return d.aceitas.some((a) => cand.indexOf(a) >= 0);
+  return d.aceitas.find((a) => cand.indexOf(a) >= 0) || null;
 }
-function mmj4M4Acertou(d, primeira) {
+function mmj4M4Aceita(d, t) {
+  return !!mmj4M4Casada(d, t);
+}
+// escolhida = a palavra que o jogador realmente marcou/digitou (o feedback mostra ESTA, não a resposta-modelo).
+function mmj4M4Acertou(d, primeira, escolhida) {
   d.resolvido = true;
+  d.escolhida = escolhida || d.certo;
   if (primeira) mmj4.primeira++;
-  mmj4Reg(d.v, d.w, primeira);
+  mmj4Reg(d.lado === 'palavra' ? d.v : d.escolhida, d.lado === 'palavra' ? d.escolhida : d.w, primeira);
   mmj4.aviso = '';
 }
 function mmj4M4Resp(i) {
@@ -499,7 +518,7 @@ function mmj4M4Resp(i) {
   const x = d.opts[i];
   if (d.erradas.indexOf(x) >= 0) return;
   d.tent++;
-  if (d.aceitas.indexOf(x) >= 0) mmj4M4Acertou(d, d.tent === 1);
+  if (d.aceitas.indexOf(x) >= 0) mmj4M4Acertou(d, d.tent === 1, x);
   else {
     d.erradas.push(x);
     mmj4Reg(d.v, d.w, false);
@@ -514,8 +533,9 @@ function mmj4M4Enviar() {
   const d = mmj4D();
   if (d.resolvido || !String(d.digitou).trim()) return;
   d.tent++;
-  if (mmj4M4Aceita(d, d.digitou)) {
-    mmj4M4Acertou(d, d.tent === 1);
+  const casada = mmj4M4Casada(d, d.digitou);
+  if (casada) {
+    mmj4M4Acertou(d, d.tent === 1, casada);
   } else {
     mmj4Reg(d.v, d.w, false);
     const ini = String(d.certo).charAt(0);
@@ -537,7 +557,10 @@ function mmj4M4Revelar() {
 function mmj4M4Tela(d) {
   const v = MMJ_F4_IDX_VERBOS[d.v];
   const p = mmj4Pal(d.w);
-  const lac = d.resolvido ? `<span class="mmj4-lac ok">${d.revelou ? d.certo : d.lado === 'palavra' ? (d.digitou && !d.revelou && mmj4M4Aceita(d, d.digitou) ? mmj4M4Norm(d.digitou) : d.certo) : d.digitou && mmj4M4Aceita(d, d.digitou) ? mmj4M4Norm(d.digitou) : d.certo}</span>` : '<span class="mmj4-lac">?</span>';
+  const mostrada = d.revelou ? d.certo : d.escolhida || d.certo; // o que o jogador respondeu (ou, se pediu para mostrar, a resposta-modelo)
+  const parV = d.lado === 'palavra' ? d.v : mostrada;
+  const parW = d.lado === 'palavra' ? mostrada : d.w;
+  const lac = d.resolvido ? `<span class="mmj4-lac ok">${mostrada}</span>` : '<span class="mmj4-lac">?</span>';
   const A = d.lado === 'palavra' ? `<span class="mmj4-no">${d.v}</span>` : lac;
   const B = d.lado === 'palavra' ? lac : `<span class="mmj4-no">${d.w}</span>`;
   const chips = d.modo === 'sel' ? `<div class="mmj-grade-pal mmj-banco">${d.opts.map((x, i) => mmj4Chip(x, d.resolvido && d.aceitas.indexOf(x) >= 0 ? 'certo' : d.erradas.indexOf(x) >= 0 ? 'errado' : '', `mmj4M4Resp(${i})`, d.resolvido || d.erradas.indexOf(x) >= 0)).join('')}</div>` : '';
@@ -545,9 +568,9 @@ function mmj4M4Tela(d) {
     d.modo === 'dig' && !d.resolvido
       ? `<div class="mmj4-digita"><input id="mmj4-in" class="mmj4-campo" type="text" placeholder="Digite em inglês" value="${mmj4Esc(d.digitou)}" oninput="mmj4M4TxtIn(this.value)" onkeydown="if(event.key==='Enter')mmj4M4Enviar()" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`
       : '';
-  const aceitaOutras = d.aceitas.filter((x) => x !== d.certo).slice(0, 4);
+  const aceitaOutras = d.aceitas.filter((x) => x !== mostrada).slice(0, 4);
   const fb = d.resolvido
-    ? `<div class="mmj3-exp"><b>${d.revelou ? 'A resposta era:' : 'Isso mesmo.'}</b> <span class="mmj3-ingles">${mmj4Forma(d.v, d.w)}</span> <span class="mmj4-pt">${mmj4Glosa(d.v, d.w)}</span>${
+    ? `<div class="mmj3-exp"><b>${d.revelou ? 'A resposta era:' : 'Isso mesmo.'}</b> <span class="mmj3-ingles">${mmj4Forma(parV, parW)}</span> <span class="mmj4-pt">${mmj4Glosa(parV, parW)}</span>${
         aceitaOutras.length ? `<br><small>Também serviria: ${aceitaOutras.join(', ')}.</small>` : ''
       }</div>`
     : '';
@@ -859,7 +882,7 @@ function mmj4TelaJogo() {
   const bol = mmj4.ds.map((x, k) => `<i class="${k < mmj4.idx ? 'ok' : k === mmj4.idx ? 'on' : ''}"></i>`).join('');
   return `
     ${mmjCabecalho(MMJ_FASES[3])}
-    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="mmj4Menu()">← Modalidades</button><div class="mmj4-topo-nome"><b>${m.num}</b> ${m.nome}</div></div>
+    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button><div class="mmj4-topo-nome"><b>${m.num}</b> ${m.nome}</div></div>
     <div class="mmj-bloco">
       <div class="mmj-rotulo"><span class="mmj-letra">${m.num}</span> ${t.rot}</div>
       ${t.corpo}
@@ -892,8 +915,8 @@ function mmj4TelaResultado() {
       <div class="mmj-res-meta">melhor resultado: ${Math.max(((salvo.modos || {})[mmj4.modo] || {}).melhor || 0, p)}/${total}</div>
       ${lista}
       <div class="mmj-botoes">
-        <button type="button" class="mmj-btn" onclick="mmj4Menu()">← Modalidades</button>
-        <button type="button" class="mmj-btn prim" onclick="mmj4Jogar()">Jogar de novo</button>
+        <button type="button" class="mmj-btn" onclick="mmj4Jogar()">Jogar de novo</button>
+        ${mmj4BtnContinuar()}
       </div>
     </div>`;
 }
@@ -946,7 +969,7 @@ function mmj4TelaMenu() {
 
 // Corpo da Fase 4 (as abas de fase ficam em renderCIMissingMeaning).
 function mmj4Corpo() {
-  if (!mmj4) mmj4 = { view: 'menu', regs: [] };
+  if (!mmj4 || mmj4.view === 'menu') mmj4NovaPartida(MMJ4_ORDEM[0]); // fase contínua: abre direto na 1ª modalidade, sem menu de escolha
   if (mmj4.view === 'jogo') return mmj4TelaJogo();
   if (mmj4.view === 'fim') return mmj4TelaResultado();
   return mmj4TelaMenu();
