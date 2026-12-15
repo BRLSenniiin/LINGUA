@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Mastery Engine: Anticipation & Intent Decoder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #090d16;
+            --bg2: #131c31;
+            --surface: #131c31;
+            --surface2: #090d16;
+            --border: #2a3a5e;
+            --border2: #38bdf8;
+            --accent: #38bdf8;
+            --accent-dim: rgba(56, 189, 248, 0.12);
+            --ink: #f8fafc;
+            --ink2: #cbd5e1;
+            --ink3: #94a3b8;
+            --gold: #f59e0b;
+            --gold-dim: rgba(245, 158, 11, 0.15);
+            --green: #22c55e;
+            --green-dim: rgba(34, 197, 94, 0.15);
+            --green-border: #4ade80;
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, 0.15);
+
+            --font-main: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-condensed: 'Barlow Condensed', sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html, body { width: 100%; overflow-x: hidden; background-color: var(--bg); color: var(--ink); font-family: var(--font-main); }
+        body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100dvh; }
+
+        .topbar {
+            width: 100%;
+            background: #030712;
+            border-bottom: 1px solid var(--border);
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo { font-family: var(--font-condensed); font-size: 1.2rem; font-weight: 800; letter-spacing: 2px; color: var(--accent); text-decoration: none; }
+        .term-badge { font-family: var(--font-condensed); font-size: 0.75rem; background: var(--accent-dim); border: 1px solid var(--accent); color: var(--accent); padding: 4px 10px; border-radius: var(--radius-sm); letter-spacing: 1px; text-transform: uppercase; }
+
+        .game-wrapper { width: 100%; max-width: 820px; padding: 0 12px 24px 12px; flex: 1; display: flex; flex-direction: column; }
+        .game-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 20px; box-shadow: var(--shadow-md); }
+
+        .header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+        .badge-stage { background: var(--gold-dim); color: var(--gold); font-family: var(--font-condensed); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--gold); align-self: flex-start; }
+
+        .progress-bar-container { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+        .progress-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+        .progress-fill { height: 100%; background: var(--accent); width: 5%; transition: width 0.3s ease; }
+        .progress-text { font-family: var(--font-condensed); font-size: 0.85rem; color: var(--ink3); font-weight: 700; }
+
+        .image-container {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border2);
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #020617;
+        }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .thought-bubble-card {
+            background: rgba(245, 158, 11, 0.08);
+            border: 2px dashed var(--gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .thought-header { font-family: var(--font-condensed); font-size: 0.8rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+        .thought-text { font-family: var(--font-serif); font-size: 1.15rem; font-style: italic; color: #fef08a; }
+
+        .timeline-card {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .timeline-header { font-family: var(--font-condensed); font-size: 0.85rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+        .timeline-badge { background: var(--accent); color: #020617; padding: 2px 8px; border-radius: 4px; font-weight: 800; font-size: 0.75rem; }
+
+        .concept-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .concept-card { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
+        .concept-icon { font-size: 1.2rem; margin-bottom: 4px; display: block; }
+        .concept-word { font-family: var(--font-condensed); color: var(--accent); font-weight: 800; font-size: 1.05rem; text-transform: uppercase; }
+        .concept-meaning { font-size: 0.75rem; color: var(--ink2); margin-top: 2px; line-height: 1.2; }
+
+        .email-mockup { background: #030712; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px; font-family: monospace; font-size: 0.85rem; color: var(--ink2); }
+        .email-header-line { border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; margin-bottom: 6px; }
+        .email-header-line strong { color: var(--accent); }
+        .email-body-preview { color: var(--ink); line-height: 1.5; font-family: var(--font-main); }
+        .email-blank { color: var(--gold); font-weight: bold; background: rgba(245, 158, 11, 0.1); padding: 2px 6px; border-radius: 4px; border: 1px dashed var(--gold); }
+
+        .chat-card { background: #0b1329; border: 1px solid var(--border2); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+        .chat-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+        .chat-user { font-family: var(--font-condensed); font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+        .chat-time { font-size: 0.75rem; color: var(--ink3); }
+        .chat-bubble { background: var(--surface2); border-left: 3px solid var(--accent); padding: 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm); font-size: 0.95rem; line-height: 1.4; color: var(--ink); }
+
+        .timer-container { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--red); padding: 8px 12px; border-radius: var(--radius-sm); }
+        .timer-badge { font-family: var(--font-condensed); font-weight: 800; color: var(--red); font-size: 1.1rem; min-width: 40px; }
+        .timer-track { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .timer-fill { height: 100%; background: var(--red); width: 100%; transition: width 0.1s linear; }
+
+        .scenario-card { background: linear-gradient(135deg, #090d16 0%, #1e293b 100%); border: 1px solid var(--border2); border-left: 4px solid var(--accent); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px; }
+        .scenario-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .scenario-tag { font-family: var(--font-condensed); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+        .scenario-context { font-size: 0.95rem; color: var(--ink2); line-height: 1.6; font-style: italic; }
+
+        .question-text { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 18px; line-height: 1.45; }
+
+        .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        .option-btn { 
+            background: var(--surface2); 
+            border: 1px solid var(--border); 
+            border-radius: var(--radius-md); 
+            padding: 14px 16px; 
+            font-size: 0.95rem; 
+            color: var(--ink2); 
+            font-family: var(--font-main); 
+            font-weight: 500; 
+            cursor: pointer; 
+            transition: all 0.15s ease; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            min-height: 56px; 
+            text-align: left; 
+            white-space: pre-line;
+            line-height: 1.5;
+        }
+        .option-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--ink); background: rgba(56, 189, 248, 0.05); }
+        .option-btn.correct { background: var(--green-dim); border-color: var(--green-border); color: #86efac; font-weight: 600; }
+        .option-btn.wrong { background: var(--red-dim); border-color: var(--red); color: #fca5a5; opacity: 0.8; }
+
+        .btn-reply { background: var(--gold); color: #020617; border: none; padding: 14px 20px; font-family: var(--font-condensed); font-size: 1rem; font-weight: 800; text-transform: uppercase; border-radius: var(--radius-sm); cursor: pointer; width: 100%; letter-spacing: 1px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+        .btn-reply:hover { background: #d97706; }
+
+        .blocks-workspace { margin-bottom: 20px; display: flex; flex-direction: column; gap: 16px; }
+        .drop-zone { min-height: 60px; background: var(--bg2); border: 2px dashed var(--border2); border-radius: var(--radius-md); padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-start; }
+        .drop-zone-placeholder { font-size: 0.85rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 1px; width: 100%; text-align: center; }
+        
+        .available-blocks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .word-block { background: var(--surface2); border: 1px solid var(--accent); color: var(--accent); padding: 10px 18px; border-radius: var(--radius-sm); font-family: var(--font-condensed); font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; cursor: pointer; user-select: none; transition: all 0.15s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+        .word-block:hover { transform: translateY(-2px); background: var(--accent); color: #020617; }
+        .word-block.used { opacity: 0.3; cursor: not-allowed; transform: none; border-color: var(--border); color: var(--ink3); }
+
+        .block-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-action { flex: 1; padding: 12px; border-radius: var(--radius-sm); font-family: var(--font-condensed); font-weight: 800; text-transform: uppercase; cursor: pointer; border: none; letter-spacing: 1px; }
+        .btn-clear { background: var(--surface2); color: var(--ink2); border: 1px solid var(--border); }
+        .btn-verify { background: var(--accent); color: #020617; }
+
+        /* FASE 10: MATCHING ENGINE STYLES */
+        .matching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+        @media (max-width: 680px) {
+            .matching-grid { grid-template-columns: 1fr; gap: 12px; }
+        }
+        .matching-column { display: flex; flex-direction: column; gap: 10px; }
+        .column-header { font-family: var(--font-condensed); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 4px; text-align: center; }
+        .matching-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: var(--ink2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            min-height: 52px;
+            line-height: 1.35;
+            user-select: none;
+        }
+        .matching-card:hover:not(.matched) {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+            color: var(--ink);
+        }
+        .matching-card.selected {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.15);
+            color: #fef08a;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+            transform: scale(1.02);
+        }
+        .matching-card.matched {
+            border-color: var(--green-border);
+            background: var(--green-dim);
+            color: #86efac;
+            cursor: default;
+            opacity: 0.85;
+        }
+        .matching-card.wrong-flash {
+            border-color: var(--red);
+            background: var(--red-dim);
+            color: #fca5a5;
+        }
+
+        .feedback-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: 16px; display: none; overflow: hidden; }
+        .feedback-banner-success { background: var(--green-dim); color: var(--green-border); padding: 12px 16px; font-family: var(--font-condensed); font-weight: 800; border-bottom: 1px solid var(--green); }
+        .feedback-banner-error { background: var(--red-dim); color: #fca5a5; padding: 12px 16px; font-family: var(--font-condensed); font-weight: 800; border-bottom: 1px solid var(--red); }
+        .feedback-body { padding: 16px; }
+
+        .rule-bar { background: var(--bg2); border: 1px dashed var(--border2); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-condensed); font-size: 0.85rem; color: var(--ink2); margin-bottom: 14px; }
+        .rule-bar strong { color: var(--accent); }
+
+        .success-insight-box { background: rgba(34, 197, 94, 0.08); border-left: 3px solid var(--green-border); padding: 12px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-top: 12px; font-size: 0.88rem; color: var(--ink2); line-height: 1.55; }
+        .success-insight-title { font-family: var(--font-condensed); font-size: 0.82rem; text-transform: uppercase; color: var(--green-border); font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+
+        .comparison-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+        .comp-card { border-radius: var(--radius-sm); padding: 12px; font-size: 0.9rem; }
+        .comp-card-user { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.4); }
+        .comp-card-correct { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.4); }
+        .comp-title { font-family: var(--font-condensed); font-weight: 800; text-transform: uppercase; font-size: 0.78rem; margin-bottom: 6px; display: flex; justify-content: space-between; }
+        .comp-eng { font-weight: 700; color: #fff; margin-bottom: 4px; font-family: monospace; white-space: pre-line; }
+        .comp-pt { color: var(--ink2); font-size: 0.85rem; font-style: italic; line-height: 1.4; }
+
+        .diff-box { background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--accent); padding: 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 14px; }
+        .diff-title { font-family: var(--font-condensed); font-size: 0.8rem; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 4px; }
+        .diff-text { font-size: 0.88rem; color: var(--ink2); line-height: 1.5; }
+
+        .btn-next { background: var(--accent); color: #020617; border: none; padding: 14px 20px; font-family: var(--font-condensed); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; border-radius: var(--radius-sm); cursor: pointer; width: 100%; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="#" class="logo">ENGLISH MASTERY: ANTICIPATION ENGINE</a>
+        <span class="term-badge">JORNADA PRÁTICA</span>
+    </header>
+
+    <div class="game-wrapper">
+        <div class="game-card">
+            <div class="header">
+                <span class="badge-stage">Simulador de Aprendizagem Interativa</span>
+                <div class="progress-bar-container">
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">1 / 20</span>
+                </div>
+            </div>
+
+            <div id="stage-content">
+                <div id="image-box" class="image-container" style="display: none;">
+                    <img id="stage-image" src="" alt="Imagem do cenário">
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-header">
+                        <span id="scenario-tag" class="scenario-tag"></span>
+                    </div>
+                    <div id="scenario-context" class="scenario-context"></div>
+                </div>
+
+                <!-- Timeline / Nuance Card -->
+                <div id="timeline-card" class="timeline-card" style="display: none;">
+                    <div class="timeline-header">
+                        <span>⏳ FOCO DO TEMPO / MODELO MENTAL:</span>
+                        <span id="timeline-badge" class="timeline-badge">...</span>
+                    </div>
+                    <div id="timeline-text" class="thought-text" style="color: #cbd5e1; font-size: 1rem;">...</div>
+                </div>
+
+                <!-- Thought Bubble -->
+                <div id="thought-bubble-card" class="thought-bubble-card" style="display: none;">
+                    <span class="thought-header">🧠 Frase Alvo em Inglês (Foco da Mente):</span>
+                    <span id="thought-text" class="thought-text">"..."</span>
+                </div>
+
+                <!-- Chat UI -->
+                <div id="chat-card" class="chat-card" style="display: none;">
+                    <div class="chat-header">
+                        <span id="chat-sender" class="chat-user">💬 Carlos</span>
+                        <span class="chat-time">Agora mesmo</span>
+                    </div>
+                    <div id="chat-message" class="chat-bubble">...</div>
+                </div>
+
+                <!-- Email Mockup -->
+                <div id="email-mockup" class="email-mockup" style="display: none;">
+                    <div class="email-header-line"><strong>To:</strong> <span id="email-to">...</span></div>
+                    <div class="email-header-line"><strong>Subject:</strong> <span id="email-subject">...</span></div>
+                    <div class="email-body-preview" id="email-body">...</div>
+                </div>
+
+                <!-- Painel de Decomposição -->
+                <div id="concept-breakdown" class="concept-breakdown" style="display: none;">
+                    <div class="concept-card">
+                        <span class="concept-icon">👁️</span>
+                        <div class="concept-word">LOOK</div>
+                        <div class="concept-meaning">Olhar / Direcionar atenção</div>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">⏩</span>
+                        <div class="concept-word">FORWARD</div>
+                        <div class="concept-meaning">Para a frente (ao futuro)</div>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">🎯</span>
+                        <div class="concept-word">TO</div>
+                        <div class="concept-meaning">Em direção a algo/alguém</div>
+                    </div>
+                </div>
+
+                <div id="question-text" class="question-text"></div>
+
+                <!-- Botão de Ativação do Timer -->
+                <button id="btn-start-reply" class="btn-reply" style="display: none;" onclick="activateResponseBuilder()">💬 Responder (Ativar Timer de 5s)</button>
+
+                <!-- Timer Bar -->
+                <div id="timer-container" class="timer-container" style="display: none;">
+                    <span id="timer-badge" class="timer-badge">5.0s</span>
+                    <div class="timer-track">
+                        <div id="timer-fill" class="timer-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Múltipla Escolha -->
+                <div id="options-container" class="options-list"></div>
+
+                <!-- Montagem de Blocos -->
+                <div id="blocks-container" class="blocks-workspace" style="display: none;">
+                    <div id="drop-zone" class="drop-zone">
+                        <span class="drop-zone-placeholder">Clique nos blocos abaixo para montar a expressão</span>
+                    </div>
+                    <div id="available-blocks" class="available-blocks"></div>
+                    <div class="block-actions">
+                        <button class="btn-action btn-clear" onclick="clearSelectedBlocks()">Limpar</button>
+                        <button class="btn-action btn-verify" onclick="verifyBlocks()">Verificar Expressão</button>
+                    </div>
+                </div>
+
+                <!-- FASE 10: MATCHING CONTAINER -->
+                <div id="matching-container" class="matching-grid" style="display: none;">
+                    <div class="matching-column">
+                        <div class="column-header">🇬🇧 English Sentences</div>
+                        <div id="matching-left-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                    </div>
+                    <div class="matching-column">
+                        <div class="column-header">🇧🇷 Tradução / Equivalência PT-BR</div>
+                        <div id="matching-right-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div id="feedback-card" class="feedback-card">
+                    <div id="view-success" style="display: none;">
+                        <div class="feedback-banner-success">🎯 RESPOSTA EXCELENTE!</div>
+                        <div class="feedback-body">
+                            <div class="rule-bar">Conceito Chave: <strong id="fb-formula-success">...</strong></div>
+                            <div id="fb-anchor-success" class="diff-text">...</div>
+
+                            <div id="success-usage-panel" class="success-insight-box" style="display: none;">
+                                <div class="success-insight-title">💡 Aplicação Prática</div>
+                                <div id="success-usage-text"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="view-error" style="display: none;">
+                        <div class="feedback-banner-error">❌ COMPARAÇÃO DE RESPOSTAS (ANÁLISE DE ERRO)</div>
+                        <div class="feedback-body">
+                            <div class="rule-bar">Estrutura Alvo: <strong id="fb-formula-error">...</strong></div>
+                            
+                            <div class="comparison-grid">
+                                <div class="comp-card comp-card-user">
+                                    <div class="comp-title" style="color: var(--red);">
+                                        <span>Sua Escolha / Your Pick</span>
+                                        <span>❌ INCORRETO</span>
+                                    </div>
+                                    <div id="comp-user-eng" class="comp-eng">...</div>
+                                    <div id="comp-user-pt" class="comp-pt">...</div>
+                                </div>
+
+                                <div class="comp-card comp-card-correct">
+                                    <div class="comp-title" style="color: var(--green-border);">
+                                        <span>Resposta Correta / Correct Option</span>
+                                        <span>✅ CORRETO</span>
+                                    </div>
+                                    <div id="comp-correct-eng" class="comp-eng">...</div>
+                                    <div id="comp-correct-pt" class="comp-pt">...</div>
+                                </div>
+                            </div>
+
+                            <div class="diff-box">
+                                <div class="diff-title">🔍 Ponto de Distinção (ENG vs PT-BR)</div>
+                                <div id="comp-diff-reason" class="diff-text">...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-body" style="padding-top: 0;">
+                        <button id="btn-next-step" class="btn-next" onclick="nextScene()">Avançar para o Próximo Desafio →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            let newArray = [...array];
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [newArray[currentIndex], newArray[randomIndex]] = [newArray[randomIndex], newArray[currentIndex]];
+            }
+            return newArray;
+        }
+
+        // FASE 1: RECONHECIMENTO EMOCIONAL
+        const phase1Scene = {
+            type: 'choice',
+            tag: "👁️ FASE 1: RECONHECIMENTO EMOCIONAL",
+            imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+            showBreakdown: false,
+            showEmailMockup: false,
+            showChat: false,
+            showThoughtBubble: false,
+            showTimeline: false,
+            isResponseBuilder: false,
+            context: "Às vezes, quando aguardamos um resultado iminente, o coração palpita mais forte e o corpo entra em alerta positivo. Não é medo, mas a expectativa eletrizante do que está por vir.",
+            question: "Qual estado mental traduz com precisão essa expectativa misturada com ansiedade positiva?",
+            formula: "ANXIOUSLY / ANXIOUS (Expectativa Eletrizante)",
+            options: [
+                { 
+                    text: "Anxiously (Ansioso / Com expectativa)", 
+                    correct: true,
+                    engMeaning: "To wait anxiously for an upcoming opportunity.",
+                    ptMeaning: "Esperar com ansiedade positiva e forte expectativa por algo desejado."
+                },
+                { 
+                    text: "Angry (Irritado / Raiva)", 
+                    correct: false,
+                    engMeaning: "Angry implies hostility.",
+                    ptMeaning: "Expressa raiva ou irritação, o que bloqueia o foco no futuro.",
+                    diffReason: "<strong>Diferença Chave:</strong> 'Angry' é raiva. 'Anxiously' projeta sua energia para frente, aguardando um evento futuro."
+                },
+                { 
+                    text: "Confused (Confuso / Indeciso)", 
+                    correct: false,
+                    engMeaning: "Confused implies lack of understanding.",
+                    ptMeaning: "Falta de clareza mental sobre o presente.",
+                    diffReason: "<strong>Diferença Chave:</strong> 'Confused' é dúvida. 'Anxiously' é o corpo em prontidão total aguardando o futuro."
+                },
+                {
+                    text: "Bored (Entediado / Desinteressado)",
+                    correct: false,
+                    engMeaning: "Bored implies lack of interest.",
+                    ptMeaning: "Sensação de tédio ou desinteresse completo.",
+                    diffReason: "<strong>Diferença Chave:</strong> 'Bored' indica falta de interesse, o oposto absoluto da energia de expectativa."
+                }
+            ],
+            feedback: {
+                anchor: 'Perfeita percepção! <strong>"To wait anxiously" means to await something with eager anticipation</strong>. Descreve o estado de prontidão eletrizante em direção ao futuro.'
+            }
+        };
+
+        // FASE 2: MONTAGEM DA EXPRESSÃO
+        const phase2Scene = {
+            type: 'blocks',
+            tag: "🧱 FASE 2: MONTAGEM DA EXPRESSÃO DE EXPECTATIVA",
+            showBreakdown: true,
+            showEmailMockup: false,
+            showChat: false,
+            showThoughtBubble: false,
+            showTimeline: false,
+            isResponseBuilder: false,
+            context: "Em inglês, transformamos essa energia na estrutura 'Look forward to' — olhar para a frente em direção ao futuro positivo.",
+            question: "Utilizando os 3 pilares conceituais exibidos acima, monte os blocos na ordem exata:",
+            targetBlocks: ["Look", "forward", "to"],
+            availableBlocks: ["forward", "Look", "backward", "to", "for", "out", "at"],
+            formula: "LOOK (Olhar) + FORWARD (Em frente) + TO (Para)",
+            feedback: {
+                anchor: 'Excelente! Você conectou a intenção visual à estrutura real: <strong>LOOK FORWARD TO</strong>.'
+            }
+        };
+
+        // FASE 3: DECODIFICADOR DE INTENÇÃO & FLEXÃO PRONOMINAL
+        const phase3Scenes = [
+            {
+                type: 'choice',
+                tag: "✉️ FASE 3 (1/3): PROPOSTA EM GRUPO (COLETIVO VS PESSOAL)",
+                showBreakdown: false,
+                showEmailMockup: true,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: false,
+                isResponseBuilder: false,
+                emailTo: "team@globalcommunity.com",
+                emailSubject: "Upcoming Collaborative Project",
+                emailBody: "Hi everyone,<br>We have reviewed all the ideas for our upcoming group project.<br><br><span class=\"email-blank\">[ Escolha a melhor declaração ]</span><br><br>Best,<br>Project Team",
+                context: "Você está combinando um projeto em grupo em nome de toda a sua equipe para alinhar os próximos passos.",
+                question: "Qual opção alinha perfeitamente a representação de grupo (We) e a regência correta (to + -ing)?",
+                formula: "WE LOOK FORWARD TO + VERBO(-ING)",
+                options: [
+                    {
+                        text: "We look forward to finalizing the project.",
+                        correct: true,
+                        engMeaning: "We look forward to finalizing...",
+                        ptMeaning: "Aguardamos / Ficamos no aguardo de finalizar o projeto. (Grupo + regência correta)"
+                    },
+                    {
+                        text: "I look forward to finalizing the project.",
+                        correct: false,
+                        engMeaning: "I look forward to finalizing...",
+                        ptMeaning: "Uso do pronome singular 'I' em mensagem do grupo.",
+                        diffReason: "<strong>SUBÓTIMO:</strong> Usar 'I' em mensagens de equipe individualiza algo do grupo. O tom natural de equipe é usar <strong>'We'</strong>."
+                    },
+                    {
+                        text: "We look forward to finalize the project.",
+                        correct: false,
+                        engMeaning: "We look forward to finalize...",
+                        ptMeaning: "[Erro de Regência] Infinitivo 'finalize' sem -ING.",
+                        diffReason: "<strong>INCORRETO:</strong> Erro de regência. A preposição 'to' nesta estrutura exige obrigatoriamente o verbo no gerúndio: <strong>finalizing</strong>."
+                    },
+                    {
+                        text: "We look forward for finalizing the project.",
+                        correct: false,
+                        engMeaning: "We look forward for finalizing...",
+                        ptMeaning: "[Erro de Preposição] Troca de TO por FOR.",
+                        diffReason: "<strong>INCORRETO:</strong> A regência fixa da expressão é <strong>LOOK FORWARD TO</strong>, e nunca 'for'."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>CORRETO:</strong> Uso preciso do pronome <em>"We"</em> para falar pelo grupo combinado com a regência perfeita (to + -ing).',
+                    usageDetail: 'Em mensagens de equipe, utilizar o pronome <strong>We</strong> demonstra alinhamento coletivo.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "✉️ FASE 3 (2/3): FLEXÃO DE 3ª PESSOA (HE/SHE/CARLOS)",
+                showBreakdown: false,
+                showEmailMockup: true,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: false,
+                isResponseBuilder: false,
+                emailTo: "organizers@event.com",
+                emailSubject: "Upcoming Workshop Confirmation",
+                emailBody: "Hi team,<br>Regarding our upcoming workshop session next Tuesday:<br><br><span class=\"email-blank\">[ Atualização sobre o palestrante ]</span><br><br>Best regards,<br>Organizing Team",
+                context: "Você está atualizando os organizadores de um evento sobre a expectativa de um colega (Carlos) para o workshop.",
+                question: "Qual opção aplica corretamente a flexão verbal de 3ª pessoa e a regência?",
+                formula: "HE/CARLOS LOOKS FORWARD TO + VERBO(-ING)",
+                options: [
+                    {
+                        text: "Carlos looks forward to meeting the team.",
+                        correct: true,
+                        engMeaning: "Carlos looks forward to meeting...",
+                        ptMeaning: "Carlos aguarda com expectativa encontrar a equipe. (Flexão correta do 's' + meeting)"
+                    },
+                    {
+                        text: "Carlos look forward to meeting the team.",
+                        correct: false,
+                        engMeaning: "Carlos look forward to...",
+                        ptMeaning: "[Erro Gramatical] Omite o '-s' na 3ª pessoa do singular.",
+                        diffReason: "<strong>INCORRETO:</strong> Com 3ª pessoa do singular (He/She/Carlos), a terminação '-s' é inegociável: o correto é <strong>looks forward to...</strong>."
+                    },
+                    {
+                        text: "Carlos looks forward to meet the team.",
+                        correct: false,
+                        engMeaning: "Carlos looks forward to meet...",
+                        ptMeaning: "[Erro de Verbo] Usa o infinitivo 'meet' sem -ING.",
+                        diffReason: "<strong>INCORRETO:</strong> A estrutura exige <strong>looks forward to meeting</strong>."
+                    },
+                    {
+                        text: "Carlos is seeing the hour to meet the team.",
+                        correct: false,
+                        engMeaning: "Carlos is seeing the hour...",
+                        ptMeaning: "[Tradução Literal] Erro de 'não vê a hora'.",
+                        diffReason: "<strong>INCORRETO:</strong> Não existe 'seeing the hour' em inglês."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>CORRETO:</strong> Flexão de 3ª pessoa mantida (<em>"looks"</em>) e regência verbal correta com o gerúndio (<em>"meeting"</em>).',
+                    usageDetail: 'Manter a concordância no singular (He/She/It + <strong>looks</strong>) garante a correção gramatical em qualquer frase.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "✉️ FASE 3 (3/3): METAS PESSOAIS & MENTORIA (1:1 COM MENTOR)",
+                showBreakdown: false,
+                showEmailMockup: true,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: false,
+                isResponseBuilder: false,
+                emailTo: "mentor@community.org",
+                emailSubject: "Mentorship Goals & Next Steps",
+                emailBody: "Hi Sarah,<br>I have drafted my key learning goals for our upcoming session.<br><br><span class=\"email-blank\">[ Escolha a declaração pessoal ]</span><br><br>Best,<br>Alex",
+                context: "Você está em uma conversa com sua mentora para alinhar seus objetivos de aprendizado pessoal.",
+                question: "Qual opção demonstra protagonismo e interesse pessoal (I) com a regência adequada?",
+                formula: "I LOOK FORWARD TO + VERBO(-ING)",
+                options: [
+                    {
+                        text: "I look forward to discussing my goals.",
+                        correct: true,
+                        engMeaning: "I look forward to discussing...",
+                        ptMeaning: "Estou ansioso / Aguardo com expectativa discutir minhas metas."
+                    },
+                    {
+                        text: "We look forward to discussing my goals.",
+                        correct: false,
+                        engMeaning: "We look forward to discussing...",
+                        ptMeaning: "Uso indevido do pronome 'We' para metas individuais.",
+                        diffReason: "<strong>INCORRETO:</strong> Em conversas sobre seus objetivos individuais, o correto é usar <strong>'I look forward to...'</strong>."
+                    },
+                    {
+                        text: "I am looking forward to discuss my goals.",
+                        correct: false,
+                        engMeaning: "I am looking forward to discuss...",
+                        ptMeaning: "[Erro de Regência] Infinitivo 'discuss' sem -ING.",
+                        diffReason: "<strong>INCORRETO:</strong> Falha de regência. A estrutura exige o gerúndio: <strong>discussing</strong>."
+                    },
+                    {
+                        text: "I look forward for discussing my goals.",
+                        correct: false,
+                        engMeaning: "I look forward for...",
+                        ptMeaning: "[Erro de Preposição] Troca de TO por FOR.",
+                        diffReason: "<strong>INCORRETO:</strong> A preposição correta é sempre <strong>TO</strong>."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>CORRETO:</strong> Uso preciso da 1ª pessoa do singular (<em>"I"</em>) para transmitir seu interesse direto e pessoal sobre suas metas.',
+                    usageDetail: 'Usar <strong>I</strong> em conversas individuais deixa sua intenção clara e direta.'
+                }
+            }
+        ];
+
+        // FASE 4: RESPONSE BUILDER
+        const phase4Scene = {
+            type: 'choice',
+            tag: "⚡ FASE 4: RESPONSE BUILDER (REAÇÃO EM TEMPO REAL)",
+            showBreakdown: false,
+            showEmailMockup: false,
+            showChat: true,
+            showThoughtBubble: false,
+            showTimeline: false,
+            isResponseBuilder: true,
+            chatSender: "💬 Carlos (Amigo de Viagem)",
+            chatMessage: "Hey! Just confirmed our flight and hotel for the trip tomorrow! Are you ready to present our travel route to the group?",
+            context: "Você recebeu uma mensagem no aplicativo. Clique em 'RESPONDER' e escolha a resposta em 5 SEGUNDOS!",
+            question: "Clique no botão abaixo para iniciar o cronômetro:",
+            formula: "REAÇÃO ÁGIL: I'M LOOKING FORWARD TO + VERB(-ING)",
+            options: [
+                {
+                    text: "Absolutely! I'm really looking forward to presenting our route tomorrow.",
+                    correct: true,
+                    engMeaning: "Absolutely! I'm really looking forward to presenting...",
+                    ptMeaning: "Com certeza! Estou muito entusiasmado para apresentar nossa rota amanhã."
+                },
+                {
+                    text: "Absolutely! I look forward to present our route tomorrow.",
+                    correct: false,
+                    engMeaning: "I look forward to present...",
+                    ptMeaning: "[Erro no verbo] Faltou o -ING em 'presenting'.",
+                    diffReason: "<strong>Atenção:</strong> Lembre-se que 'look forward to' exige o verbo em <strong>-ING (presenting)</strong>."
+                },
+                {
+                    text: "Absolutely! I look forward for presenting our route tomorrow.",
+                    correct: false,
+                    engMeaning: "I look forward for...",
+                    ptMeaning: "[Erro de preposição] Troca do 'TO' por 'FOR'.",
+                    diffReason: "<strong>Erro de Regência:</strong> Não use 'FOR'. A estrutura fixa exige <strong>LOOK FORWARD TO</strong>."
+                },
+                {
+                    text: "Absolutely! I don't see the hour to present our route tomorrow.",
+                    correct: false,
+                    engMeaning: "I don't see the hour...",
+                    ptMeaning: "[Tradução Literal] 'Não vejo a hora'.",
+                    diffReason: "<strong>Incorreto:</strong> 'Don't see the hour' não existe em inglês."
+                }
+            ],
+            feedback: {
+                anchor: '<strong>Sensacional! Reação rápida e precisa!</strong> Em conversas dinâmicas, <em>"I\'m looking forward to..."</em> transmite entusiasmo e prontidão.'
+            }
+        };
+
+        // FASE 5: MAPEAMENTO DE INTENÇÃO
+        const phase5Scenes = [
+            {
+                type: 'choice',
+                tag: "🧠 FASE 5 (1/2): MAPEAMENTO DE INTENÇÃO - EXPECTATIVA ATIVA",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: true,
+                showTimeline: false,
+                isResponseBuilder: false,
+                thoughtText: "I'm really looking forward to launching our community podcast next month!",
+                context: "Você ouve ou quer dizer a frase acima entre amigos. Para conectar seu cérebro à intenção comunicativa (sem traduzir palavra por palavra), qual bloco em português corresponde ao mesmo estado mental?",
+                question: "Qual grupo de expressões em PT-BR captura essa intenção mental do 'LOOK FORWARD TO'?",
+                formula: "LOOK FORWARD TO ➔ BLOCO DE EXPECTATIVA POSITIVA",
+                options: [
+                    {
+                        text: "• Mal vejo a hora de\n• Ansioso para\n• Altas expectativas para",
+                        correct: true,
+                        engMeaning: "Looking forward to launching",
+                        ptMeaning: "Bloco A: Expectativa ativa, entusiasmo e foco no futuro próximo."
+                    },
+                    {
+                        text: "• Fico feliz de\n• Agradável saber que\n• Sensacional pensar isso",
+                        correct: false,
+                        engMeaning: "Pleased / Glad about current facts",
+                        ptMeaning: "Bloco B: Validação do presente / Fatos consumados.",
+                        diffReason: "<strong>Diferença de Foco:</strong> Este bloco foca em contentamento presente ('I'm glad that'), e não na projeção de expectativa futura do 'Look forward to'."
+                    },
+                    {
+                        text: "• Preocupado com\n• Receoso sobre\n• Cauteloso em relação a",
+                        correct: false,
+                        engMeaning: "Worried / Concerned about",
+                        ptMeaning: "Bloco C: Apreensão ou ansiedade negativa.",
+                        diffReason: "<strong>Diferença de Sentimento:</strong> 'Look forward to' carrega tom energizante positivo. Apreensão usaria 'concerned' ou 'anxious about'."
+                    },
+                    {
+                        text: "• Sem opinião sobre\n• Indiferente quanto a\n• Neutro em relação a",
+                        correct: false,
+                        engMeaning: "Neutral / Indifferent",
+                        ptMeaning: "Bloco D: Neutralidade ou passividade.",
+                        diffReason: "<strong>Diferença de Energia:</strong> 'Look forward to' demonstra alto engajamento, oposto à apatia deste bloco."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Excelente Mapeamento!</strong> O bloco de pensamentos <em>"Mal vejo a hora / Ansioso para / Altas expectativas para"</em> é a tradução da sua intenção direta para <strong>LOOK FORWARD TO</strong>.',
+                    usageDetail: 'Treinar por blocos de intenção elimina o hábito de traduzir palavra por palavra.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "🧠 FASE 5 (2/2): MAPEAMENTO DE INTENÇÃO - AGUARDO CORDIAL",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: true,
+                showTimeline: false,
+                isResponseBuilder: false,
+                thoughtText: "We look forward to receiving your photos from the festival!",
+                context: "Ao encerrar uma troca de mensagens com um amigo ou conhecido, usamos 'Look forward to' para manter um tom acolhedor e atencioso.",
+                question: "Qual bloco de equivalência em português expressa a intenção dessa frase?",
+                formula: "LOOK FORWARD TO RECEIVING ➔ BLOCO DE AGUARDO ATENCIOSO",
+                options: [
+                    {
+                        text: "• Fico no aguardo de\n• Em expectativa para\n• Com vontade de ver",
+                        correct: true,
+                        engMeaning: "Look forward to receiving",
+                        ptMeaning: "Bloco A: Aguardo simpático, amigável e cortês."
+                    },
+                    {
+                        text: "• Fico feliz de\n• Agradável saber que\n• Sensacional pensar isso",
+                        correct: false,
+                        engMeaning: "Glad / Satisfied with feedback",
+                        ptMeaning: "Bloco B: Reação de satisfação a um fato atual.",
+                        diffReason: "<strong>Diferença de Uso:</strong> Reagir positivamente a algo não expressa a expectativa de receber algo no futuro."
+                    },
+                    {
+                        text: "• Cobro o envio de\n• Exijo resposta sobre\n• Mandem logo isso",
+                        correct: false,
+                        engMeaning: "Demanding / Aggressive response",
+                        ptMeaning: "Bloco C: Cobrança incisiva ou impaciente.",
+                        diffReason: "<strong>Diferença de Tom:</strong> 'Look forward to' é amigável e leve. Cobranças impacientes alteram o tom da mensagem."
+                    },
+                    {
+                        text: "• Sem pressa para\n• Quando der você manda\n• Nem me importo tanto",
+                        correct: false,
+                        engMeaning: "Passive / Low priority",
+                        ptMeaning: "Bloco D: Baixa prioridade ou indiferença.",
+                        diffReason: "<strong>Diferença de Posicionamento:</strong> 'Look forward to' demonstra interesse ativo."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Perfeito!</strong> Para demonstrar esse aguardo simpático <em>"Fico no aguardo / Com vontade de ver"</em>, utilize sempre <strong>LOOK FORWARD TO RECEIVING / SEEING</strong>.',
+                    usageDetail: 'Sua mente conecta a intenção de aguardo amigável diretamente à estrutura nativa!'
+                }
+            }
+        ];
+
+        // FASE 6: DECODIFICADOR TEMPORAL & NUANCES DE TOM
+        const phase6Scenes = [
+            {
+                type: 'choice',
+                tag: "⏳ FASE 6 (1/3): NUANCE TEMPORAL - PRESENTE SIMPLES (POSTURA FORMAL OU POLIDA)",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: true,
+                isResponseBuilder: false,
+                timelineBadge: "PRESENTE SIMPLES (I LOOK FORWARD TO)",
+                timelineText: "Estrutura usada em e-mails polidos e mensagens formais para estabelecer uma postura constante de expectativa positiva.",
+                context: "Você está escrevendo uma mensagem para uma instituição cultural ou universidade sobre um programa de intercâmbio.",
+                question: "Qual frase reflete exatamente esse tom polido de presente simples?",
+                formula: "SIMPLE PRESENT ➔ POSTURA ATENCIOSA CONSTANTE",
+                options: [
+                    {
+                        text: "We look forward to participating in the exchange program.",
+                        correct: true,
+                        engMeaning: "We look forward to participating...",
+                        ptMeaning: "Aguardamos / Ficamos no aguardo de participar do programa de intercâmbio."
+                    },
+                    {
+                        text: "We were looking forward to participating in the exchange program.",
+                        correct: false,
+                        engMeaning: "We were looking forward to...",
+                        ptMeaning: "Nós estávamos aguardando no passado.",
+                        diffReason: "<strong>Erro Temporal:</strong> O passado contínuo ('were looking') indica que a expectativa ficou no passado."
+                    },
+                    {
+                        text: "We look forward to participate in the exchange program.",
+                        correct: false,
+                        engMeaning: "We look forward to participate...",
+                        ptMeaning: "[Erro de Verbo] Infinitivo sem -ING.",
+                        diffReason: "<strong>Erro Gramatical:</strong> A preposição 'TO' exige a forma verbal com <strong>-ING (participating)</strong>."
+                    },
+                    {
+                        text: "We are with expectations to participate.",
+                        correct: false,
+                        engMeaning: "We are with expectations...",
+                        ptMeaning: "[Tradução Literal] 'Estamos com expectativas'.",
+                        diffReason: "<strong>Tradução Literal:</strong> 'With expectations' soa não natural em inglês."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Perfeito!</strong> O presente simples <em>"We look forward to..."</em> sinaliza uma postura atenciosa e polida.',
+                    usageDetail: 'Use esta forma em e-mails formais e comunicações institucionais.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "⏳ FASE 6 (2/3): NUANCE TEMPORAL - PRESENTE CONTÍNUO (ENTUSIASMO VIVO NO AGORA)",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: true,
+                isResponseBuilder: false,
+                timelineBadge: "PRESENTE CONTÍNUO (I'M LOOKING FORWARD TO)",
+                timelineText: "Estrutura usada para demonstrar entusiasmo pessoal ativo e imediato em momentos descontraídos ou conversas entre conhecidos.",
+                context: "Seu amigo convidou você para assistir a um show ou festival no fim de semana. Você quer demonstrar empolgação genuína.",
+                question: "Qual opção expressa esse estado de entusiasmo ativo no momento presente?",
+                formula: "PRESENT CONTINUOUS ➔ ENTUSIASMO PESSOAL NO AGORA",
+                options: [
+                    {
+                        text: "I'm really looking forward to going to the concert this weekend!",
+                        correct: true,
+                        engMeaning: "I'm really looking forward to going...",
+                        ptMeaning: "Estou muito ansioso / Mal vejo a hora de ir ao show este fim de semana!"
+                    },
+                    {
+                        text: "I looked forward to going to the concert this weekend.",
+                        correct: false,
+                        engMeaning: "I looked forward to...",
+                        ptMeaning: "Eu fiquei ansioso para ir ao show.",
+                        diffReason: "<strong>Erro Temporal:</strong> O passado simples ('looked') desconecta o entusiasmo do momento presente."
+                    },
+                    {
+                        text: "I'm looking forward to go to the concert this weekend.",
+                        correct: false,
+                        engMeaning: "I'm looking forward to go...",
+                        ptMeaning: "[Erro de Verbo] Faltou o -ING no verbo 'go'.",
+                        diffReason: "<strong>Erro Gramatical:</strong> Mesmo no presente contínuo, a regra permanece: use o verbo acompanhado de <strong>-ING (going)</strong>."
+                    },
+                    {
+                        text: "I am seeing the concert with good eyes.",
+                        correct: false,
+                        engMeaning: "I am seeing with good eyes...",
+                        ptMeaning: "[Tradução Literal] 'Estou vendo com bons olhos'.",
+                        diffReason: "<strong>Erro Idiomático:</strong> 'Seeing with good eyes' é uma tradução direta que não faz sentido em inglês."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Excelente!</strong> O uso do contínuo <em>"I\'m looking forward to..."</em> adiciona calor e empolgação imediata à frase.',
+                    usageDetail: 'Esta nuance é perfeita para redes sociais, mensagens instantâneas e encontros com amigos.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "⏳ FASE 6 (3/3): NUANCE TEMPORAL - PASSADO SIMPLES (EXPECTATIVA CONCLUÍDA / RETROSPECTIVA)",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: true,
+                isResponseBuilder: false,
+                timelineBadge: "PASSADO SIMPLES (I LOOKED FORWARD TO)",
+                timelineText: "Estrutura usada para relatar uma expectativa mantida no passado antes que um evento acontecesse.",
+                context: "Você encontra um artista ou palestrante após a apresentação e quer dizer que estava ansioso para ouvi-lo antes do evento começar.",
+                question: "Qual opção expressa essa expectativa vivida no tempo passado?",
+                formula: "PAST SIMPLE ➔ EXPECTATIVA VIVIDA NO PASSADO",
+                options: [
+                    {
+                        text: "I really looked forward to hearing your music today.",
+                        correct: true,
+                        engMeaning: "I really looked forward to hearing...",
+                        ptMeaning: "Eu estava / fiquei muito ansioso para ouvir sua música hoje."
+                    },
+                    {
+                        text: "I look forward to hearing your music today.",
+                        correct: false,
+                        engMeaning: "I look forward to hearing...",
+                        ptMeaning: "Fico no aguardo de ouvir sua música. (Ainda não aconteceu)",
+                        diffReason: "<strong>Incoerência Contextual:</strong> Usar o presente simples ('look') sugere que a apresentação ainda não começou."
+                    },
+                    {
+                        text: "I was looking forward to hear your music today.",
+                        correct: false,
+                        engMeaning: "I was looking forward to hear...",
+                        ptMeaning: "[Erro de Verbo] Faltou o sufixo -ING em 'hear'.",
+                        diffReason: "<strong>Regra Verbal Mantida:</strong> Mesmo no passado progressivo, o verbo seguinte exige <strong>-ING (hearing)</strong>."
+                    },
+                    {
+                        text: "I had excitement to hear your music today.",
+                        correct: false,
+                        engMeaning: "I had excitement...",
+                        ptMeaning: "[Tradução Mecânica] 'Tive empolgação'.",
+                        diffReason: "<strong>Incorreto:</strong> Expressar expectativa retrospectiva utiliza nativamente a forma no passado da expressão <strong>LOOKED FORWARD TO</strong>."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Perfeito!</strong> Usar <em>"I looked forward to..."</em> demonstra que a expectativa existiu no passado recente.',
+                    usageDetail: 'Sua mente domina as 3 dimensões temporais da expressão (Presente Polido, Presente Entusiasta e Passado Retrospectivo)!'
+                }
+            }
+        ];
+
+        // FASE 7: DECODIFICADOR CULTURAL & MODELO MENTAL
+        const phase7Scenes = [
+            {
+                type: 'choice',
+                tag: "🌐 FASE 7 (1/2): MODELO MENTAL - VIDA REAL VS. TRADUÇÃO LITERAL",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: true,
+                timelineBadge: "PENSAMENTO PT-BR vs. PENSAMENTO ENG",
+                timelineText: "PT-BR foca na impaciência do tempo ('Não vejo a hora'). ENG foca na projeção espacial para a frente ('Look forward' = mirar no futuro).",
+                isResponseBuilder: false,
+                context: "Você está combinando de reencontrar um grande amigo no fim de semana. Em português, dizemos espontaneamente: 'Não vejo a hora de a gente se encontrar e bater um papo!'",
+                question: "Para traduzir a INTENÇÃO MENTAL (e não as palavras ao pé da letra), qual estrutura em inglês soa 100% nativa?",
+                formula: "PT-BR ('Não vejo a hora') ➔ ENG ('Looking forward to catching up')",
+                options: [
+                    {
+                        text: "I'm really looking forward to catching up with you!",
+                        correct: true,
+                        engMeaning: "I'm really looking forward to catching up...",
+                        ptMeaning: "Projeta a mente no futuro com alegria. (Equivalente cultural perfeito)"
+                    },
+                    {
+                        text: "I don't see the hour to meet you!",
+                        correct: false,
+                        engMeaning: "I don't see the hour...",
+                        ptMeaning: "[Tradução Literal] Tentativa errada de traduzir 'não vejo a hora'.",
+                        diffReason: "<strong>Falso Amigo Mental:</strong> Em inglês não existe a figura de 'ver a hora' para expressar expectativa. A mente anglófona enxerga o futuro à frente (Look forward)."
+                    },
+                    {
+                        text: "I am with hurry to meet you!",
+                        correct: false,
+                        engMeaning: "I am with hurry...",
+                        ptMeaning: "[Tradução Direta] 'Estou com pressa'.",
+                        diffReason: "<strong>Inadequação:</strong> 'With hurry' significa estar com pressa/atrasado, o que altera completamente o sentido da frase."
+                    },
+                    {
+                        text: "I can't wait for catching up with you!",
+                        correct: false,
+                        engMeaning: "I can't wait for catching up...",
+                        ptMeaning: "[Erro de Regência] 'Can't wait' usa infinitivo (to catch) ou 'for + substantivo'.",
+                        diffReason: "<strong>Erro Estrutural:</strong> 'Can't wait' é bastante usado informalmente, mas com verbo exige o infinitivo (can't wait to catch up), e não 'for + ing'."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Mudança de Mindset!</strong> Você substituiu a ideia de impaciência temporal do português (<em>"não vejo a hora"</em>) pela visão natural em inglês (<em>"look forward to"</em>).',
+                    usageDetail: 'Nativos em inglês enxergam eventos futuros como algo à frente na linha do tempo. Por isso usam o verbo de visão <strong>LOOK</strong> com o vetor <strong>FORWARD</strong>.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "🌐 FASE 7 (2/2): MENSAGENS E REDES SOCIAL - CONEXÕES NATURAIS",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: true,
+                timelineBadge: "EQUIVALÊNCIA DE INTENÇÃO EM MENSAGENS",
+                timelineText: "PT-BR costuma encerrar combinações com 'Fico no aguardo'. Em ENG, 'Look forward to' cria uma ponte de empolgação e simpatia.",
+                isResponseBuilder: false,
+                context: "Seu grupo de amigos combinou uma viagem de férias. No grupo de mensagens, você quer dizer 'Fico no aguardo de ver as fotos da casa que alugamos!'. Como expressar isso naturally?",
+                question: "Qual é a correspondência mental exata para manter a naturalidade e fluidez no chat?",
+                formula: "PT-BR ('Fico no aguardo de ver') ➔ ENG ('Looking forward to seeing')",
+                options: [
+                    {
+                        text: "I'm looking forward to seeing the photos of the house!",
+                        correct: true,
+                        engMeaning: "I'm looking forward to seeing...",
+                        ptMeaning: "Estou ansioso / no aguardo de ver as fotos! (Forma fluida e nativa)"
+                    },
+                    {
+                        text: "I remain in the waiting to see the photos!",
+                        correct: false,
+                        engMeaning: "I remain in the waiting...",
+                        ptMeaning: "[Tradução Literal] 'Permaneço na espera'.",
+                        diffReason: "<strong>Erro de Tradução Direta:</strong> Traduzir 'permanecer no aguardo' ao pé da letra gera uma frase robótica e estranha."
+                    },
+                    {
+                        text: "I stay awaiting for the photos!",
+                        correct: false,
+                        engMeaning: "I stay awaiting...",
+                        ptMeaning: "[Tradução Mecânica] 'Fico aguardando'.",
+                        diffReason: "<strong>Falta de Fluidez:</strong> A combinação 'stay awaiting' soa arcaica e excessivamente literal."
+                    },
+                    {
+                        text: "I am expecting to see the photos!",
+                        correct: false,
+                        engMeaning: "I am expecting...",
+                        ptMeaning: "Estou cobrando / exigindo ver as fotos.",
+                        diffReason: "<strong>Nuance de Tom:</strong> 'Expect' pode passar uma ideia de cobrança ou obrigação, enquanto 'Look forward to' expressa entusiasmo leve."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Perfeito!</strong> A correspondência para expressar essa expectativa boa em conversas do dia a dia é sempre <strong>"I\'m looking forward to..."</strong>.',
+                    usageDetail: 'Entender a equivalência cultural evita a tradução palavra por palavra e garante conversas fluidas em qualquer ambiente.'
+                }
+            }
+        ];
+
+        // FASE 8: SINTONIA CULTURAL & REAÇÃO NATIVA
+        const phase8Scenes = [
+            {
+                type: 'choice',
+                tag: "🇧🇷 FASE 8 (1/3): REAÇÃO A MENSAGEM INFORMAL (EMPOLGAÇÃO)",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: true,
+                showThoughtBubble: false,
+                showTimeline: true,
+                timelineBadge: "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+                timelineText: "Seu amigo gringo mandou uma mensagem super empolgada no WhatsApp. Qual é a melhor resposta em PORTUGUÊS para responder na mesma vibração?",
+                isResponseBuilder: false,
+                chatSender: "💬 Alex (Amigo Intercambista)",
+                chatMessage: "Hey! I'm so looking forward to the road trip this Saturday! It's going to be epic!",
+                context: "Seu amigo Alex está hiperempolgado com a viagem de sábado. Você quer responder em português combinando com a energia dele.",
+                question: "Qual resposta em PT-BR reflete com 100% de naturalidade e sintonia a empolgação da mensagem?",
+                formula: "MENSAGEM EM ENG (ALTA EMPOLGAÇÃO) ➔ RESPOSTA PT-BR (SINTONIA NATURAL)",
+                options: [
+                    {
+                        text: "Nossa, eu também! Tô super animado, já deixei tudo esquematizado!",
+                        correct: true,
+                        engMeaning: "Same here! I'm super excited, everything is set!",
+                        ptMeaning: "Resposta fluida, entusiasta e perfeitamente sintonizada no tom informal."
+                    },
+                    {
+                        text: "Eu estou olhando para a frente para a nossa viagem de sábado.",
+                        correct: false,
+                        engMeaning: "Literal translation of 'looking forward'.",
+                        ptMeaning: "[Português Robótico] Calque mecânico do inglês.",
+                        diffReason: "<strong>Tradução Autómata:</strong> 'Olhar para a frente para' não existe como expressão de entusiasmo em português real."
+                    },
+                    {
+                        text: "Prezado Alex, confirmo que recebi sua notificação com expectativa.",
+                        correct: false,
+                        engMeaning: "Overly formal corporate response.",
+                        ptMeaning: "[Incongruência de Tom] Excessivamente formal.",
+                        diffReason: "<strong>Erro de Tom:</strong> Responder a uma mensagem descontraída de amigo com tom documental quebra a sintonia social."
+                    },
+                    {
+                        text: "Eu estava aguardando no passado por esta viagem.",
+                        correct: false,
+                        engMeaning: "Temporal confusion.",
+                        ptMeaning: "[Erro de Sentido] Coloca a empolgação no passado.",
+                        diffReason: "<strong>Erro Temporal:</strong> O evento vai acontecer no sábado, a resposta precisa vibrar no presente/futuro."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Sintonia Perfeita!</strong> Quando um nativo usa <em>"I\'m so looking forward to..."</em> num contexto informal, ele espera um abraço de entusiasmo como <em>"Nossa, eu também! Tô super animado!"</em>.',
+                    usageDetail: 'Sua mente aprendeu a transitar entre os idiomas sem travar em traduções mecânicas.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "🇧🇷 FASE 8 (2/3): REAÇÃO A MENSAGEM POLIDA / INTERMEDIÁRIA",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: true,
+                showThoughtBubble: false,
+                showTimeline: true,
+                timelineBadge: "MINI-JOGO: SINTONIA DE RESPOSTA PT-BR",
+                timelineText: "Um colega do curso enviou uma mensagem cordial sobre o encontro de estudos. Escolha a resposta em PT-BR com a dosagem certa de cortesia.",
+                isResponseBuilder: false,
+                chatSender: "💬 Sarah (Colega de Estudos)",
+                chatMessage: "Hi! We look forward to seeing you at our study session tomorrow at the library.",
+                context: "Sarah enviou uma mensagem simpática e organizada no grupo de estudos. Como responder em PT-BR mantendo a cordialidade?",
+                question: "Qual opção em português responde à altura com naturalidade e boa convivência?",
+                formula: "MENSAGEM EM ENG (CORDIAL/POLIDA) ➔ RESPOSTA PT-BR (CORDIALIDADE EQUILIBRADA)",
+                options: [
+                    {
+                        text: "Com certeza! Também estou bastante ansioso para nosso encontro amanhã na biblioteca.",
+                        correct: true,
+                        engMeaning: "Sure! I'm also really looking forward to our session tomorrow.",
+                        ptMeaning: "Equilíbrio perfeito entre educação, clareza e acolhimento."
+                    },
+                    {
+                        text: "Nós olhamos para a frente para ver você amanhã.",
+                        correct: false,
+                        engMeaning: "Literal word-for-word translation.",
+                        ptMeaning: "[Português Robótico] Tradução palavra por palavra.",
+                        diffReason: "<strong>Tradutor Automático:</strong> Ninguém fala 'olhar para a frente' em português para dizer que quer encontrar alguém."
+                    },
+                    {
+                        text: "Fechado mano, tmj amanhã sem falta bro!",
+                        correct: false,
+                        engMeaning: "Excessively informal / slang.",
+                        ptMeaning: "[Gíria Excessiva] Pode soar informal demais dependendo do colega.",
+                        diffReason: "<strong>Descompasso de Tom:</strong> A frase em inglês usou o presente simples polido (We look forward to), então uma resposta cordial e clara encaixa melhor."
+                    },
+                    {
+                        text: "Não vejo a hora de ontem que já passou.",
+                        correct: false,
+                        engMeaning: "Nonsensical phrase.",
+                        ptMeaning: "[Frase Sem Sentido] Mistura temporal incorreta.",
+                        diffReason: "<strong>Incoerência:</strong> Confunde a projeção de futuro com o passado."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Excelente Sintonia!</strong> Responder com <em>"Com certeza! Também estou bastante ansioso..."</em> espelha perfeitamente a polidez acolhedora de <em>"We look forward to..."</em>.',
+                    usageDetail: 'Sua mente domina a ponte de duplo sentido: entende o inglês nativo e reage no português ideal!'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "🇧🇷 FASE 8 (3/3): O DESAFIO DA REAÇÃO RÁPIDA (DECODIFICADOR MENTAL)",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: true,
+                showThoughtBubble: false,
+                showTimeline: true,
+                timelineBadge: "DESAFIO FINAL DA FASE 8",
+                timelineText: "Ajuste fino de interpretação cultural: identifique o que a outra pessoa REALMENTE quis dizer e escolha o melhor retorno em PT-BR.",
+                isResponseBuilder: false,
+                chatSender: "💬 Lucas (Organizador do Evento)",
+                chatMessage: "We look forward to receiving your photos from the festival for the group album!",
+                context: "Lucas enviou uma lembrança amigável no grupo solicitando o envio das fotos do festival.",
+                question: "Qual é a reação mais natural e adequada em português para confirmar que você entendeu o pedido cordial dele?",
+                formula: "INTENÇÃO DE AGUARDO CORDIAL ➔ REAÇÃO PRÁTICA EM PT-BR",
+                options: [
+                    {
+                        text: "Perfeito, Lucas! Já estou separando as melhores fotos e te mando até o fim do dia.",
+                        correct: true,
+                        engMeaning: "Perfect! I'm selecting the best ones and sending them soon.",
+                        ptMeaning: "Confirma a intenção de aguardo com uma ação prática e simpática."
+                    },
+                    {
+                        text: "Eu estou olhando para frente para receber as fotos também.",
+                        correct: false,
+                        engMeaning: "Literal translation error.",
+                        ptMeaning: "[Erro de Inversão] Acha que é ele quem vai receber.",
+                        diffReason: "<strong>Erro de Papel:</strong> Lucas está aguardando receber AS SUAS fotos. A resposta precisa confirmar o envio, e não a recepção."
+                    },
+                    {
+                        text: "Por que você está tão exigente e impaciente cobrando essas fotos?",
+                        correct: false,
+                        engMeaning: "Misinterpreting polite anticipation as aggression.",
+                        ptMeaning: "[Interpretação Equivocada] Acha que 'Look forward to' é cobrança bruta.",
+                        diffReason: "<strong>Erro de Mapeamento:</strong> 'Look forward to' é uma forma gentil de aguardo, jamais uma cobrança agressiva ou impaciente."
+                    },
+                    {
+                        text: "Não vejo a hora de você me mandar as fotos do festival.",
+                        correct: false,
+                        engMeaning: "Inverting who is sending what.",
+                        ptMeaning: "[Inversão de Ação] Esperando o envio do outro.",
+                        diffReason: "<strong>Atenção ao Sujeito:</strong> Ele disse 'receiving YOUR photos'. A ação de enviar é sua!"
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>EXCELENTE DECODIFICAÇÃO!</strong> Você identificou a intenção do envio e respondeu em português de forma prática e amigável!',
+                    usageDetail: 'Avançando agora para a Fase 9: Mapeamento Cognitivo e Extração Mental Profunda!'
+                }
+            }
+        ];
+
+        // FASE 9: PONTE COGNITIVA PT-BR & EXTRAÇÃO MENTAL PROFUNDA
+        const phase9Scenes = [
+            {
+                type: 'choice',
+                tag: "🇧🇷 FASE 9 (1/3): PONTE COGNITIVA PT-BR - CARGA EMOCIONAL",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: true,
+                showTimeline: true,
+                timelineBadge: "FASE 9: EXTRAÇÃO MENTAL",
+                timelineText: "Conecte o sentimento real em português à estrutura em inglês, eliminando a tradução palavra por palavra.",
+                isResponseBuilder: false,
+                thoughtText: "I'm looking forward to taking some time off next week!",
+                context: "Sua mente em português precisa acionar o gatilho emocional correto antes de construir a frase em inglês.",
+                question: "Ao sentir o alívio e a expectativa das férias, qual expressão em PT-BR ocupa EXATAMENTE o mesmo espaço mental?",
+                formula: "SENTIMENTO DE ANTECIPAÇÃO POSITIVA ➔ GATILHO EM PT-BR",
+                options: [
+                    {
+                        text: "• 'Contando as horas pra descansar!'\n• 'Mal posso esperar pelas férias!'",
+                        correct: true,
+                        engMeaning: "I'm looking forward to taking time off!",
+                        ptMeaning: "Expressão espontânea de ansiedade positiva e alívio antecipado."
+                    },
+                    {
+                        text: "• 'Eu olho para a frente para descansar.'\n• 'Estou olhando no futuro para as férias.'",
+                        correct: false,
+                        engMeaning: "Literal word-for-word translation.",
+                        ptMeaning: "[Tradução Robótica] Calque mecânico sem equivalência cultural.",
+                        diffReason: "<strong>Tradução Automática:</strong> Ninguém fala 'olhar para a frente' em PT-BR. O motor mental real no Brasil é 'contar as horas' ou 'mal posso esperar'."
+                    },
+                    {
+                        text: "• 'Preciso urgentemente parar.'\n• 'Estou muito cansado hoje.'",
+                        correct: false,
+                        engMeaning: "Focusing on fatigue rather than future excitement.",
+                        ptMeaning: "[Foco no Cansaço] Descreve o problema no presente, não a expectativa.",
+                        diffReason: "<strong>Foco Incorreto:</strong> 'Look forward to' projeta a energia para a experiência futura positiva, não para o estresse atual."
+                    },
+                    {
+                        text: "• 'Acho que talvez viaje.'\n• 'Quem sabe semana que vem.'",
+                        correct: false,
+                        engMeaning: "Uncertainty / Hesitation.",
+                        ptMeaning: "[Hesitação] Expressa dúvida em vez de expectativa certa.",
+                        diffReason: "<strong>Falta de Convicção:</strong> 'Look forward to' pressupõe que o evento futuro é certo e aguardado."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Ponte Cognitiva Criada!</strong> Conectar <em>"I\'m looking forward to..."</em> ao sentimento de <em>"Contando as horas!"</em> instala a chave nativa no seu cérebro.',
+                    usageDetail: 'Sempre que você pegar sua mente pensando "contando as horas", dispare o modelo: <strong>I\'m looking forward to + [verb-ING / noun]</strong>.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "🧠 FASE 9 (2/3): TRAVA GRAMATICAL COGNITIVA (A REGRA DO -ING)",
+                showBreakdown: false,
+                showEmailMockup: false,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: true,
+                timelineBadge: "DESMISTIFICANDO O 'TO' PREPOSICIONAL",
+                timelineText: "Em PT-BR dizemos 'ansioso para FAZER' (infinitivo). Em inglês, o 'TO' nesta expressão é uma PREPOSIÇÃO (equivale a 'para'). Preposição exige verbo em -ING!",
+                isResponseBuilder: false,
+                context: "Muitos alunos erram dizendo 'I look forward to meet you' porque mentalizam o 'to' do português (para + infinitivo).",
+                question: "Qual o raciocínio mental correto que elimina para sempre o erro do infinitivo após 'Look forward to'?",
+                formula: "LOOK FORWARD TO (Preposição) + VERBO(-ING)",
+                options: [
+                    {
+                        text: "O 'to' pertence à expressão e atua como preposição ('para'). Toda preposição em inglês exige o verbo seguinte com -ING.",
+                        correct: true,
+                        engMeaning: "Look forward to + [Verb-ING]",
+                        ptMeaning: "Entendimento estrutural que previne a tradução direta do infinitivo em PT-BR."
+                    },
+                    {
+                        text: "Usa-se o -ING porque a ação está acontecendo exatamente no momento em que se fala.",
+                        correct: false,
+                        engMeaning: "Confusing with continuous action (Present Continuous).",
+                        ptMeaning: "[Confusão Conceitual] Acha que -ING aqui é gerúndio de ação contínua.",
+                        diffReason: "<strong>Erro Conceitual:</strong> O -ING aqui NÃO é gerúndio de ação em andamento, e sim a forma exigida após uma preposição (To)."
+                    },
+                    {
+                        text: "O -ING é opcional e serve apenas para deixar o tom do e-mail mais informal.",
+                        correct: false,
+                        engMeaning: "Thinking -ING is optional or stylistic.",
+                        ptMeaning: "[Lenda Urbana Gramatical] Acha que a regra é opcional.",
+                        diffReason: "<strong>Incorreto:</strong> O sufixo -ING nesta regência é OBRIGATÓRIO, tanto no contexto informal quanto no formal."
+                    },
+                    {
+                        text: "Deve-se usar o verbo no infinitivo sem -ING sempre que se fala com pronomes no plural.",
+                        correct: false,
+                        engMeaning: "Fabricated rule.",
+                        ptMeaning: "[Regra Inexistente] Invenção sobre plural e infinitivo.",
+                        diffReason: "<strong>Sem Relação:</strong> O pronome (singular ou plural) não altera a regra da preposição + -ING."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Trava Cognitiva Desbloqueada!</strong> Agora sua mente entende que o <strong>TO</strong> é a ponte/preposição, exigindo obrigatoriamente a forma <strong>-ING</strong> no verbo seguinte.',
+                    usageDetail: 'Lembre-se: <em>Look forward to hearing</em>, <em>Look forward to seeing</em>, <em>Look forward to meeting</em>.'
+                }
+            },
+            {
+                type: 'choice',
+                tag: "🎯 FASE 9 (3/3): MATRIZ DE RESPOSTA RÁPIDA (GATILHO AUTOMÁTICO)",
+                showBreakdown: false,
+                showEmailMockup: true,
+                showChat: false,
+                showThoughtBubble: false,
+                showTimeline: false,
+                isResponseBuilder: false,
+                emailTo: "client@company.com",
+                emailSubject: "Proposal Review & Next Steps",
+                emailBody: "Dear Mr. Davis,<br>Thank you for submitting the updated project budget.<br><br><span class=\"email-blank\">[ Insira o encerramento profissional correto ]</span><br><br>Sincerely,<br>Ana Silva",
+                context: "Você precisa encerrar um e-mail formal em inglês correspondente ao nosso profissional 'Fico no aguardo de analisar sua proposta'.",
+                question: "Qual opção aciona a ponte cognitiva perfeita entre o PT-BR profissional e o inglês fluente?",
+                formula: "FORMAL PT-BR ('Fico no aguardo de analisar') ➔ ENG ('I look forward to reviewing')",
+                options: [
+                    {
+                        text: "I look forward to reviewing your proposal.",
+                        correct: true,
+                        engMeaning: "I look forward to reviewing your proposal.",
+                        ptMeaning: "Fico no aguardo / Aguardo com expectativa a análise da sua proposta."
+                    },
+                    {
+                        text: "I stay in the waiting to review your proposal.",
+                        correct: false,
+                        engMeaning: "I stay in the waiting...",
+                        ptMeaning: "[Tradução Literal] Calque direto de 'fico no aguardo'.",
+                        diffReason: "<strong>Falso Amigo Gramatical:</strong> 'Stay in the waiting' é uma tradução literal malfeita. O padrão corporativo universal é <strong>I look forward to reviewing...</strong>"
+                    },
+                    {
+                        text: "I look forward to review your proposal.",
+                        correct: false,
+                        engMeaning: "I look forward to review...",
+                        ptMeaning: "[Erro de Regência] Infinitivo 'review' sem -ING.",
+                        diffReason: "<strong>Erro de Regência:</strong> Faltou o sufixo -ING após a preposição 'to' (reviewing)."
+                    },
+                    {
+                        text: "I am awaiting for your proposal review.",
+                        correct: false,
+                        engMeaning: "I am awaiting for...",
+                        ptMeaning: "[Erro de Regência] O verbo 'await' não utiliza a preposição 'for'.",
+                        diffReason: "<strong>Erro de Regência:</strong> O verbo 'await' é transitivo direto (await your review). Nativamente, 'look forward to' soa muito mais cortês."
+                    }
+                ],
+                feedback: {
+                    anchor: '<strong>Mapeamento Concluído com Sucesso!</strong> Você dominou a ponte cognitiva PT-BR e eliminou vícios de tradução literal.',
+                    usageDetail: 'Sua mente agora conecta a intenção, a emoção e a estrutura gramatical perfeita sem hesitar!'
+                }
+            }
+        ];
+
+        // FASE 10: CONEXÃO COGNITIVA FINAL (MATCHING ENGINE - 10 PARES)
+        const phase10Scene = {
+            type: 'matching',
+            tag: "🔗 FASE 10: CONEXÃO COGNITIVA FINAL (MATCHING ENGINE)",
+            showBreakdown: false,
+            showEmailMockup: false,
+            showChat: false,
+            showThoughtBubble: false,
+            showTimeline: true,
+            timelineBadge: "DESAFIO FINAL DA JORNADA (10 PARES)",
+            timelineText: "Conecte todas as 10 frases em inglês aos seus significados e equivalências equivalentes em português para provar a fixação total!",
+            isResponseBuilder: false,
+            context: "Para concluir seu treinamento, associe cada expressão em inglês (à esquerda) à sua tradução e intenção correta em português (à direita). Clique em um item da esquerda e depois na sua correspondência à direita.",
+            question: "Faça a ligação das 10 combinações:",
+            formula: "DOMÍNIO COMPLETO: LOOK FORWARD TO (10/10 CONEXÕES)",
+            pairs: [
+                { id: 1, eng: "1. I'm looking forward to meeting you.", pt: "Estou muito ansioso para te conhecer." },
+                { id: 2, eng: "2. We look forward to hearing from you soon.", pt: "Ficamos no aguardo de sua resposta em breve." },
+                { id: 3, eng: "3. She looks forward to starting her new job.", pt: "Ela mal vê a hora de começar no novo emprego." },
+                { id: 4, eng: "4. They are looking forward to the holiday weekend.", pt: "Eles estão super animados para o feriado prolongado." },
+                { id: 5, eng: "5. I looked forward to your visit all week.", pt: "Eu fiquei na expectativa da sua visita a semana toda." },
+                { id: 6, eng: "6. We look forward to working together on this project.", pt: "Esperamos com entusiasmo trabalhar juntos neste projeto." },
+                { id: 7, eng: "7. Are you looking forward to moving to your new house?", pt: "Você está empolgado para mudar para a casa nova?" },
+                { id: 8, eng: "8. I always look forward to my morning coffee.", pt: "Eu sempre espero com alegria meu café da manhã." },
+                { id: 9, eng: "9. He wasn't looking forward to the dentist appointment.", pt: "Ele não estava nada animado para a consulta no dentista." },
+                { id: 10, eng: "10. Look forward to seeing you at the event tonight!", pt: "No aguardo para te ver no evento hoje à noite!" }
+            ],
+            feedback: {
+                anchor: '🏆 <strong>PARABÉNS! JORNADA CONCLUÍDA COM EXCELÊNCIA!</strong><br><br>Você conectou perfeitamente todos os 10 pares da Fase Final! Sua mente assimilou completamente o <strong>Mastery Engine: Anticipation & Intent Decoder</strong>.<br><br>Agora a estrutura <strong>LOOK FORWARD TO</strong> e suas nuances (Presente, Passado, Contínuo, Formal e Informal) fazem parte do seu repertório fluente e automático!'
+            }
+        };
+
+        // JORNADA COMPLETA (20 ETAPAS AO TODO)
+        let gameScenes = [];
+        let currentSceneIndex = 0;
+        let selectedBlocks = [];
+        let answeredCurrent = false;
+        
+        // Estado da Fase 10 (Matching)
+        let matchingSelectedLeftId = null;
+        let matchingMatchedCount = 0;
+        
+        let timerInterval = null;
+        let timeLeft = 5.0;
+
+        function initGame() {
+            gameScenes = [
+                phase1Scene,
+                phase2Scene,
+                ...phase3Scenes,
+                phase4Scene,
+                ...phase5Scenes,
+                ...phase6Scenes,
+                ...phase7Scenes,
+                ...phase8Scenes,
+                ...phase9Scenes,
+                phase10Scene
+            ];
+            
+            currentSceneIndex = 0;
+            renderScene();
+        }
+
+        function renderScene() {
+            stopTimer();
+            answeredCurrent = false;
+            selectedBlocks = [];
+            matchingSelectedLeftId = null;
+            matchingMatchedCount = 0;
+
+            const scene = gameScenes[currentSceneIndex];
+
+            document.getElementById('progress-text').innerText = `${currentSceneIndex + 1} / ${gameScenes.length}`;
+            document.getElementById('progress-fill').style.width = `${((currentSceneIndex + 1) / gameScenes.length) * 100}%`;
+
+            // Imagem
+            const imageBox = document.getElementById('image-box');
+            if (scene.imageUrl) {
+                document.getElementById('stage-image').src = scene.imageUrl;
+                imageBox.style.display = 'flex';
+            } else {
+                imageBox.style.display = 'none';
+            }
+
+            // Timeline Card
+            const timelineCard = document.getElementById('timeline-card');
+            if (scene.showTimeline) {
+                document.getElementById('timeline-badge').innerText = scene.timelineBadge;
+                document.getElementById('timeline-text').innerText = scene.timelineText;
+                timelineCard.style.display = 'flex';
+            } else {
+                timelineCard.style.display = 'none';
+            }
+
+            // Thought Bubble
+            const thoughtCard = document.getElementById('thought-bubble-card');
+            if (scene.showThoughtBubble) {
+                document.getElementById('thought-text').innerText = scene.thoughtText;
+                thoughtCard.style.display = 'flex';
+            } else {
+                thoughtCard.style.display = 'none';
+            }
+
+            // Chat UI
+            const chatCard = document.getElementById('chat-card');
+            if (scene.showChat) {
+                document.getElementById('chat-sender').innerText = scene.chatSender;
+                document.getElementById('chat-message').innerText = scene.chatMessage;
+                chatCard.style.display = 'flex';
+            } else {
+                chatCard.style.display = 'none';
+            }
+
+            // Email Mockup
+            const emailMockup = document.getElementById('email-mockup');
+            if (scene.showEmailMockup) {
+                document.getElementById('email-to').innerText = scene.emailTo;
+                document.getElementById('email-subject').innerText = scene.emailSubject;
+                document.getElementById('email-body').innerHTML = scene.emailBody;
+                emailMockup.style.display = 'block';
+            } else {
+                emailMockup.style.display = 'none';
+            }
+
+            // Decomposição
+            const breakdown = document.getElementById('concept-breakdown');
+            if (scene.showBreakdown) {
+                breakdown.style.display = 'grid';
+            } else {
+                breakdown.style.display = 'none';
+            }
+
+            document.getElementById('scenario-tag').innerText = scene.tag;
+            document.getElementById('scenario-context').innerText = scene.context;
+            document.getElementById('question-text').innerText = scene.question;
+            
+            document.getElementById('feedback-card').style.display = 'none';
+            document.getElementById('timer-container').style.display = 'none';
+            document.getElementById('btn-start-reply').style.display = 'none';
+
+            const optionsContainer = document.getElementById('options-container');
+            const blocksContainer = document.getElementById('blocks-container');
+            const matchingContainer = document.getElementById('matching-container');
+
+            if (scene.type === 'choice') {
+                blocksContainer.style.display = 'none';
+                matchingContainer.style.display = 'none';
+                
+                if (scene.isResponseBuilder) {
+                    optionsContainer.style.display = 'none';
+                    document.getElementById('btn-start-reply').style.display = 'block';
+                    renderChoiceOptions(scene, false);
+                } else {
+                    optionsContainer.style.display = 'flex';
+                    renderChoiceOptions(scene, true);
+                }
+            } else if (scene.type === 'blocks') {
+                optionsContainer.style.display = 'none';
+                matchingContainer.style.display = 'none';
+                blocksContainer.style.display = 'flex';
+                renderBlockOptions(scene);
+            } else if (scene.type === 'matching') {
+                optionsContainer.style.display = 'none';
+                blocksContainer.style.display = 'none';
+                matchingContainer.style.display = 'grid';
+                renderMatchingOptions(scene);
+            }
+        }
+
+        function renderChoiceOptions(scene, active) {
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            const optionsToRender = shuffle(scene.options);
+
+            optionsToRender.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.text;
+                btn.onclick = () => {
+                    if (answeredCurrent) return;
+                    stopTimer();
+                    answeredCurrent = true;
+                    
+                    if(opt.correct) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                    
+                    showChoiceFeedback(opt, scene);
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function activateResponseBuilder() {
+            document.getElementById('btn-start-reply').style.display = 'none';
+            document.getElementById('options-container').style.display = 'flex';
+            document.getElementById('timer-container').style.display = 'flex';
+            document.getElementById('question-text').innerText = "Selecione rapidamente a melhor resposta:";
+            
+            startPhase4Timer();
+        }
+
+        function startPhase4Timer() {
+            timeLeft = 5.0;
+            const timerBadge = document.getElementById('timer-badge');
+            const timerFill = document.getElementById('timer-fill');
+            
+            timerBadge.innerText = "5.0s";
+            timerFill.style.width = "100%";
+
+            const intervalMs = 100;
+            timerInterval = setInterval(() => {
+                timeLeft -= (intervalMs / 1000);
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    stopTimer();
+                    handleTimerTimeout();
+                } else {
+                    timerBadge.innerText = `${timeLeft.toFixed(1)}s`;
+                    timerFill.style.width = `${(timeLeft / 5) * 100}%`;
+                }
+            }, intervalMs);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function handleTimerTimeout() {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const scene = gameScenes[currentSceneIndex];
+            const timeoutOption = {
+                correct: false,
+                text: "⏰ Tempo Esgotado!",
+                engMeaning: "Time expired.",
+                ptMeaning: "Você não escolheu dentro dos 5 segundos.",
+                diffReason: "<strong>Tempo Esgotado:</strong> Treine para identificar a estrutura <em>I'm looking forward to + -ING</em> instantaneamente!"
+            };
+
+            showChoiceFeedback(timeoutOption, scene);
+        }
+
+        function renderBlockOptions(scene) {
+            clearSelectedBlocks();
+            const availableContainer = document.getElementById('available-blocks');
+            availableContainer.innerHTML = '';
+
+            const shuffledBlocks = shuffle(scene.availableBlocks);
+
+            shuffledBlocks.forEach((word, idx) => {
+                const block = document.createElement('div');
+                block.className = 'word-block';
+                block.innerText = word;
+                block.id = `block-${idx}`;
+                block.onclick = () => selectBlock(word, `block-${idx}`);
+                availableContainer.appendChild(block);
+            });
+        }
+
+        function selectBlock(word, blockId) {
+            if (answeredCurrent) return;
+            const el = document.getElementById(blockId);
+            if (el.classList.contains('used')) return;
+
+            el.classList.add('used');
+            selectedBlocks.push({ word, blockId });
+            updateDropZone();
+        }
+
+        function updateDropZone() {
+            const dropZone = document.getElementById('drop-zone');
+            if (selectedBlocks.length === 0) {
+                dropZone.innerHTML = '<span class="drop-zone-placeholder">Clique nos blocos abaixo para montar a expressão</span>';
+                return;
+            }
+
+            dropZone.innerHTML = '';
+            selectedBlocks.forEach((item) => {
+                const block = document.createElement('div');
+                block.className = 'word-block';
+                block.innerText = item.word;
+                dropZone.appendChild(block);
+            });
+        }
+
+        function clearSelectedBlocks() {
+            if (answeredCurrent) return;
+            selectedBlocks.forEach(item => {
+                const el = document.getElementById(item.blockId);
+                if (el) el.classList.remove('used');
+            });
+            selectedBlocks = [];
+            updateDropZone();
+        }
+
+        function verifyBlocks() {
+            if (answeredCurrent) return;
+            const scene = gameScenes[currentSceneIndex];
+            
+            const userString = selectedBlocks.map(b => b.word.toLowerCase()).join(' ');
+            const targetString = scene.targetBlocks.map(b => b.toLowerCase()).join(' ');
+            const isCorrect = userString === targetString;
+
+            answeredCurrent = true;
+
+            const dummyOption = {
+                correct: isCorrect,
+                text: selectedBlocks.map(b => b.word).join(' ') || "Nenhum bloco selecionado",
+                engMeaning: selectedBlocks.map(b => b.word).join(' '),
+                ptMeaning: isCorrect ? "Estrutura correta montada." : "Sequência incorreta dos blocos.",
+                diffReason: "A ordem exata deve respeitar: Ação (LOOK) + Direção (FORWARD) + Alvo (TO)."
+            };
+
+            showChoiceFeedback(dummyOption, scene);
+        }
+
+        // FASE 10: RENDERIZAR MATCHING ENGINE (10 PARES)
+        function renderMatchingOptions(scene) {
+            const leftList = document.getElementById('matching-left-list');
+            const rightList = document.getElementById('matching-right-list');
+            leftList.innerHTML = '';
+            rightList.innerHTML = '';
+
+            const leftItems = scene.pairs.map(p => ({ id: p.id, text: p.eng }));
+            const rightItems = shuffle(scene.pairs.map(p => ({ id: p.id, text: p.pt })));
+
+            leftItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'matching-card';
+                card.innerText = item.text;
+                card.id = `match-left-${item.id}`;
+                card.onclick = () => selectMatchingLeft(item.id);
+                leftList.appendChild(card);
+            });
+
+            rightItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'matching-card';
+                card.innerText = item.text;
+                card.id = `match-right-${item.id}`;
+                card.onclick = () => selectMatchingRight(item.id, scene);
+                rightList.appendChild(card);
+            });
+        }
+
+        function selectMatchingLeft(id) {
+            if (answeredCurrent) return;
+            
+            const currentSelectedCard = document.querySelector('.matching-card.selected');
+            if (currentSelectedCard) {
+                currentSelectedCard.classList.remove('selected');
+            }
+
+            const targetCard = document.getElementById(`match-left-${id}`);
+            if (targetCard.classList.contains('matched')) return;
+
+            matchingSelectedLeftId = id;
+            targetCard.classList.add('selected');
+        }
+
+        function selectMatchingRight(rightId, scene) {
+            if (answeredCurrent || !matchingSelectedLeftId) return;
+
+            const leftCard = document.getElementById(`match-left-${matchingSelectedLeftId}`);
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+
+            if (rightCard.classList.contains('matched')) return;
+
+            if (matchingSelectedLeftId === rightId) {
+                // Par correto!
+                leftCard.classList.remove('selected');
+                leftCard.classList.add('matched');
+                rightCard.classList.add('matched');
+                
+                matchingSelectedLeftId = null;
+                matchingMatchedCount++;
+
+                // Se completou todos os 10 pares
+                if (matchingMatchedCount === scene.pairs.length) {
+                    answeredCurrent = true;
+                    showChoiceFeedback({ correct: true }, scene);
+                }
+            } else {
+                // Erro temporário - Pisca em vermelho
+                leftCard.classList.add('wrong-flash');
+                rightCard.classList.add('wrong-flash');
+                
+                setTimeout(() => {
+                    leftCard.classList.remove('wrong-flash', 'selected');
+                    rightCard.classList.remove('wrong-flash');
+                    matchingSelectedLeftId = null;
+                }, 400);
+            }
+        }
+
+        function showChoiceFeedback(userOpt, scene) {
+            const successView = document.getElementById('view-success');
+            const errorView = document.getElementById('view-error');
+            const usagePanel = document.getElementById('success-usage-panel');
+
+            if (userOpt.correct) {
+                errorView.style.display = 'none';
+                successView.style.display = 'block';
+                document.getElementById('fb-formula-success').innerText = scene.formula;
+                document.getElementById('fb-anchor-success').innerHTML = scene.feedback.anchor;
+
+                if (scene.feedback && scene.feedback.usageDetail) {
+                    document.getElementById('success-usage-text').innerHTML = scene.feedback.usageDetail;
+                    usagePanel.style.display = 'block';
+                } else {
+                    usagePanel.style.display = 'none';
+                }
+
+            } else {
+                successView.style.display = 'none';
+                errorView.style.display = 'block';
+
+                const correctOpt = scene.options ? scene.options.find(o => o.correct) : {
+                    text: scene.targetBlocks ? scene.targetBlocks.join(' ') : "Opção Correta",
+                    engMeaning: scene.targetBlocks ? scene.targetBlocks.join(' ') : "",
+                    ptMeaning: "Expressão oficial esperada."
+                };
+
+                document.getElementById('fb-formula-error').innerText = scene.formula;
+                document.getElementById('comp-user-eng').innerText = userOpt.text;
+                document.getElementById('comp-user-pt').innerText = userOpt.ptMeaning || "Opção selecionada.";
+                document.getElementById('comp-correct-eng').innerText = correctOpt.text;
+                document.getElementById('comp-correct-pt').innerText = correctOpt.ptMeaning || "Opção recomendada.";
+                document.getElementById('comp-diff-reason').innerHTML = userOpt.diffReason || scene.feedback.error || "Preste atenção na sequência gramatical esperada.";
+            }
+
+            const btnNext = document.getElementById('btn-next-step');
+            if (currentSceneIndex === gameScenes.length - 1) {
+                btnNext.innerText = "🏆 Finalizar e Reiniciar o Treinamento Completo";
+            } else {
+                btnNext.innerText = "Avançar para o Próximo Desafio →";
+            }
+
+            document.getElementById('feedback-card').style.display = 'block';
+        }
+
+        function nextScene() {
+            currentSceneIndex++;
+            if (currentSceneIndex < gameScenes.length) {
+                renderScene();
+            } else {
+                alert('🏆 PARABÉNS! Você concluiu com maestria todas as 10 Fases da Jornada Mastery Engine!');
+                initGame();
+            }
+        }
+
+        window.onload = initGame;
+    </script>
+</body>
+</html>
