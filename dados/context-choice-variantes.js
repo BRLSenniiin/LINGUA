@@ -3263,55 +3263,55 @@ const CC_VARIANTS = {
 const CC_IMAGENS_FASE1 = {
   "looking-forward": [
     {
-      "desc": "Pessoa em casa, de pé diante do celular sobre a mesa, com a mão no peito, esperando uma notícia importante; luz do fim de tarde.",
+      "desc": "Cena da conversa da Dani (resultado que sai às 6). Uma mulher jovem, a Dani, sentada no sofá da sala no fim da tarde, segurando o celular com as duas mãos junto ao peito e olhando para a tela com os olhos bem abertos, um meio sorriso e o lábio mordido (animada e um pouco nervosa ao mesmo tempo). Na parede atrás dela, um relógio de ponteiros marcando perto das 6. Sobre a mesinha, uma xícara de chá. Não mostrar calendário, contagem de dias nem texto legível na tela do celular.",
       "url": ""
     },
     {
-      "desc": "Mala aberta sobre a cama, passaporte e passagem ao lado e, na parede, um calendário com os dias riscados até a viagem.",
+      "desc": "Cena do e-mail para o Marco (voo de sexta). Uma pessoa adulta sentada numa mesa de trabalho em casa, digitando num notebook cuja tela mostra só o desenho de um e-mail aberto, sem texto legível. Ela sorri de lado, com o corpo inclinado para a frente, animada. Pela janela, um avião pequeno cruzando o céu. Sobre a mesa, uma caneca e um fone de ouvido. Não mostrar mala, passaporte nem calendário.",
       "url": ""
     },
     {
-      "desc": "Torcedor no sofá, de camisa do time, olhando o celular de madrugada; bandeira e ingresso da final sobre a mesinha.",
+      "desc": "Cena da conversa do Tomás (final amanhã às 8). Dois rapazes, os irmãos, sentados lado a lado num sofá, de noite, os dois com a mesma camisa de time. O Tomás segura dois ingressos e os observa sorrindo; o irmão balança a perna e esfrega as mãos de empolgação. Na parede, um relógio marcando quase meia-noite, e um cobertor dobrado no braço do sofá, sem ser usado (nenhum deles vai dormir). Não mostrar texto legível nos ingressos.",
       "url": ""
     },
     {
-      "desc": "Pessoa sozinha numa plataforma de estação olhando o relógio, com a expressão de quem espera reencontrar um velho amigo.",
+      "desc": "Cena da conversa da Rita (trem da Lena). Uma mulher adulta, a Rita, em pé na plataforma de uma estação de trem, na ponta dos pés, com um pequeno buquê de flores nas mãos, olhando para os trilhos onde um trem aparece ao longe. Ela está sorrindo de orelha a orelha e com os olhos brilhando. Está sozinha na imagem: a amiga ainda não desceu do trem. Não mostrar texto legível no relógio nem em placas.",
       "url": ""
     }
   ],
   "cant-help": [
     {
-      "desc": "Grupo de amigos em volta de uma mesa; um deles aperta os lábios e cobre a boca com a mão, tentando segurar o riso.",
+      "desc": "Cena da conversa da Nina (história da cabra). Uma sala de reunião: o Dave, homem, em pé ao lado de um quadro branco com o desenho simples de uma cabra, gesticulando animado com as duas mãos enquanto conta a história. A Nina, mulher, sentada à mesa, tapa a boca com uma das mãos, com os ombros tremendo e os olhos apertados de tanto rir, tentando manter o rosto sério sem conseguir. Os outros colegas aparecem ao fundo, sorrindo. Não mostrar slides nem notebook com apresentação.",
       "url": ""
     },
     {
-      "desc": "Sala de aula: o professor se recompõe ao lado de um cabo no chão e, na última fileira, um aluno cobre a boca com a mão.",
+      "desc": "Cena do e-mail para o Prof. Costa. Um aluno jovem sentado diante do notebook em casa, à noite, com uma das mãos cobrindo a boca e um sorriso que escapa, as sobrancelhas levantadas em ar de culpa. Em um balão de pensamento acima da cabeça dele, uma lembrança simples: um professor de camisa e gravata tropeçando num cabo estendido no chão de uma sala de aula. A tela do notebook mostra só um e-mail em branco, sem texto legível.",
       "url": ""
     },
     {
-      "desc": "Cachorro pulando de alegria na porta de casa e o dono agachado, tentando fazer cara séria enquanto o sorriso escapa.",
+      "desc": "Cena da conversa da Bia (cachorro na porta). Uma mulher, a Bia, acabou de entrar em casa: a porta está aberta atrás dela e a bolsa ainda está no ombro. Ela está agachada, com uma das mãos com a palma virada para baixo num gesto de calma, e a outra mão quase tocando o cachorro, que pula de alegria com a língua de fora e o rabo agitado. A boca da Bia tenta ficar séria, mas um sorriso escapa nos cantos.",
       "url": ""
     },
     {
-      "desc": "Escritório: um colega acaba de chegar com o cabelo totalmente novo e outro o observa de canto de olho, disfarçando.",
+      "desc": "Cena da conversa do Caio (cabelo azul do Mark). Um escritório com baias. Ao fundo, o Mark, homem, acaba de chegar com o cabelo azul bem forte e está em pé ao lado da própria mesa. Colegas em volta olham para as telas, fingindo que está tudo normal. Em primeiro plano, o Caio, homem, de lado, com a boca um pouco aberta, encarando o cabelo do Mark sem conseguir desviar o olhar. Não mostrar a Rita nem relatório.",
       "url": ""
     }
   ],
   "used-to": [
     {
-      "desc": "Crianças brincando de bola num campinho de terra, em tom de foto antiga, levemente desbotada.",
+      "desc": "Cena da conversa do Vô Tonho (foto antiga). Um senhor idoso, o Vô Tonho, de bengala, parado numa calçada, segurando com as duas mãos uma fotografia antiga em tom sépia. Na foto dá para ver meninos jogando bola num campinho de terra no fim da tarde. Ele olha para a foto com ternura e um sorriso saudoso. O fundo é só uma calçada desfocada, sem destacar nada.",
       "url": ""
     },
     {
-      "desc": "Homem de meia-idade numa varanda, mexendo num isqueiro antigo ao lado de uma churrasqueira apagada.",
+      "desc": "Cena da conversa do Pai (isqueiro antigo). Um homem de meia-idade, o Pai, sentado numa varanda, segurando na palma da mão um isqueiro antigo de metal e olhando para ele com expressão pensativa, de leve sorriso. Ao lado dele, uma churrasqueira apagada com carvão ainda dentro. Não mostrar cigarros, maço nem fumaça.",
       "url": ""
     },
     {
-      "desc": "Sala de aula antiga, com carteiras de madeira e a professora ao quadro-negro, no estilo de uma foto de álbum.",
+      "desc": "Cena do e-mail para o Beto (foto da turma). Uma pessoa adulta em casa, de manhã cedo, segurando uma fotografia antiga de turma: crianças enfileiradas numa sala de aula e, ao lado, uma professora de cabelo preso e óculos, de braços cruzados. A pessoa sorri com saudade. Ao lado dela, um notebook com um e-mail aberto, sem texto legível, e na parede um relógio marcando 6 horas, com a luz fraca da manhã na janela.",
       "url": ""
     },
     {
-      "desc": "Tênis e garrafa de água sobre um banco numa academia vazia, com ar de rotina que ficou para trás.",
+      "desc": "Cena da conversa do Raul (tênis de academia). Um homem, o Raul, acabou de chegar em casa à noite, de camisa social, com a gravata frouxa e uma mochila de notebook no ombro. Ao lado da porta, no chão, um par de tênis de treino já empoeirados, esquecidos. O Raul olha para os tênis com um meio sorriso de saudade. Não mostrar academia, halteres nem garrafa de água.",
       "url": ""
     }
   ]

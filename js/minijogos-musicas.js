@@ -2408,7 +2408,7 @@
         const container = document.getElementById('ci-tab-content');
         const games = [
           { id: 'contextChoice', icon: '💬', stars: 3, label: 'Context Choice', desc: 'Aprenda expressões pelo contexto — não pela tradução. Cada conceito tem 10 fases: da descoberta à produção própria.' },
-          { id: 'missingMeaning', icon: '🔍', stars: 1, label: 'Missing Meaning', desc: 'Encontre o significado. Jogo de fases: na Fase 01 você liga palavras em inglês às imagens de objetos; na Fase 02 completa situações em português com alimentos e bebidas, reutilizando os objetos que já aprendeu; na Fase 03 você interpreta cenas com pessoas, ações, objetos e alimentos e monta frases em inglês; na Fase 04 você descobre como os verbos se relacionam com as palavras e começa a escrever.' },
+          { id: 'missingMeaning', icon: '🔍', stars: 1, label: 'Missing Meaning', desc: 'Encontre o significado. Jogo de fases contínuo: objetos, alimentos, pessoas, verbos, descrições, cenas e inglês do cotidiano.' },
           { id: 'hearIt', icon: '🎧', stars: 4, label: 'Hear It', desc: 'Treine seu ouvido para compreender inglês falado real. Reduções, vocabulário, frases icônicas, expressões e connected speech — qualquer tipo de dificuldade auditiva, um treino de cada vez.' },
           { id: 'storyBuilder', icon: '📖', stars: 4, label: 'Story Builder', desc: 'Transforme compreensão em produção. Avance por histórias textuais construindo frases cada vez mais complexas e naturais.' },
           { id: 'stories', icon: '🎬', stars: 3, label: 'Expressions', desc: 'Cenas reais. Uma expressão, 10 fases — veja como ela evolui do básico ao natural em contextos autênticos.' },

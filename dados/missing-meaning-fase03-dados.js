@@ -133,7 +133,7 @@ const MMJ_F3_CENAS = [
     id: 'SC001', titulo: 'Café da manhã em família', local: 'Cozinha', nivel: 2, fundo: 'cozinha',
     imagem: null, // se preencher com um caminho, ele passa a valer no lugar do arquivo abaixo
     arquivo: 'img/missing-meaning/SC001.webp', // onde colocar a ilustração (se existir, aparece sozinha)
-    descricao: 'Uma cozinha familiar, aconchegante e organizada, durante o café da manhã. Uma mãe está em pé ao lado da mesa, entregando um prato com fatias de pão ao filho pequeno. O pai está sentado à mesa, segurando um copo de leite. A criança está sentada em sua cadeira, estendendo as mãos para receber o prato. Sobre a mesa existem pratos, copos, colheres, pão, manteiga e uma jarra de leite. Todos os elementos devem estar claramente visíveis.',
+    descricao: '<b>Cena:</b> cozinha de uma casa, de manhã, com luz de janela. No centro, uma mesa de madeira retangular, vista de frente.<br><b>Quem aparece (da esquerda para a direita):</b> (1) a MÃE, mulher adulta, EM PÉ ao lado esquerdo da mesa; (2) o FILHO, menino pequeno (uns 5 anos), SENTADO numa cadeira no centro, de frente para a mãe; (3) o PAI, homem adulto, SENTADO à direita da mesa. Só essas 3 pessoas.<br><b>O que cada um faz:</b> a mãe segura com as duas mãos um prato com 3 fatias de pão e o estende na direção do filho (o prato ainda está nas mãos dela). O filho está com os dois braços esticados e as mãos abertas, prestes a receber o prato. O pai segura um copo de leite cheio com uma das mãos, parado, sem beber e sem entregar a ninguém.<br><b>Sobre a mesa:</b> pratos, copos, colheres, pão, manteiga e uma jarra de leite, todos bem visíveis.<br><b>Não deve aparecer:</b> ninguém bebendo, ninguém comendo, nenhum texto.',
     pessoas: ['mother', 'father', 'son'],
     pessoasDist: ['teacher', 'friend', 'daughter'],
     objetos: ['plate', 'glass', 'spoon', 'chair'],
@@ -165,7 +165,7 @@ const MMJ_F3_CENAS = [
     id: 'SC002', titulo: 'Amigos compartilhando um lanche', local: 'Parque', nivel: 3, fundo: 'parque',
     imagem: null, // se preencher com um caminho, ele passa a valer no lugar do arquivo abaixo
     arquivo: 'img/missing-meaning/SC002.webp', // onde colocar a ilustração (se existir, aparece sozinha)
-    descricao: 'Dois amigos estão sentados sobre uma toalha de piquenique em um parque. Um menino está oferecendo um sanduíche à menina, enquanto ela entrega uma garrafa de suco para ele. Entre os dois há uma cesta com maçãs, sanduíches, pratos, copos e guardanapos. Os dois personagens olham um para o outro e demonstram uma interação amigável. A cena deixa claro quem oferece e quem recebe cada elemento.',
+    descricao: '<b>Cena:</b> parque num dia de sol, com grama e uma árvore ao fundo. Uma toalha de piquenique xadrez estendida no chão, no centro da imagem.<br><b>Quem aparece:</b> dois amigos sentados na toalha, um de frente para o outro: o MENINO fica à ESQUERDA e a MENINA fica à DIREITA. Só os dois.<br><b>O que cada um faz:</b> o menino estende um braço para a menina segurando UM SANDUÍCHE, oferecendo (a menina ainda não pegou). Ao mesmo tempo, a menina estende um braço com UMA GARRAFINHA DE SUCO na direção do menino, entregando. Os dois braços ficam esticados e se cruzam no meio: o sanduíche vai da esquerda para a direita e o suco vai da direita para a esquerda. Os dois se olham e sorriem.<br><b>Entre os dois, na toalha:</b> uma cesta com maçãs e outros sanduíches, pratos, copos e guardanapos. As maçãs ficam DENTRO DA CESTA: ninguém segura uma maçã.<br><b>Não deve aparecer:</b> nenhum adulto, nenhum texto.',
     pessoas: ['boy', 'girl'],
     pessoasDist: ['mother', 'teacher', 'waiter', 'customer'],
     objetos: ['plate', 'glass', 'basket'],
@@ -195,7 +195,7 @@ const MMJ_F3_CENAS = [
     id: 'SC003', titulo: 'Preparando uma refeição', local: 'Cozinha', nivel: 4, fundo: 'cozinha',
     imagem: null, // se preencher com um caminho, ele passa a valer no lugar do arquivo abaixo
     arquivo: 'img/missing-meaning/SC003.webp', // onde colocar a ilustração (se existir, aparece sozinha)
-    descricao: 'Um pai e sua filha estão preparando uma refeição juntos na cozinha. O pai está cortando alimentos sobre uma tábua, enquanto a filha segura uma tigela e aguarda que ele coloque os alimentos dentro dela. Sobre a bancada existem vegetais, pão, pratos, talheres, copos e uma jarra de água. A filha participa ativamente da preparação.',
+    descricao: '<b>Cena:</b> cozinha de uma casa, com uma bancada comprida no centro, vista de frente.<br><b>Quem aparece:</b> o PAI, homem adulto, em pé à ESQUERDA da bancada; e a FILHA, menina de uns 8 anos, em pé à DIREITA, ao lado dele e virada para ele. Só os dois.<br><b>O que cada um faz:</b> o pai segura uma FACA e corta uma CENOURA sobre uma tábua de madeira: uma parte da cenoura já está em rodelas e o resto ainda está inteiro. Ao lado da cenoura, na mesma tábua, está uma BATATA inteira, ainda sem cortar, esperando a vez dela. A filha segura com as duas mãos uma TIGELA vazia, perto da tábua, esperando o pai colocar os pedaços dentro. Ela não corta nada.<br><b>Sobre a bancada (parados, ninguém usando):</b> um pão, um prato, um garfo, um copo e uma jarra de água.<br><b>Não deve aparecer:</b> a filha com faca na mão, outras pessoas, nenhum texto.',
     pessoas: ['father', 'daughter'],
     pessoasDist: ['mother', 'son', 'friend', 'waiter'],
     objetos: ['knife', 'bowl', 'plate', 'glass', 'fork'],
@@ -226,7 +226,7 @@ const MMJ_F3_CENAS = [
     id: 'SC004', titulo: 'Atendendo um cliente', local: 'Cafeteria', nivel: 2, fundo: 'cafe',
     imagem: null, // se preencher com um caminho, ele passa a valer no lugar do arquivo abaixo
     arquivo: 'img/missing-meaning/SC004.webp', // onde colocar a ilustração (se existir, aparece sozinha)
-    descricao: 'Interior de uma pequena cafeteria. Um atendente está servindo uma cliente sentada à mesa. Ele segura um prato com um sanduíche e está colocando o prato diante dela. A cliente segura um copo de água e observa o atendente. Sobre a mesa há um guardanapo e talheres. Ao fundo aparecem outras mesas e cadeiras, sem personagens que tirem a atenção da cena.',
+    descricao: '<b>Cena:</b> interior de uma cafeteria pequena. Em primeiro plano, uma mesa de madeira vista de lado; ao fundo, outras mesas e cadeiras vazias, sem pessoas.<br><b>Quem aparece:</b> o GARÇOM, homem adulto de avental, EM PÉ à ESQUERDA da mesa; e a CLIENTE, mulher adulta, SENTADA à DIREITA da mesa, de frente para ele. Só os dois.<br><b>O que cada um faz:</b> o garçom segura com as duas mãos um prato com um SANDUÍCHE e o está pousando na mesa, diante da cliente (o prato ainda está nas mãos dele). A cliente segura com uma das mãos um COPO DE ÁGUA, parado, sem beber, e olha para o garçom.<br><b>Sobre a mesa:</b> um guardanapo, um garfo e uma faca. Nenhuma outra comida.<br><b>Não deve aparecer:</b> a cliente segurando o prato, o garçom segurando o copo, nenhum texto.',
     pessoas: ['waiter', 'customer'],
     pessoasDist: ['mother', 'teacher', 'boy', 'friend'],
     objetos: ['plate', 'glass', 'fork', 'knife', 'chair'],
@@ -257,7 +257,7 @@ const MMJ_F3_CENAS = [
     id: 'SC005', titulo: 'Ajudando um amigo', local: 'Cozinha', nivel: 3, fundo: 'cozinha',
     imagem: null, // se preencher com um caminho, ele passa a valer no lugar do arquivo abaixo
     arquivo: 'img/missing-meaning/SC005.webp', // onde colocar a ilustração (se existir, aparece sozinha)
-    descricao: 'Dois amigos estão em uma cozinha depois de fazer compras. Um deles segura uma sacola aberta com pão, maçãs e uma caixa de leite. O outro está retirando os alimentos da sacola e colocando-os sobre a mesa. Um dos amigos entrega uma maçã ao outro. Sobre a mesa existem pratos, copos e uma tigela.',
+    descricao: '<b>Cena:</b> cozinha de uma casa, logo depois de voltar das compras. Uma mesa no centro, vista de frente.<br><b>Quem aparece:</b> dois amigos em pé, de frente um para o outro: a MULHER à ESQUERDA e o HOMEM à DIREITA. Só os dois.<br><b>O que cada um faz:</b> a mulher segura, com uma das mãos, uma SACOLA ABERTA na altura do peito, no meio entre os dois; dentro dela aparecem pão, maçãs e uma caixa de leite. Com a outra mão, ela estende UMA MAÇÃ na direção do homem, entregando (a maçã ainda está na mão dela). O homem usa uma das mãos para TIRAR UM PÃO de dentro da sacola (o pão está saindo da sacola) e mantém a outra mão aberta, com a palma para cima, esperando receber a maçã. Resumindo: quem SEGURA a sacola é a mulher; quem TIRA o pão é o homem; quem ENTREGA a maçã é a mulher.<br><b>Sobre a mesa:</b> pratos, copos e uma tigela vazia. O leite e as outras maçãs continuam dentro da sacola.<br><b>Não deve aparecer:</b> o homem segurando a sacola, outras pessoas, nenhum texto.',
     pessoas: ['woman', 'man'],
     pessoasDist: ['mother', 'daughter', 'waiter', 'customer'],
     objetos: ['bag', 'plate', 'glass', 'bowl'],
