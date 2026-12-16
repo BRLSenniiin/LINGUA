@@ -52,6 +52,7 @@
       // ═══════════════════════════════════
 
       function showView(name) {
+        if (typeof mmjSair === 'function') mmjSair();
         document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
         document.querySelectorAll('.progress-panel').forEach((p) => p.classList.remove('active'));
         document.querySelectorAll('.nav-skill').forEach((b) => b.classList.remove('active'));

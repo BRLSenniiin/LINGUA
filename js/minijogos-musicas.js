@@ -2487,13 +2487,14 @@
       }
 
       function setCIGameTab(id) {
+        if (ciGameState.gameTab === 'missingMeaning' && id !== 'missingMeaning' && typeof mmjSair === 'function') mmjSair();
         ciGameState.gameTab = id;
         renderCIGamesHub();
       }
 
       function renderCIGameContent(id) {
         if (id === 'contextChoice') renderCIContext();
-        if (id === 'missingMeaning') renderCIMissingMeaning();
+        if (id === 'missingMeaning') mmjEntrar();
         if (id === 'hearIt') renderHearIt();
         if (id === 'storyBuilder') renderStoryBuilder();
         if (id === 'stories') renderCIStoriesGame();

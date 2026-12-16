@@ -409,6 +409,202 @@ function mmjAbasFase() {
 }
 
 // Chamada pelo menu de Minigames (id 'missingMeaning').
+// ══════════════════════════════════════════════════════════════════
+// CONTINUAR OU RECOMEÇAR
+// Quando a pessoa volta ao Missing Meaning (depois de jogar outro jogo ou de sair para o menu),
+// aparece um card perguntando se quer continuar de onde parou ou recomeçar do início.
+//   • Na mesma visita ao site: continua exatamente onde estava (o estado fica na memória).
+//   • Depois de recarregar a página: volta ao início do minijogo em que estava (o resto da partida não é salvo).
+//   • Recomeçar volta à Fase 01 e apaga só o ponto em que a pessoa estava. Os melhores resultados e o
+//     histórico de acertos (MMJ_STORE_KEY) NÃO são apagados.
+// ══════════════════════════════════════════════════════════════════
+
+const MMJ_PROG_KEY = 'lingua-mm-progresso-v1';
+let mmjConfirmado = false; // true = a pessoa já passou pelo card nesta visita ao jogo
+let mmjNaTela = false; // true = o Missing Meaning está aberto na tela
+
+function mmjProgLer() {
+  try {
+    return JSON.parse(localStorage.getItem(MMJ_PROG_KEY)) || null;
+  } catch (e) {
+    return null;
+  }
+}
+function mmjProgGravar(d) {
+  try {
+    if (d) localStorage.setItem(MMJ_PROG_KEY, JSON.stringify(d));
+    else localStorage.removeItem(MMJ_PROG_KEY);
+  } catch (e) {
+    /* sem armazenamento: o card ainda funciona dentro da mesma visita */
+  }
+}
+
+// Descreve onde a pessoa está agora (a partir do estado em memória). Devolve null se ainda não há progresso.
+function mmjDescreverProgresso() {
+  const fase = mmjFaseAtual;
+  const fdef = typeof MMJ_FASES !== 'undefined' ? MMJ_FASES.find((f) => f.numero === fase) : null;
+  const d = { fase: fase, faseNome: fdef ? fdef.titulo : '', ref: null, jogo: '', detalhe: '', feitos: 0, total: 0, ts: Date.now() };
+  if (fase === 1) {
+    const n = typeof mmj !== 'undefined' && mmj && typeof mmjQuantas === 'function' ? mmjQuantas() : 0;
+    if (!n) return null;
+    d.detalhe = 'Em andamento';
+    return d;
+  }
+  if (fase === 2 || fase === 3) {
+    const e = fase === 2 ? (typeof mmj2 !== 'undefined' ? mmj2 : null) : typeof mmj3 !== 'undefined' ? mmj3 : null;
+    d.detalhe = e ? 'Em andamento' : 'Fase aberta';
+    return d;
+  }
+  if (fase === 4 || fase === 5) {
+    const e = fase === 4 ? (typeof mmj4 !== 'undefined' ? mmj4 : null) : typeof mmj5 !== 'undefined' ? mmj5 : null;
+    const ordem = fase === 4 ? (typeof MMJ4_ORDEM !== 'undefined' ? MMJ4_ORDEM : []) : typeof MMJ5_ORDEM !== 'undefined' ? MMJ5_ORDEM : [];
+    const modos = fase === 4 ? (typeof MMJ4_MODOS !== 'undefined' ? MMJ4_MODOS : {}) : typeof MMJ5_MODOS !== 'undefined' ? MMJ5_MODOS : {};
+    if (!e || !e.modo || !modos[e.modo]) {
+      d.detalhe = 'Fase aberta';
+      return d;
+    }
+    d.ref = e.modo;
+    d.jogo = modos[e.modo].nome;
+    d.total = ordem.length;
+    d.feitos = Math.max(0, ordem.indexOf(e.modo));
+    d.detalhe = e.view === 'fim' ? 'Resultado da modalidade' : e.ds && e.ds.length ? 'Desafio ' + Math.min((e.idx || 0) + 1, e.ds.length) + ' de ' + e.ds.length : 'Modalidade aberta';
+    return d;
+  }
+  // fases 6 e 7: lista de minijogos com lição e desafios
+  const e = fase === 6 ? (typeof mmj6 !== 'undefined' ? mmj6 : null) : typeof mmj7 !== 'undefined' ? mmj7 : null;
+  const jogos = fase === 6 ? (typeof MMJ6_JOGOS !== 'undefined' ? MMJ6_JOGOS : {}) : typeof MMJ7_JOGOS !== 'undefined' ? MMJ7_JOGOS : {};
+  const ids = Object.keys(jogos);
+  if (!e || !e.id || !jogos[e.id]) {
+    d.detalhe = 'Fase aberta';
+    return d;
+  }
+  d.ref = e.id;
+  d.jogo = jogos[e.id].num + ' ' + jogos[e.id].nome;
+  d.total = ids.length;
+  d.feitos = Math.max(0, ids.indexOf(e.id));
+  d.detalhe = e.view === 'licao' ? 'Lição' : e.view === 'fim' ? 'Resultado do minijogo' : e.rs && e.rs.length ? 'Desafio ' + Math.min((e.i || 0) + 1, e.rs.length) + ' de ' + e.rs.length : 'Minijogo aberto';
+  return d;
+}
+
+function mmjSalvarProgresso() {
+  const d = mmjDescreverProgresso();
+  mmjProgGravar(d);
+}
+
+// Chamada quando a pessoa sai do Missing Meaning (outro jogo, outra aba, outra tela do site).
+function mmjSair() {
+  if (!mmjNaTela) return;
+  mmjSalvarProgresso();
+  mmjNaTela = false;
+  mmjConfirmado = false;
+}
+
+function mmjTempoAtras(ts) {
+  const s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+  if (s < 90) return 'agora há pouco';
+  const m = Math.round(s / 60);
+  if (m < 60) return 'há ' + m + ' min';
+  const h = Math.round(m / 60);
+  if (h < 24) return 'há ' + h + (h === 1 ? ' hora' : ' horas');
+  const dd = Math.round(h / 24);
+  return 'há ' + dd + (dd === 1 ? ' dia' : ' dias');
+}
+
+function mmjCardContinuar(p, confirmando) {
+  const fase = String(p.fase).padStart(2, '0');
+  const pct = p.total ? Math.round((p.feitos / p.total) * 100) : Math.round(((p.fase - 1) / 7) * 100);
+  const textoBarra = p.total ? p.feitos + ' de ' + p.total + (p.fase === 4 || p.fase === 5 ? ' modalidades concluídas' : ' minijogos concluídos') : 'Fase ' + fase + ' de 07';
+  const acoes = confirmando
+    ? `<div class="mmj-cont-aviso" role="alert"><strong>Recomeçar do início?</strong> Você volta para a Fase 01. Seus melhores resultados continuam salvos.</div>
+       <div class="mmj-cont-botoes">
+         <button type="button" class="mmj-btn" onclick="mmjContinuarCard(false)">Voltar</button>
+         <button type="button" class="mmj-btn prim" onclick="mmjRecomecar()">Sim, recomeçar</button>
+       </div>`
+    : `<div class="mmj-cont-botoes">
+         <button type="button" class="mmj-btn" onclick="mmjContinuarCard(true)">Recomeçar do início</button>
+         <button type="button" class="mmj-btn prim" onclick="mmjContinuar()">Continuar de onde parou →</button>
+       </div>`;
+  return `<div class="mmj"><section class="mmj-cont" role="region" aria-label="Continuar ou recomeçar o Missing Meaning">
+    <div class="mmj-cont-topo"><span class="mmj-cont-icone" aria-hidden="true">🔍</span><div><div class="mmj-cont-sup">Missing Meaning</div><h3 class="mmj-cont-tit">Bem-vindo de volta</h3></div></div>
+    <p class="mmj-cont-sub">Você parou aqui${p.ts ? ' ' + mmjTempoAtras(p.ts) : ''}:</p>
+    <div class="mmj-cont-onde">
+      <div class="mmj-cont-fase">Fase ${fase}${p.faseNome ? ' · ' + p.faseNome : ''}</div>
+      ${p.jogo ? `<div class="mmj-cont-jogo">${p.jogo}</div>` : ''}
+      <div class="mmj-cont-det">${p.detalhe}</div>
+    </div>
+    <div class="mmj-cont-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+    <div class="mmj-cont-legenda">${textoBarra}</div>
+    ${acoes}
+  </section></div>`;
+}
+
+// Entrada do jogo a partir da tela de Minigames.
+function mmjEntrar() {
+  const container = document.getElementById('cig-content');
+  if (!container) return;
+  mmjNaTela = true;
+  if (mmjConfirmado) {
+    renderCIMissingMeaning();
+    return;
+  }
+  const memoria = mmjDescreverProgresso();
+  const p = memoria || mmjProgLer();
+  if (!p) {
+    mmjConfirmado = true;
+    renderCIMissingMeaning();
+    return;
+  }
+  p.emMemoria = !!memoria;
+  window.mmjProgCard = p;
+  container.innerHTML = mmjCardContinuar(p, false);
+}
+
+function mmjContinuarCard(confirmando) {
+  const container = document.getElementById('cig-content');
+  if (container && window.mmjProgCard) container.innerHTML = mmjCardContinuar(window.mmjProgCard, !!confirmando);
+}
+
+function mmjContinuar() {
+  const p = window.mmjProgCard;
+  mmjConfirmado = true;
+  if (p && !p.emMemoria) mmjRestaurar(p);
+  renderCIMissingMeaning();
+}
+
+// Depois de recarregar a página: volta ao início do minijogo/modalidade em que a pessoa estava.
+function mmjRestaurar(p) {
+  const f = p.fase;
+  if (f >= 2 && typeof window['mmj' + f + 'Corpo'] === 'function') mmjFaseAtual = f;
+  if (f === 2 && typeof mmj2NovaPartida === 'function') mmj2NovaPartida();
+  else if (f === 3 && typeof mmj3NovaPartida === 'function') mmj3NovaPartida();
+  else if ((f === 4 || f === 5) && p.ref) {
+    const nova = window['mmj' + f + 'NovaPartida'];
+    if (typeof nova === 'function') nova(p.ref);
+  } else if ((f === 6 || f === 7) && p.ref) {
+    const jogos = f === 6 ? (typeof MMJ6_JOGOS !== 'undefined' ? MMJ6_JOGOS : {}) : typeof MMJ7_JOGOS !== 'undefined' ? MMJ7_JOGOS : {};
+    if (jogos[p.ref]) {
+      const est = { view: 'licao', id: p.ref, slide: 0, dest: null, regs: [], aviso: '' };
+      if (f === 6) mmj6 = est;
+      else mmj7 = est;
+    }
+  }
+}
+
+function mmjRecomecar() {
+  mmjProgGravar(null);
+  window.mmjProgCard = null;
+  mmjFaseAtual = 1;
+  mmj = null;
+  if (typeof mmj2 !== 'undefined') mmj2 = null;
+  if (typeof mmj3 !== 'undefined') mmj3 = null;
+  if (typeof mmj4 !== 'undefined') mmj4 = null;
+  if (typeof mmj5 !== 'undefined') mmj5 = null;
+  if (typeof mmj6 !== 'undefined') mmj6 = null;
+  if (typeof mmj7 !== 'undefined') mmj7 = null;
+  mmjConfirmado = true;
+  renderCIMissingMeaning();
+}
+
 function renderCIMissingMeaning() {
   const container = document.getElementById('cig-content');
   if (!container) return;
@@ -430,4 +626,6 @@ function renderCIMissingMeaning() {
     corpo = mmj.fim ? mmjTelaResultado() : mmjTelaPartida();
   }
   container.innerHTML = `<div class="mmj">${corpo}</div>`;
+  mmjNaTela = true;
+  mmjSalvarProgresso();
 }

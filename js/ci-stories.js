@@ -171,6 +171,7 @@
 
       function switchCITab(tab) {
         AudioEngine.stop();
+        if (tab !== 'games' && typeof mmjSair === 'function') mmjSair();
         document.getElementById('ci-btn-about').classList.toggle('active', tab === 'about');
         const gBtn = document.getElementById('ci-btn-games');
         if (gBtn) gBtn.classList.toggle('active', tab === 'games');
