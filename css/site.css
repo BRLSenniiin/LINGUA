@@ -8889,3 +8889,26 @@
   .mmj7-emo { font-size: 24px; }
   .mmj7-fila { gap: 4px; }
 }
+
+
+/* ── Missing Meaning · card de continuar ou recomeçar ───────────── */
+.mmj-cont { max-width: 520px; margin: 8px auto 20px; padding: 22px 22px 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12); }
+.mmj-cont-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.mmj-cont-icone { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--surface2); font-size: 26px; flex: none; }
+.mmj-cont-sup { color: var(--ink3); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.mmj-cont-tit { margin: 2px 0 0; color: var(--ink); font-size: 22px; line-height: 1.15; }
+.mmj-cont-sub { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
+.mmj-cont-onde { padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 12px; background: var(--surface2); }
+.mmj-cont-fase { color: var(--ink3); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.mmj-cont-jogo { margin-top: 4px; color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1.25; }
+.mmj-cont-det { margin-top: 4px; color: var(--ink2); font-size: 14px; }
+.mmj-cont-barra { height: 8px; margin: 16px 0 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.mmj-cont-barra span { display: block; height: 100%; border-radius: 999px; background: var(--red); }
+.mmj-cont-legenda { color: var(--ink3); font-size: 12px; }
+.mmj-cont-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.mmj-cont-botoes .mmj-btn { flex: 1 1 180px; }
+.mmj-cont-aviso { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--red); border-radius: 12px; color: var(--ink); font-size: 14px; line-height: 1.4; }
+@media (max-width: 520px) {
+  .mmj-cont { padding: 18px 16px 16px; border-radius: 16px; }
+  .mmj-cont-botoes .mmj-btn { flex-basis: 100%; }
+}
