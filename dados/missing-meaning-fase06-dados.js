@@ -791,3 +791,114 @@ MMJ6_JOGOS['3.6'] = {
     m6build('8) Encerre a conversa.', { dialogo: [{ q: 'Leo', t: 'I have to go. See you!' }] }, 'Goodbye!', ['Hello', 'Thanks'], 'Para encerrar: Goodbye!', 'Tchau!', ['Goodbye, Leo!']),
   ],
 };
+
+// ═════════════════════════════════════════════════════════════════
+// COMPLEMENTOS — conteúdos inseridos nos jogos que já existiam (nada foi reescrito)
+// m6add(jogo, slides de lição, desafios novos, posição): a lição nova entra no fim da lição do jogo
+// e os desafios novos entram na parte GUIADA (com dica), antes dos independentes.
+// ═════════════════════════════════════════════════════════════════
+
+function m6i(en, pt) { return { en: en, pt: pt }; }
+function m6add(id, slides, rodadas, pos) {
+  const j = MMJ6_JOGOS[id];
+  if (!j) return;
+  (slides || []).forEach((s) => j.licao.push(s));
+  j.rodadas.splice(pos == null ? 2 : pos, 0, ...rodadas);
+}
+
+// 2.1 · Preposições de tempo: in, on, at
+m6add('2.1', [
+  m6ls('in, on e at', [
+    m6i('at seven', 'às sete (hora exata)'), m6i('on Monday', 'na segunda (dia da semana)'), m6i('in the morning', 'de manhã (parte do dia)'), m6i('in May', 'em maio (mês)'),
+  ], 'At = hora exata. On = dia. In = mês e partes do dia.'),
+], [
+  m6mcq('I wake up ___ seven.', { frase: 'I wake up ___ seven.' }, 'at', ['on', 'in'], 'Hora exata: at seven.', 'Hora exata.'),
+  m6mcq('We have class ___ Monday.', { frase: 'We have class ___ Monday.' }, 'on', ['at', 'in'], 'Dia: on Monday.', ''),
+  m6mcq('I study ___ the morning.', { frase: 'I study ___ the morning.' }, 'in', ['on', 'at'], 'Parte do dia: in the morning.', ''),
+  m6mcq('My birthday is ___ May.', { frase: 'My birthday is ___ May.' }, 'in', ['on', 'at'], 'Mês: in May.', ''),
+]);
+
+// 2.2 · Was / Were e mais verbos no passado
+m6add('2.2', [
+  m6ls('Was e were', [
+    m6i('I was tired yesterday.', 'Eu estava cansado ontem.'), m6i('They were at home.', 'Eles estavam em casa.'),
+    m6i('I/he/she/it → was', 'singular: was'), m6i('you/we/they → were', 'plural e you: were'),
+  ], ''),
+  m6ls('Mais verbos no passado', [
+    m6i('see → saw', 'ver → viu'), m6i('have → had', 'ter → teve'), m6i('make → made', 'fazer → fez'), m6i('come → came', 'vir → veio'),
+  ], 'São irregulares: é preciso decorar cada forma.'),
+], [
+  m6mcq('I ___ tired yesterday.', { frase: 'I ___ tired yesterday.' }, 'was', ['were', 'am'], 'I → was.', 'I → was.'),
+  m6mcq('They ___ at home.', { frase: 'They ___ at home.' }, 'were', ['was', 'is'], 'They → were.', ''),
+  m6mcq('Yesterday I ___ a movie. (see)', { frase: 'Yesterday I ___ a movie.' }, 'saw', ['see', 'seed'], 'See → saw.', ''),
+  m6mcq('She ___ breakfast at eight. (have)', { frase: 'She ___ breakfast at eight.' }, 'had', ['has', 'haved'], 'Have → had.', ''),
+  m6mcq('He ___ a cake. (make)', { frase: 'He ___ a cake.' }, 'made', ['maked', 'make'], 'Make → made.', ''),
+  m6mcq('They ___ to the party. (come)', { frase: 'They ___ to the party.' }, 'came', ['comed', 'come'], 'Come → came.', ''),
+]);
+
+// 2.3 · Wasn't / Weren't e perguntas com Was/Were
+m6add('2.3', [
+  m6ls("Negativa e pergunta com was/were", [
+    m6i("They weren't home.", 'Eles não estavam em casa.'), m6i("She wasn't happy.", 'Ela não estava feliz.'), m6i('Was she happy?', 'Ela estava feliz?'), m6i('Were they at home?', 'Eles estavam em casa?'),
+  ], 'Na pergunta, was/were vai antes do sujeito. Na negativa, ganha n\'t.'),
+], [
+  m6mcq('"Eles não estavam em casa."', {}, "They weren't home.", ["They wasn't home.", "They didn't home.", "They aren't home."], "They → weren't.", 'They → were.'),
+  m6mcq('"Ela estava feliz?"', {}, 'Was she happy?', ['She was happy?', 'Did she happy?', 'Is she was happy?'], 'Was antes do sujeito.', ''),
+  m6build('Monte: "Eles estavam em casa?"', {}, 'Were they at home', ['was', 'did'], 'Were they at home?', ''),
+]);
+
+// 3.2 · Pedir repetição e esclarecimento
+m6add('3.2', [
+  m6ls('Quando você não entende', [
+    m6i('Can you repeat that, please?', 'Você pode repetir, por favor?'), m6i('What do you mean?', 'O que você quer dizer?'), m6i("I don't understand.", 'Eu não entendo.'), m6i('Can you speak slowly?', 'Você pode falar devagar?'), m6i('What does this mean?', 'O que isto significa?'),
+  ], 'Pedir esclarecimento mantém a conversa viva.'),
+], [
+  m6mcq('Você não ouviu direito. Diga:', { dialogo: [{ q: 'Leo', t: 'The meeting is at ten.' }, { q: 'Você', gap: true }] }, 'Can you repeat that, please?', ['What is your name?', 'It is two dollars.', 'See you soon!'], 'Pedir para repetir.', 'Você não ouviu.'),
+  m6mcq('Você não entendeu a ideia. Diga:', { dialogo: [{ q: 'Leo', t: 'It is a piece of cake.' }, { q: 'Você', gap: true }] }, 'What do you mean?', ['Thank you very much.', 'I am fine.', 'Where is the bank?'], 'What do you mean? pede esclarecimento.', ''),
+  m6mcq('Alguém fala rápido demais. Diga:', {}, 'Can you speak slowly, please?', ['Can you eat slowly?', 'I speak a lot.', 'Please speak fast.'], 'Speak slowly = falar devagar.', ''),
+]);
+
+// 3.3 · Reações e continuidade
+m6add('3.3', [
+  m6ls('Reagir ao que a pessoa diz', [
+    m6i('Really?', 'É mesmo?'), m6i('Oh, I see!', 'Ah, entendi!'), m6i("That's interesting!", 'Que interessante!'),
+  ], 'Reagir mostra que você está acompanhando a conversa.'),
+], [
+  m6mcq('Reaja à notícia.', { dialogo: [{ q: 'Ana', t: 'I won a prize!' }, { q: 'Você', gap: true }] }, 'Really? That is great!', ['I do not like prizes.', 'Where is the park?', 'It is two dollars.'], 'Really? mostra interesse.', 'Mostre interesse.'),
+  m6mcq('Você entendeu a explicação. Diga:', { dialogo: [{ q: 'Ana', t: 'The shop closes at six on Sundays.' }, { q: 'Você', gap: true }] }, 'Oh, I see!', ['I am hungry.', 'See you later!', 'It is cold.'], 'Oh, I see! = ah, entendi.', ''),
+  m6mcq('Reaja ao comentário.', { dialogo: [{ q: 'Ana', t: 'I speak four languages.' }, { q: 'Você', gap: true }] }, "That's interesting!", ["That's the bank!", 'I am not tired.', 'You are welcome.'], 'Reação positiva.', ''),
+]);
+
+// 3.4 · Pedido indireto de ajuda
+m6add('3.4', [
+  m6ls('Informação ou pedido de ajuda?', [
+    m6i('Do you know where the bank is?', 'Você sabe onde fica o banco? (quer a informação)'), m6i("I can't find my bag.", 'Não encontro minha bolsa. (pede ajuda sem pedir)'),
+    m6i('Could you help me?', 'Você poderia me ajudar? (pede ajuda)'),
+  ], 'Às vezes a pessoa pede ajuda sem dizer "help me": ela só conta o problema.'),
+], [
+  m6mcq('"Do you know where the bank is?" é:', {}, 'Um pedido de informação', ['Um agradecimento', 'Uma despedida', 'Um convite'], 'Quer saber onde fica o banco.', 'A pessoa quer saber algo.'),
+  m6mcq('"I can\'t find my bag." provavelmente é:', {}, 'Um pedido de ajuda', ['Uma despedida', 'Um agradecimento', 'Uma resposta de preço'], 'Quem conta o problema geralmente espera ajuda.', ''),
+  m6mcq('Qual frase pede ajuda de forma educada?', {}, 'Could you help me, please?', ['I help you, please.', 'Help is my bag.', 'You are helping.'], 'Could you...? é pedido educado.', ''),
+]);
+
+// 3.5 · Explicar problemas simples
+m6add('3.5', [
+  m6ls('Explicar um problema', [
+    m6i("I can't find my bag.", 'Não encontro minha bolsa.'), m6i("I don't understand.", 'Eu não entendo.'), m6i("My phone doesn't work.", 'Meu telefone não funciona.'),
+  ], ''),
+], [
+  m6mcq('"Meu telefone não funciona."', {}, "My phone doesn't work.", ["My phone don't work.", "My phone isn't work.", 'My phone no works.'], "Doesn't + verbo base.", 'Doesn\'t.'),
+  m6mcq('"Não encontro minha bolsa."', {}, "I can't find my bag.", ["I don't can find my bag.", "I can't finding my bag.", 'I no find bag my.'], "Can't + verbo base.", ''),
+  m6build('Diga: "Eu não entendo."', {}, "I don't understand", ['doesn\'t', 'am'], "I don't understand.", ''),
+]);
+
+// 3.6 · Perguntas de acompanhamento
+m6add('3.6', [
+  m6ls('Continue a conversa', [
+    m6i('I like tennis. — Really? Do you play often?', 'Eu gosto de tênis. — É mesmo? Você joga com frequência?'), m6i('I live in Recife. — Oh! Do you like it?', 'Moro no Recife. — Ah! Você gosta?'),
+  ], 'Responda e acrescente uma pergunta ligada ao que a pessoa disse.'),
+], [
+  m6mcq('Faça uma pergunta de acompanhamento.', { dialogo: [{ q: 'Leo', t: 'I like tennis.' }, { q: 'Você', gap: true }] }, 'Really? Do you play often?', ['What time is it?', 'Where is the bank?', 'I am a student.'], 'A pergunta liga-se ao tema: tênis.', 'Continue no tema.'),
+  m6mcq('Faça uma pergunta de acompanhamento.', { dialogo: [{ q: 'Leo', t: 'I live in Recife.' }, { q: 'Você', gap: true }] }, 'Oh! Do you like it?', ['How much is the milk?', 'I am hungry.', 'Goodbye!'], 'A pergunta liga-se ao tema: morar no Recife.', ''),
+  m6mcq('Responda e pergunte.', { dialogo: [{ q: 'Leo', t: 'Do you like pizza?' }] }, "Yes, I do. Do you like it too?", ['It is two dollars.', 'Yes, it is.', 'My name is Ana.'], 'Responda e devolva a pergunta.', ''),
+]);

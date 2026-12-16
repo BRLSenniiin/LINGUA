@@ -1666,3 +1666,243 @@ MMJ7_JOGOS['6.10'] = {
     m7livre('7. Escreva a resposta ao amigo (preferência, parque e hora).', { texto: "Hi! Let's go out on Saturday. Meet me at the park at ten. Do you want to go to the cinema or to the museum?" }, [['museum', 'cinema'], ['saturday', 'park', 'ten', 'nine', 'see you']], 2, 'Hi! I prefer the museum because it is cheaper. See you at the park at ten!', 'Preferência + lugar ou hora.', ''),
   ],
 };
+
+// ═════════════════════════════════════════════════════════════════
+// COMPLEMENTOS — conteúdos inseridos nos jogos que já existiam (nada foi reescrito)
+// m7add(jogo, slides de lição, desafios novos, posição): a lição nova entra no fim da lição do jogo
+// e os desafios novos entram logo no começo da parte GUIADA (com dica), antes dos independentes.
+// ═════════════════════════════════════════════════════════════════
+
+function m7add(id, slides, rodadas, pos) {
+  const j = MMJ7_JOGOS[id];
+  if (!j) return;
+  (slides || []).forEach((s) => j.licao.push(s));
+  j.rodadas.splice(pos == null ? 2 : pos, 0, ...rodadas);
+}
+
+// 1.4 · Pedidos de repetição
+m7add('1.4', [
+  m7ls('Quando você não entendeu', [
+    m7i('Sorry?', 'Como? / Desculpe? (não ouvi direito)'), m7i('Could you repeat that, please?', 'Você poderia repetir, por favor?'),
+    m7i("I don't understand.", 'Eu não entendo.'), m7i('Can you speak slowly, please?', 'Você pode falar devagar, por favor?'),
+  ], 'Pedir para repetir é normal e educado. Use Sorry? ou Could you repeat that, please?'),
+], [
+  m7mcq('O que a pessoa pede?', { ouvir: 'Sorry? Could you repeat that, please?' }, 'Que a outra pessoa repita.', ['Que a outra pessoa pague.', 'Que a outra pessoa saia.', 'Que a outra pessoa espere.'], 'Could you repeat that = você poderia repetir.', M7_OUV),
+  m7mcq('Por que B pediu para repetir?', { ouvir: [{ q: 'A', t: 'The train leaves at nine.' }, { q: 'B', t: 'Sorry? Could you repeat that, please?' }, { q: 'A', t: 'At nine.' }] }, 'Não entendeu bem.', ['Está atrasado.', 'Quer comprar um bilhete.', 'Está com fome.'], 'Sorry? = não ouvi/entendi.', ''),
+  m7mcq('A que horas sai o trem?', { ouvir: [{ q: 'A', t: 'The train leaves at nine.' }, { q: 'B', t: 'Sorry? Could you repeat that, please?' }, { q: 'A', t: 'At nine.' }] }, 'Às nove', ['Às cinco', 'Às dez', 'Ao meio-dia'], 'A repete: At nine.', ''),
+]);
+
+// 2.1 · Contáveis e incontáveis, com a / an / some
+m7add('2.1', [
+  m7ls('a, an e some', [
+    m7i('an apple', 'uma maçã (an antes de som de vogal)'), m7i('a banana', 'uma banana (a antes de consoante)'),
+    m7i('some rice', 'um pouco de arroz (incontável)'), m7i('some milk', 'um pouco de leite (incontável)'),
+  ], 'Contável no singular: a/an. Incontável: some (sem plural e sem a/an).'),
+], [
+  m7mcq('I need ___ apple.', { frase: 'I need ___ apple.' }, 'an', ['a', 'some'], 'Apple começa com som de vogal: an apple.', 'Som de vogal.'),
+  m7mcq('We have ___ rice.', { frase: 'We have ___ rice.' }, 'some', ['an', 'a'], 'Rice é incontável: some rice.', ''),
+  m7mcq('Qual está correta?', {}, 'an apple and some milk', ['a apple and some milk', 'an apple and a milk', 'some apple and some milk'], 'Contável: an apple. Incontável: some milk.', ''),
+]);
+
+// 2.3 · a few / a little / much / many em situações reais
+m7add('2.3', [
+  m7ls('Em situações reais', [
+    m7i('There are many people at the party.', 'Há muita gente na festa. (contável)'), m7i('There is a lot of traffic.', 'Há muito trânsito. (incontável)'),
+    m7i('I have a few coins.', 'Tenho poucas moedas. (contável)'), m7i('I have a little time.', 'Tenho um pouco de tempo. (incontável)'),
+  ], 'Few e little querem dizer "poucos/um pouco"; many e much, "muitos/muito".'),
+], [
+  m7mcq('Há ___ pessoas na festa (muitas).', { frase: 'There are ___ people at the party.' }, 'many', ['much', 'a little'], 'People é contável: many.', 'Contável.'),
+  m7mcq('Tenho ___ tempo (um pouco).', { frase: 'I have ___ time.' }, 'a little', ['a few', 'many'], 'Time é incontável: a little.', ''),
+  m7mcq('Tenho ___ moedas (poucas).', { frase: 'I have ___ coins.' }, 'a few', ['a little', 'much'], 'Coins é contável: a few.', ''),
+  m7mcq('Não tenho ___ dinheiro (muito).', { frase: "I don't have ___ money." }, 'much', ['many', 'a few'], 'Money é incontável: much.', ''),
+]);
+
+// 2.7 · Pedidos e problemas com alimentos
+m7add('2.7', [
+  m7ls('Quando algo não está certo', [
+    m7i('There is no soup.', 'Não há sopa. (acabou)'), m7i('Can I have some water?', 'Posso pedir um pouco de água?'),
+    m7i('The soup is cold.', 'A sopa está fria.'), m7i('This is not what I ordered.', 'Isto não é o que eu pedi.'),
+  ], ''),
+], [
+  m7mcq('"Não há sopa."', {}, 'There is no soup.', ['There is not a soup of.', 'No there soup is.', 'It is no soup there.'], 'There is no + coisa.', 'There is no...'),
+  m7mcq('Peça um pouco de água.', {}, 'Can I have some water?', ['I have some water can?', 'Can I some water have?', 'Do I can have water?'], 'Can I have some...?', ''),
+  m7mcq('A sopa veio fria. Diga ao garçom.', {}, 'The soup is cold.', ['The soup is hot.', 'The soup is cheap.', 'The soup is empty.'], 'Cold = frio.', ''),
+  m7mcq('Veio o prato errado. Diga:', {}, 'This is not what I ordered.', ['This is what I ordered.', 'I order this tomorrow.', 'This is a good menu.'], 'Not what I ordered = não é o que pedi.', ''),
+]);
+
+// 3.2 · Demonstrativos
+m7add('3.2', [
+  m7ls('this, that, these, those', [
+    m7i('this (perto, um)', 'This is my book.  Este é o meu livro.'), m7i('that (longe, um)', 'That is a big house.  Aquela é uma casa grande.'),
+    m7i('these (perto, vários)', 'These are apples.  Estas são maçãs.'), m7i('those (longe, vários)', 'Those are birds.  Aqueles são pássaros.'),
+  ], 'Perto: this/these. Longe: that/those. Um só: this/that. Vários: these/those.'),
+], [
+  m7mcq('Eu gosto ___ sapatos aqui (perto de mim).', { frase: 'I like ___ shoes here.' }, 'these', ['those', 'this'], 'Perto + plural = these.', 'Perto e plural.'),
+  m7mcq('Olhe ___ montanhas lá longe.', { frase: 'Look at ___ mountains over there.' }, 'those', ['these', 'that'], 'Longe + plural = those.', ''),
+  m7mcq('"Aquela é uma casa grande." (longe)', {}, 'That is a big house.', ['This is a big house.', 'Those is a big house.', 'These is a big house.'], 'Longe + um = that.', ''),
+  m7mcq('"Este é o meu livro." (perto)', {}, 'This is my book.', ['That is my book.', 'These is my book.', 'Those are my book.'], 'Perto + um = this.', ''),
+]);
+
+// 3.4 · There isn't / There aren't
+m7add('3.4', [
+  m7ls('Quando não existe', [
+    m7i("There isn't a hospital.", 'Não há um hospital.'), m7i("There aren't any museums.", 'Não há museus.'),
+  ], "There isn't + um só. There aren't any + vários."),
+], [
+  m7mcq('There ___ a hospital.', { mapa: 'cidade2', frase: 'There ___ a hospital.' }, "isn't", ["aren't", 'is', 'are'], 'Não há hospital: There isn\'t.', 'Procure no mapa.'),
+  m7mcq('There ___ any museums.', { mapa: 'cidade2', frase: 'There ___ any museums.' }, "aren't", ["isn't", 'is', 'are'], "Vários + não existe: aren't any.", ''),
+  m7multi('Marque as 2 frases verdadeiras.', { mapa: 'cidade2' }, ["There isn't a hospital.", "There aren't any museums."], ["There isn't a bank.", "There aren't two restaurants."], 'No mapa há banco e dois restaurantes; hospital e museu não existem.', ''),
+]);
+
+// 3.6 · Móveis, objetos e possessivos
+m7add('3.6', [
+  m7ls('Móveis e de quem são', [
+    m7i('sofa', 'sofá'), m7i('bed', 'cama'), m7i('table', 'mesa'), m7i('lamp', 'abajur'),
+    m7i('my, your, his, her', 'meu/seu (de você)/dele/dela'), m7i('This is my bedroom.', 'Este é o meu quarto.'), m7i('Her bag is in the kitchen.', 'A bolsa dela está na cozinha.'),
+  ], 'His = dele; her = dela. Eles concordam com o dono, não com o objeto.'),
+], [
+  m7mcq('"Este é o meu quarto."', { mapa: 'casa' }, 'This is my bedroom.', ['This is me bedroom.', 'This is I bedroom.', 'That are my bedroom.'], 'My = meu.', 'My = meu.'),
+  m7mcq('Anna is in the kitchen. ___ bag is on the table.', { frase: 'Anna is in the kitchen. ___ bag is on the table.' }, 'Her', ['His', 'My'], 'Anna é mulher: her bag.', ''),
+  m7mcq('Tom is in the bedroom. ___ lamp is on.', { frase: 'Tom is in the bedroom. ___ lamp is on.' }, 'His', ['Her', 'Your'], 'Tom é homem: his lamp.', ''),
+  m7match('Ligue o móvel ao português.', {}, [['sofa', 'sofá'], ['bed', 'cama'], ['table', 'mesa'], ['lamp', 'abajur']], 'Os móveis mais comuns.', ''),
+]);
+
+// 3.7 · Problemas de viagem
+m7add('3.7', [
+  m7ls('Quando algo dá errado na viagem', [
+    m7i('My suitcase is lost.', 'Minha mala foi perdida.'), m7i('I have the wrong ticket.', 'Estou com a passagem errada.'),
+    m7i('The flight is late.', 'O voo está atrasado.'), m7i('Where is the information desk?', 'Onde fica o balcão de informações?'), m7i('Can you help me, please?', 'Pode me ajudar, por favor?'),
+  ], ''),
+], [
+  m7mcq('"Minha mala foi perdida."', {}, 'My suitcase is lost.', ['My suitcase is late.', 'My suitcase is cheap.', 'I lost suitcase my.'], 'Lost = perdida.', 'Lost = perdido(a).'),
+  m7mcq('O voo atrasou. Diga:', {}, 'The flight is late.', ['The flight is lost.', 'The flight is wrong.', 'The flight is cold.'], 'Late = atrasado.', ''),
+  m7mcq('Você não sabe onde pedir informação. Pergunte:', {}, 'Where is the information desk?', ['Where the information desk is?', 'What is the information desk?', 'Who is the information desk?'], 'Where is...?', ''),
+  m7mcq('"Estou com a passagem errada."', {}, 'I have the wrong ticket.', ['I have a wrong ticket of.', 'I am the wrong ticket.', 'I has the wrong ticket.'], 'I have the wrong ticket.', ''),
+]);
+
+// 4.1 · Características físicas
+m7add('4.1', [
+  m7ls('Aparência física', [
+    m7i('tall / short', 'alto / baixo'), m7i('young / old', 'jovem / velho'), m7i('long hair / short hair', 'cabelo comprido / curto'), m7i('curly hair / straight hair', 'cabelo cacheado / liso'),
+    m7i('She has long hair.', 'Ela tem cabelo comprido.'), m7i('He is tall.', 'Ele é alto.'),
+  ], 'Descrevemos o cabelo com have/has (She has...) e a altura com be (He is...).'),
+], [
+  m7mcq('Who has curly hair?', { texto: 'Anna: tall, long hair\nBen: short, curly hair' }, 'Ben', ['Anna', 'Both of them', 'Nobody'], 'Ben: short, curly hair.', 'Leia cada pessoa.'),
+  m7mcq('Qual frase é verdadeira?', { texto: 'Anna: tall, long hair\nBen: short, curly hair' }, 'Anna is taller than Ben.', ['Ben is taller than Anna.', 'Anna has curly hair.', 'Ben has long hair.'], 'Anna é alta; Ben é baixo.', ''),
+  m7build('Monte: "Ela tem cabelo comprido."', {}, 'She has long hair', ['have', 'is'], 'She has long hair.', ''),
+  m7mcq('"Ele é baixo."', {}, 'He is short.', ['He has short.', 'He is shorts.', 'He short is.'], 'He is short.', ''),
+]);
+
+// 4.2 · Superlativos (the biggest, the cheapest e the best já estavam; entram mais dois)
+m7add('4.2', [
+  m7ls('Mais superlativos', [
+    m7i('tall → the tallest', 'o mais alto'), m7i('beautiful → the most beautiful', 'o mais bonito'),
+  ], 'Adjetivos curtos: the + -est. Longos: the most.'),
+], [
+  m7mcq('Who is the tallest?', { texto: 'Anna: 1.60 m\nBen: 1.85 m\nCarla: 1.72 m' }, 'Ben', ['Anna', 'Carla'], 'Ben tem 1.85 m.', ''),
+  m7mcq('Qual está correta?', {}, 'This is the most beautiful city.', ['This is the beautifulest city.', 'This is the more beautiful city.', 'This is most beautiful the city.'], 'Adjetivo longo: the most.', ''),
+]);
+
+// 5.1 · Habilidades pessoais e esportes
+m7add('5.1', [
+  m7ls('Esportes e atividades', [
+    m7i('swim', 'nadar'), m7i('play football', 'jogar futebol'), m7i('play tennis', 'jogar tênis'), m7i('ride a bike', 'andar de bicicleta'), m7i('run', 'correr'),
+  ], ''),
+], [
+  m7mcq('"Ele sabe jogar futebol."', {}, 'He can play football.', ['He can plays football.', 'He cans play football.', 'He can to play football.'], 'Can + verbo base.', ''),
+  m7mcq('"Ela não sabe andar de bicicleta."', {}, "She can't ride a bike.", ["She don't can ride a bike.", "She can't rides a bike.", 'She no can ride a bike.'], "Can't + verbo base.", ''),
+  m7match('Ligue o emoji ao esporte.', {}, [['⚽', 'football'], ['🎾', 'tennis'], ['🏊', 'swim'], ['🚴', 'ride a bike']], 'Os quatro esportes.', ''),
+]);
+
+// 5.3 · Saúde e sintomas
+m7add('5.3', [
+  m7ls('Corpo e sintomas', [
+    m7i('head, stomach, back, arm, leg', 'cabeça, barriga, costas, braço, perna'), m7i('headache, stomachache, fever, cough', 'dor de cabeça, dor de barriga, febre, tosse'),
+    m7i('My back hurts.', 'Minhas costas doem.'), m7i('You must take care.', 'Você precisa se cuidar. (obrigação)'),
+  ], ''),
+], [
+  m7mcq('Você tem febre e tosse. O que deve fazer?', {}, 'You should see a doctor.', ["You shouldn't rest.", 'You should run.', 'You should go swimming.'], 'Febre e tosse: ir ao médico.', ''),
+  m7mcq('"Minhas costas doem."', {}, 'My back hurts.', ['My back is hurt.', 'I hurt back.', 'My backs hurts.'], 'My back hurts.', ''),
+  m7match('Ligue o corpo ao português.', {}, [['head', 'cabeça'], ['stomach', 'barriga'], ['back', 'costas'], ['arm', 'braço'], ['leg', 'perna']], 'Partes do corpo.', ''),
+]);
+
+// 5.4 · Planos pessoais
+m7add('5.4', [
+  m7ls('Planos com a família', [
+    m7i("I'm going to visit my family.", 'Vou visitar minha família.'), m7i('She is going to call her grandmother.', 'Ela vai ligar para a avó.'),
+  ], ''),
+], [
+  m7build('Monte: "Eu vou visitar minha família."', {}, "I'm going to visit my family", ['visiting', 'is'], "I'm going to visit my family.", ''),
+  m7mcq('"Ela vai ligar para a avó."', {}, 'She is going to call her grandmother.', ['She going to call her grandmother.', 'She is go to call her grandmother.', 'She is going call her grandmother.'], 'am/is/are going to + verbo.', ''),
+]);
+
+// 5.6 · Hobbies e lazer no passado
+m7add('5.6', [
+  m7ls('O que você fez no lazer', [
+    m7i('go swimming → I went swimming.', 'ir nadar → eu fui nadar.'), m7i('play tennis → We played tennis.', 'jogar tênis → jogamos tênis.'),
+    m7i('watch a film → I watched a film.', 'assistir a um filme → assisti a um filme.'),
+  ], 'Go é irregular: went. Os verbos regulares ganham -ed: played, watched.'),
+], [
+  m7mcq('"Eu fui nadar."', {}, 'I went swimming.', ['I goed swimming.', 'I go swimming yesterday.', 'I was swimming go.'], 'Go → went.', 'Go → went.'),
+  m7mcq('We ___ tennis yesterday.', { frase: 'We ___ tennis yesterday.' }, 'played', ['play', 'playing'], 'Yesterday pede passado: played.', ''),
+  m7build('Monte: "Nós jogamos tênis no domingo."', {}, 'We played tennis on Sunday', ['play', 'at'], 'We played tennis on Sunday.', ''),
+]);
+
+// 5.7 · Estações e clima
+m7add('5.7', [
+  m7ls('Clima e estações', [
+    m7i('sunny / rainy / cloudy / windy / snowy', 'ensolarado / chuvoso / nublado / ventoso / com neve'),
+    m7i('spring / summer / autumn / winter', 'primavera / verão / outono / inverno'), m7i('It is rainy.', 'Está chuvoso.'), m7i('In winter it is cold.', 'No inverno faz frio.'),
+  ], ''),
+], [
+  m7mcq('What is the weather on Tuesday?', { texto: 'Mon ☀️ sunny\nTue 🌧️ rainy\nWed ☁️ cloudy' }, 'It is rainy.', ['It is sunny.', 'It is cloudy.', 'It is windy.'], 'Tue 🌧️ = rainy.', 'Procure Tue.'),
+  m7match('Ligue o clima ao português.', {}, [['sunny', 'ensolarado'], ['rainy', 'chuvoso'], ['cloudy', 'nublado'], ['windy', 'ventoso'], ['snowy', 'com neve']], 'Os cinco climas.', ''),
+  m7mcq('In ___ it is cold and snowy.', { frase: 'In ___ it is cold and snowy.' }, 'winter', ['summer', 'spring'], 'Frio e neve: winter.', ''),
+  m7match('Ligue a estação ao português.', {}, [['spring', 'primavera'], ['summer', 'verão'], ['autumn', 'outono'], ['winter', 'inverno']], 'As quatro estações.', ''),
+]);
+
+// 6.1 · Perfis, anúncios, profissões, tecnologia e clima em pequenos textos
+m7add('6.1', [
+  m7ls('Profissões e tecnologia', [
+    m7i('teacher, doctor, nurse, chef, mechanic, engineer, office worker', 'professor, médico, enfermeiro, cozinheiro, mecânico, engenheiro, funcionário de escritório'),
+    m7i('phone, computer, screen, message, email, website', 'telefone, computador, tela, mensagem, e-mail, site'), m7i('call, send, receive', 'ligar, enviar, receber'),
+  ], 'Em anúncios, procure o que a pessoa faz (job) e como entrar em contato.'),
+], [
+  m7mcq("What is Paul's job?", { texto: 'PROFILE\nName: Paul Lima\nJob: mechanic\nInterests: football, music' }, 'He is a mechanic.', ['He is a teacher.', 'He is a doctor.', 'He is a chef.'], 'Job: mechanic.', ''),
+  m7mcq('How do you apply?', { texto: 'JOB AD\nWe need an office worker.\nMonday to Friday, 9:00–17:00.\nSend your email to jobs@abc.com' }, 'Send an email.', ['Call by phone only.', 'Go to the website.', 'Send a letter.'], 'Send your email.', ''),
+  m7mcq('Como estará o tempo?', { texto: 'WEATHER\nTomorrow: windy and cloudy, 15°C' }, 'Ventoso e nublado', ['Ensolarado e quente', 'Chuvoso e frio', 'Com neve'], 'Windy and cloudy.', ''),
+]);
+
+// 6.2 · E-mails e relatos curtos
+m7add('6.2', [
+  m7ls('E-mails e relatos', [
+    m7i('I sent you an email.', 'Enviei um e-mail para você.'), m7i('I received your message.', 'Recebi sua mensagem.'), m7i('Last weekend we visited my aunt.', 'No fim de semana passado visitamos minha tia.'),
+  ], 'Em e-mails, procure: o que aconteceu, como a pessoa se sente e o que quer fazer.'),
+], [
+  m7mcq('Como o Sam se sente agora?', { texto: "Hi Sam,\nI went to the doctor today. I had a fever, but I feel better now. I'm going to rest at home.\n— Lia" }, 'Melhor', ['Pior', 'Com fome', 'Cansado'], 'I feel better now.', 'Procure feel.'),
+  m7mcq('O que a Lia pretende fazer?', { texto: "Hi Sam,\nI went to the doctor today. I had a fever, but I feel better now. I'm going to rest at home.\n— Lia" }, 'Descansar em casa', ['Ir ao médico', 'Viajar', 'Trabalhar'], "I'm going to rest at home.", ''),
+  m7mcq('O que a pessoa fez?', { texto: 'Hi! I sent you an email. Please check your phone and call me.' }, 'Enviou um e-mail e pediu uma ligação.', ['Recebeu uma carta.', 'Comprou um computador.', 'Foi ao médico.'], 'Sent an email; call me.', ''),
+]);
+
+// 6.4 · Descrição pessoal e pequenos relatos
+m7add('6.4', [
+  m7ls('Sobre mim, minha família e meu trabalho', [
+    m7i('I am a teacher. I work in an office.', 'Sou professor. Trabalho em um escritório.'), m7i('My mother is a nurse.', 'Minha mãe é enfermeira.'), m7i('I usually wake up at seven.', 'Geralmente acordo às sete.'),
+  ], ''),
+], [
+  m7livre('Fale da sua família (use my + parentesco).', {}, [['my'], ['mother', 'father', 'brother', 'sister', 'family', 'parents', 'grandmother', 'grandfather']], 2, 'My mother is a nurse and my brother is a student.', 'my + parente + o que faz.', 'My mother is...'),
+  m7livre('Fale da sua rotina (use usually ou always).', {}, [['usually', 'always', 'often', 'sometimes'], ['wake up', 'work', 'study', 'sleep', 'cook', 'go']], 2, 'I usually wake up at seven.', 'Advérbio + verbo.', ''),
+  m7livre('Peça a alguém para enviar uma mensagem ou ligar.', {}, [['send', 'call'], ['message', 'email', 'phone']], 2, 'Please send me a message.', 'send/call + message/email.', ''),
+], 3);
+
+// 6.8 · Mais sintomas e orientações
+m7add('6.8', [], [
+  m7mcq('"Eu estou com tosse."', {}, 'I have a cough.', ['I am a cough.', 'I have cough a.', 'My cough have.'], 'I have a cough.', ''),
+  m7mcq('Você tem dor nas costas. Conselho:', {}, 'You should rest and see a doctor.', ["You shouldn't rest.", 'You should run.', 'You should carry heavy bags.'], 'Descansar e procurar um médico.', ''),
+]);
+
+// 6.10 · Missão: informações novas
+m7add('6.10', [], [
+  m7mcq('Passo extra: o tempo no sábado.', { texto: 'WEATHER\nSaturday: rainy and windy' }, 'Melhor levar um guarda-chuva', ['Melhor usar óculos de sol', 'Melhor ir à praia', 'Não há informação'], 'Rainy = chuvoso.', ''),
+  m7mcq('Passo extra: o seu amigo escreve que está doente.', { texto: 'Hi! I feel sick and my head hurts. I am going to stay at home.' }, 'Ele não vai sair no sábado.', ['Ele vai ao parque.', 'Ele está no museu.', 'Ele está com fome.'], 'Going to stay at home.', ''),
+], 6);
