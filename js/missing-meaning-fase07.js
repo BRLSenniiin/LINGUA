@@ -703,7 +703,7 @@ function m7TelaResultado() {
       <div class="mmj-botoes">
         <button type="button" class="mmj-btn" onclick="mmj7Abrir('${mmj7.id}')">Ver a lição de novo</button>
         <button type="button" class="mmj-btn prim" onclick="mmj7Comecar()">Jogar de novo</button>
-        ${nx ? `<button type="button" class="mmj-btn prim" onclick="mmj7Abrir('${nx}')">${MMJ7_JOGOS[nx].etapa !== j.etapa ? 'Próxima etapa' : 'Próximo'}: ${MMJ7_JOGOS[nx].num} ${MMJ7_JOGOS[nx].nome} →</button>` : `<button type="button" class="mmj-btn prim" onclick="setCIGameTab(null)">Fase 07 concluída · ← Jogos</button>`}
+        ${nx ? `<button type="button" class="mmj-btn prim" onclick="mmj7Abrir('${nx}')">${MMJ7_JOGOS[nx].etapa !== j.etapa ? 'Próxima etapa' : 'Próximo'}: ${MMJ7_JOGOS[nx].num} ${MMJ7_JOGOS[nx].nome} →</button>` : `<button type="button" class="mmj-btn prim" onclick="mmjAvancarFase(8)">Avançar para a Fase 08 →</button>`}
       </div>
     </div>`;
 }

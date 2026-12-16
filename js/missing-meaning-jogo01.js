@@ -386,6 +386,7 @@ function mmjTrocarFase(n) {
   if (n === 5 && typeof mmj5Corpo !== 'function') return;
   if (n === 6 && typeof mmj6Corpo !== 'function') return;
   if (n === 7 && typeof mmj7Corpo !== 'function') return;
+  if (n === 8 && typeof mmj8Corpo !== 'function') return;
   mmjFaseAtual = n;
   renderCIMissingMeaning();
 }
@@ -398,6 +399,7 @@ function mmjAvancarFase(n) {
   if (n === 5 && typeof mmj5 !== 'undefined' && mmj5) mmj5.view = 'menu';
   if (n === 6 && typeof mmj6 !== 'undefined' && mmj6) mmj6.view = 'menu';
   if (n === 7 && typeof mmj7 !== 'undefined' && mmj7) mmj7.view = 'menu';
+  if (n === 8 && typeof mmj8 !== 'undefined' && mmj8) mmj8.view = 'menu';
   mmjTrocarFase(n);
 }
 
@@ -471,8 +473,8 @@ function mmjDescreverProgresso() {
     return d;
   }
   // fases 6 e 7: lista de minijogos com lição e desafios
-  const e = fase === 6 ? (typeof mmj6 !== 'undefined' ? mmj6 : null) : typeof mmj7 !== 'undefined' ? mmj7 : null;
-  const jogos = fase === 6 ? (typeof MMJ6_JOGOS !== 'undefined' ? MMJ6_JOGOS : {}) : typeof MMJ7_JOGOS !== 'undefined' ? MMJ7_JOGOS : {};
+  const e = fase === 6 ? (typeof mmj6 !== 'undefined' ? mmj6 : null) : fase === 7 ? (typeof mmj7 !== 'undefined' ? mmj7 : null) : typeof mmj8 !== 'undefined' ? mmj8 : null;
+  const jogos = fase === 6 ? (typeof MMJ6_JOGOS !== 'undefined' ? MMJ6_JOGOS : {}) : fase === 7 ? (typeof MMJ7_JOGOS !== 'undefined' ? MMJ7_JOGOS : {}) : typeof MMJ8_JOGOS !== 'undefined' ? MMJ8_JOGOS : {};
   const ids = Object.keys(jogos);
   if (!e || !e.id || !jogos[e.id]) {
     d.detalhe = 'Fase aberta';
@@ -512,8 +514,8 @@ function mmjTempoAtras(ts) {
 
 function mmjCardContinuar(p, confirmando) {
   const fase = String(p.fase).padStart(2, '0');
-  const pct = p.total ? Math.round((p.feitos / p.total) * 100) : Math.round(((p.fase - 1) / 7) * 100);
-  const textoBarra = p.total ? p.feitos + ' de ' + p.total + (p.fase === 4 || p.fase === 5 ? ' modalidades concluídas' : ' minijogos concluídos') : 'Fase ' + fase + ' de 07';
+  const pct = p.total ? Math.round((p.feitos / p.total) * 100) : Math.round(((p.fase - 1) / 8) * 100);
+  const textoBarra = p.total ? p.feitos + ' de ' + p.total + (p.fase === 4 || p.fase === 5 ? ' modalidades concluídas' : ' minijogos concluídos') : 'Fase ' + fase + ' de 08';
   const acoes = confirmando
     ? `<div class="mmj-cont-aviso" role="alert"><strong>Recomeçar do início?</strong> Você volta para a Fase 01. Seus melhores resultados continuam salvos.</div>
        <div class="mmj-cont-botoes">
@@ -580,12 +582,13 @@ function mmjRestaurar(p) {
   else if ((f === 4 || f === 5) && p.ref) {
     const nova = window['mmj' + f + 'NovaPartida'];
     if (typeof nova === 'function') nova(p.ref);
-  } else if ((f === 6 || f === 7) && p.ref) {
-    const jogos = f === 6 ? (typeof MMJ6_JOGOS !== 'undefined' ? MMJ6_JOGOS : {}) : typeof MMJ7_JOGOS !== 'undefined' ? MMJ7_JOGOS : {};
+  } else if ((f === 6 || f === 7 || f === 8) && p.ref) {
+    const jogos = f === 6 ? (typeof MMJ6_JOGOS !== 'undefined' ? MMJ6_JOGOS : {}) : f === 7 ? (typeof MMJ7_JOGOS !== 'undefined' ? MMJ7_JOGOS : {}) : typeof MMJ8_JOGOS !== 'undefined' ? MMJ8_JOGOS : {};
     if (jogos[p.ref]) {
       const est = { view: 'licao', id: p.ref, slide: 0, dest: null, regs: [], aviso: '' };
       if (f === 6) mmj6 = est;
-      else mmj7 = est;
+      else if (f === 7) mmj7 = est;
+      else mmj8 = est;
     }
   }
 }
@@ -601,6 +604,7 @@ function mmjRecomecar() {
   if (typeof mmj5 !== 'undefined') mmj5 = null;
   if (typeof mmj6 !== 'undefined') mmj6 = null;
   if (typeof mmj7 !== 'undefined') mmj7 = null;
+  if (typeof mmj8 !== 'undefined') mmj8 = null;
   mmjConfirmado = true;
   renderCIMissingMeaning();
 }
@@ -609,7 +613,9 @@ function renderCIMissingMeaning() {
   const container = document.getElementById('cig-content');
   if (!container) return;
   let corpo;
-  if (mmjFaseAtual === 7 && typeof mmj7Corpo === 'function') {
+  if (mmjFaseAtual === 8 && typeof mmj8Corpo === 'function') {
+    corpo = mmj8Corpo();
+  } else if (mmjFaseAtual === 7 && typeof mmj7Corpo === 'function') {
     corpo = mmj7Corpo();
   } else if (mmjFaseAtual === 6 && typeof mmj6Corpo === 'function') {
     corpo = mmj6Corpo();

@@ -39,6 +39,8 @@ const ARQUIVOS_DO_SITE = [
   'js/missing-meaning-fase06.js',
   'dados/missing-meaning-fase07-dados.js',
   'js/missing-meaning-fase07.js',
+  'dados/missing-meaning-fase08-dados.js',
+  'js/missing-meaning-fase08.js',
   'js/word-branches.js',
   'js/minijogos-musicas.js',
   'dados/obras-scenes.js',
