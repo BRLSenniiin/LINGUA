@@ -8912,3 +8912,75 @@
   .mmj-cont { padding: 18px 16px 16px; border-radius: 16px; }
   .mmj-cont-botoes .mmj-btn { flex-basis: 100%; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   MISSING MEANING — AQUECIMENTO (.mmq-), FERRAMENTAS DE FRASE (.mmf-) e TUTOR DE FRASES (.mmt-)
+   Usa só as variáveis de cor do site (muda sozinho no modo escuro).
+   ═══════════════════════════════════════════════════════════════════ */
+.mmq-aprender { margin: 8px 0 12px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mmq-aprender li { padding: 9px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.mmq-aprender li b { color: var(--ink); }
+.mmq-tag { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.mmq-bloco .mmj-rotulo { display: flex; align-items: center; gap: 6px; }
+.mmq-ops { flex-direction: column; align-items: stretch; }
+.mmq-op { width: 100%; justify-content: flex-start; text-align: left; line-height: 1.4; }
+.mmq-op span { white-space: normal; }
+.mmq-fb.erro { border-color: var(--gold); background: var(--gold-dim); }
+.mmq-fb.erro b { color: var(--ink); }
+
+.mmf-lista { display: grid; gap: 10px; margin-top: 10px; }
+.mmf-ferr { padding: 11px 13px; border-radius: 14px; border: 2px solid var(--border); border-left: 5px solid var(--gold); background: var(--bg); }
+.mmf-topo { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.mmf-pt { font-weight: 800; font-size: 15px; color: var(--ink); }
+.mmf-seta { color: var(--ink4); }
+.mmf-en { font-size: 16px; font-weight: 700; color: var(--red); }
+.mmf-ex { display: flex; flex-direction: column; gap: 1px; margin: 4px 0; font-size: 14px; }
+.mmf-dica { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 12.5px; line-height: 1.5; color: var(--ink3); }
+.mmf-frase { font-size: 19px; margin: 10px 0; }
+.mmf-lacuna { display: inline-block; min-width: 70px; text-align: center; padding: 0 8px; border-bottom: 3px solid var(--gold); color: var(--a1); font-weight: 800; }
+.mmf-rever { margin-top: 12px; font-size: 13px; color: var(--ink2); }
+.mmf-rever summary { cursor: pointer; font-weight: 600; }
+.mmf-rever div { margin: 4px 0 0 4px; }
+
+.mmt-tutor { margin-top: 14px; padding: 12px; border-radius: 14px; border: 2px solid var(--gold); background: var(--surface); }
+.mmt-titulo { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+.mmt-cartao { display: grid; gap: 10px; padding: 10px; border-radius: 12px; background: var(--bg); margin-bottom: 10px; }
+.mmt-frase-n { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.mmt-sec > b, .mmt-usou > b, .mmt-corr > b { display: block; margin-bottom: 4px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink4); }
+.mmt-sec ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: var(--ink2); }
+.mmt-sec.bom > b { color: var(--a1); }
+.mmt-sec.ajustar > b { color: var(--red); }
+.mmt-sec.ferr { margin-top: 4px; }
+.mmt-sec.ferr li { margin-bottom: 8px; }
+.mmt-sec small, .mmt-corr small, .mmt-estr small { display: block; color: var(--ink3); font-size: 12px; line-height: 1.4; }
+.mmt-orig { font-size: 17px; }
+.mmt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mmt-chip { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 5px 9px; border-radius: 10px; border: 1.5px solid var(--border); border-bottom-width: 3px; background: var(--surface); max-width: 100%; }
+.mmt-chip b { font-size: 15px; color: var(--ink); }
+.mmt-chip i { font-style: normal; font-size: 12px; color: var(--ink2); }
+.mmt-chip small { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink4); }
+.mmt-chip.p-be, .mmt-chip.p-verbo, .mmt-chip.p-aux { border-color: var(--red); }
+.mmt-chip.p-subst, .mmt-chip.p-pron { border-color: var(--a1); }
+.mmt-chip.p-adj { border-color: var(--gold); }
+.mmt-chip.p-prep, .mmt-chip.p-conj { border-color: var(--ink3); }
+.mmt-chip.desc { border-style: dashed; border-color: var(--ink4); }
+.mmt-estr { display: grid; gap: 6px; }
+.mmt-estr > div { display: grid; grid-template-columns: 110px 1fr; column-gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.mmt-estr > div > b { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink4); }
+.mmt-estr > div > small { grid-column: 2; }
+.mmt-corr { padding: 9px 12px; border-radius: 12px; border: 2px solid var(--a1); background: rgba(45, 106, 79, .1); }
+.mmt-corr > span { font-size: 17px; }
+.mmt-usou { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mmt-usou > b { flex-basis: 100%; margin: 0; }
+.mmt-ferr { padding: 3px 10px; border-radius: 999px; background: var(--gold-dim); border: 1px solid var(--gold); font-size: 12.5px; color: var(--ink2); }
+@media (max-width: 520px) {
+  .mmt-estr > div { grid-template-columns: 1fr; }
+  .mmt-estr > div > small { grid-column: 1; }
+  .mmf-frase { font-size: 17px; }
+}
+
+/* Aquecimento: emoji grande nas perguntas de imagem (Fases 01 a 03) */
+.mmq-emoji { font-size: 44px; line-height: 1.2; vertical-align: middle; }
+.mmq-ops { gap: 8px; }
+.mmq-op, .mmq-op:nth-child(n) { transform: none !important; margin: 0; }
+.mmq-tag { white-space: nowrap; }
