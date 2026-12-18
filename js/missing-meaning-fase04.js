@@ -27,7 +27,6 @@ const MMJ4_MODOS = {
   '3': { num: '3', nome: 'Combinações múltiplas', desc: 'Ligue várias palavras a vários verbos. Uma palavra pode ter mais de um verbo.', n: 3 },
   '4': { num: '4', nome: 'Descubra a relação que falta', desc: 'Complete a relação que está faltando: primeiro escolhendo, depois digitando.', n: 6 },
   '5': { num: '5', nome: 'Encontre a combinação impossível', desc: 'Entre quatro combinações, ache a que não faz sentido e entenda por quê.', n: 5 },
-  '6t': { num: '6', nome: 'Oficina de frases · Ferramentas', desc: 'Aprenda os termos que costuram as frases: que ninguém, quase igual, sabe quem, através de, isso ou...', n: 15 },
   '6a': { num: '6', nome: 'Oficina de frases · Construção', desc: 'Construa uma frase a partir de uma intenção e depois enriqueça-a com detalhes.', n: 5 },
   '6b': { num: '6', nome: 'Oficina de frases · Expressão', desc: 'Escreva com as suas palavras. O apoio vai diminuindo a cada desafio.', n: 4 },
 };
@@ -155,7 +154,7 @@ function mmj4Esc(t) {
 // ── Montagem das partidas ─────────────────────────────────────────
 
 function mmj4NovaPartida(modo) {
-  const mk = { '1': mmj4M1, '2': mmj4M2, '3': mmj4M3, '4': mmj4M4, '5': mmj4M5, '6t': mmj4M6t, '6a': mmj4M6a, '6b': mmj4M6b }[modo];
+  const mk = { '1': mmj4M1, '2': mmj4M2, '3': mmj4M3, '4': mmj4M4, '5': mmj4M5, '6a': mmj4M6a, '6b': mmj4M6b }[modo];
   mmj4 = { view: 'jogo', modo, ds: mk(), idx: 0, primeira: 0, aviso: '', regs: [], erros: {}, txt: '' };
 }
 
@@ -277,7 +276,7 @@ function mmj4M6b() {
 // ── Navegação ─────────────────────────────────────────────────────
 
 // Ordem fixa das modalidades: terminou uma, a próxima vem em seguida; depois da última, a próxima fase.
-const MMJ4_ORDEM = ['1', '2', '3', '4', '5', '6t', '6a', '6b'];
+const MMJ4_ORDEM = ['1', '2', '3', '4', '5', '6a', '6b'];
 function mmj4Continuar() {
   const k = MMJ4_ORDEM.indexOf(mmj4.modo);
   if (k >= 0 && k + 1 < MMJ4_ORDEM.length) mmj4Abrir(MMJ4_ORDEM[k + 1]);
@@ -294,17 +293,8 @@ function mmj4Menu() {
   mmj4 = { view: 'menu', regs: [] };
   renderCIMissingMeaning();
 }
-// Abre uma modalidade. Antes dela vem o AQUECIMENTO (perguntas educativas, js/missing-meaning-aquecimento.js),
-// se houver banco para ela em dados/missing-meaning-aquecimento-dados.js (chave 'f04-' + modalidade).
-function mmj4Preparar(modo) {
-  const chave = 'f04-' + modo;
-  if (typeof mmqTemBanco === 'function' && mmqTemBanco(chave)) {
-    mmj4 = { view: 'aquec', modo, regs: [] };
-    mmqIniciar(chave, function () { mmj4NovaPartida(modo); }, 'Começar: ' + MMJ4_MODOS[modo].nome);
-  } else mmj4NovaPartida(modo);
-}
 function mmj4Abrir(modo) {
-  mmj4Preparar(modo);
+  mmj4NovaPartida(modo);
   renderCIMissingMeaning();
 }
 function mmj4Jogar() {
@@ -802,7 +792,7 @@ function mmj4CTela(d) {
     corpo: `<p class="mmj-frase mmj3-pergunta">${c.intencao}</p>
       <div class="mmj-instrucao">Escreva a frase em inglês. Toque nas palavras de apoio para usá-las, ou digite. Você <strong>não precisa usar todas</strong>: algumas são alternativas. Depois da frase básica, você poderá enriquecê-la.</div>
       <div class="mmj4-digita"><input id="mmj4-in" class="mmj4-campo" type="text" placeholder="Escreva em inglês..." value="${mmj4Esc(d.txt)}" ${travado ? 'readonly' : ''} oninput="mmj4CTxtIn(this.value)" onkeydown="if(event.key==='Enter')mmj4CConferir()" autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>
-      <div class="mmj-grade-pal mmj-banco">${chips}</div>${mmj4CFeedback(d)}${mmj4TutorHtml(d, 'c')}${sug}`,
+      <div class="mmj-grade-pal mmj-banco">${chips}</div>${mmj4CFeedback(d)}${sug}`,
     botao: botoes,
     cont: `<strong>${mmj4.idx + (d.ok ? 1 : 0)}</strong> de ${mmj4.ds.length} frases`,
   };
@@ -844,7 +834,7 @@ function mmj4EFeedback(d) {
   const r = d.res;
   if (!r) return '';
   if (r.status === 'curta') return `<div class="mmj-aviso">Escreva um pouco mais: pelo menos ${d.c.minPalavras} palavras.</div>`;
-  const sig = r.grupos.map((g) => `<li class="${g.ok ? 'ok' : 'falta'}">${g.ok ? '✓' : '○'} ${g.nome}${g.ok && g.achou ? ` <small>— encontrei <i>${mmj4Esc(g.achou)}</i></small>` : ''}${!g.ok && g.dica ? ` <small>— tente: <i>${g.dica}</i></small>` : ''}</li>`).join('');
+  const sig = r.grupos.map((g) => `<li class="${g.ok ? 'ok' : 'falta'}">${g.ok ? '✓' : '○'} ${g.nome}</li>`).join('');
   const sigTxt =
     r.status === 'comunica'
       ? 'A sua frase comunica a ideia pedida.'
@@ -869,7 +859,7 @@ function mmj4ETela(d) {
     corpo: `<p class="mmj-frase mmj3-pergunta">${c.proposta}</p>
       ${chips}
       <textarea id="mmj4-in" class="mmj4-campo mmj4-area" rows="3" placeholder="Escreva em inglês..." ${d.ok ? 'readonly' : ''} oninput="mmj4ETxtIn(this.value)" autocomplete="off" spellcheck="false">${mmj4Esc(d.txt)}</textarea>
-      ${mmj4EFeedback(d)}${mmj4TutorHtml(d, 'e')}`,
+      ${mmj4EFeedback(d)}`,
     botao: botoes,
     cont: `<strong>${mmj4.idx + (d.ok ? 1 : 0)}</strong> de ${mmj4.ds.length} propostas`,
   };
@@ -888,7 +878,7 @@ function mmj4BtnProx() {
 function mmj4TelaJogo() {
   const m = MMJ4_MODOS[mmj4.modo];
   const d = mmj4D();
-  const t = { '1': mmj4M1Tela, '2': mmj4M2Tela, '3': mmj4M3Tela, '4': mmj4M4Tela, '5': mmj4M5Tela, '6t': mmj4TTela, '6a': mmj4CTela, '6b': mmj4ETela }[mmj4.modo](d);
+  const t = { '1': mmj4M1Tela, '2': mmj4M2Tela, '3': mmj4M3Tela, '4': mmj4M4Tela, '5': mmj4M5Tela, '6a': mmj4CTela, '6b': mmj4ETela }[mmj4.modo](d);
   const bol = mmj4.ds.map((x, k) => `<i class="${k < mmj4.idx ? 'ok' : k === mmj4.idx ? 'on' : ''}"></i>`).join('');
   return `
     ${mmjCabecalho(MMJ_FASES[3])}
@@ -900,15 +890,6 @@ function mmj4TelaJogo() {
     <div class="mmj-status" aria-live="polite">${mmj4.aviso ? `<div class="mmj-aviso">${mmj4.aviso}</div>` : ''}</div>
     <div class="mmj-barra"><div class="mmj-contagem">${t.cont}<div class="mmj-progresso" aria-hidden="true">${bol}</div></div>
       <div class="mmj-botoes">${t.botao}</div></div>`;
-}
-
-// Tela do aquecimento: mesmo cabeçalho das telas de jogo, com o corpo vindo do módulo de aquecimento.
-function mmj4TelaAquecimento() {
-  const m = MMJ4_MODOS[mmj4.modo];
-  return `
-    ${mmjCabecalho(MMJ_FASES[3])}
-    <div class="mmj4-topo"><button type="button" class="mmj-btn" onclick="setCIGameTab(null)">← Jogos</button><div class="mmj4-topo-nome"><b>${m.num}</b> ${m.nome}</div></div>
-    ${mmqTela()}`;
 }
 
 function mmj4TelaResultado() {
@@ -978,7 +959,7 @@ function mmj4TelaMenu() {
     <div class="mmj-bloco mmj4-oficina">
       <div class="mmj-rotulo"><span class="mmj-letra">6</span> Oficina de frases</div>
       <div class="mmj-instrucao">Aqui o que você aprendeu vira frase. <strong>Construção:</strong> monte uma ideia e enriqueça-a com detalhes. <strong>Expressão:</strong> escreva com as suas palavras, com cada vez menos apoio.</div>
-      <div class="mmj4-modos dois">${['6t', '6a', '6b'].map(card).join('')}</div>
+      <div class="mmj4-modos dois">${['6a', '6b'].map(card).join('')}</div>
       <details class="mmj4-lit"><summary>Vocabulário de mistério e atmosfera (opcional, para enriquecer a escrita)</summary><ul>${lit}</ul></details>
     </div>
     <div class="mmj-botoes mmj4-avancar">
@@ -988,9 +969,7 @@ function mmj4TelaMenu() {
 
 // Corpo da Fase 4 (as abas de fase ficam em renderCIMissingMeaning).
 function mmj4Corpo() {
-  if (!mmj4 || mmj4.view === 'menu') mmj4Preparar(MMJ4_ORDEM[0]); // fase contínua: abre direto na 1ª modalidade (com aquecimento), sem menu de escolha
-  if (mmj4.view === 'aquec' && !mmq) mmj4NovaPartida(mmj4.modo); // aquecimento perdido (ex.: página recarregada): vai direto à etapa
-  if (mmj4.view === 'aquec') return mmj4TelaAquecimento();
+  if (!mmj4 || mmj4.view === 'menu') mmj4NovaPartida(MMJ4_ORDEM[0]); // fase contínua: abre direto na 1ª modalidade, sem menu de escolha
   if (mmj4.view === 'jogo') return mmj4TelaJogo();
   if (mmj4.view === 'fim') return mmj4TelaResultado();
   return mmj4TelaMenu();
